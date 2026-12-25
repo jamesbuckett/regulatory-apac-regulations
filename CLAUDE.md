@@ -19,6 +19,8 @@ A **research reference** covering financial-services regulatory and technology c
 | Taiwan | FSC, NCC | Cybersecurity Mgmt Act, PDPA |
 | Thailand | BOT, SEC | BOT Notification on IT Risk, PDPA |
 
+The brief also carries one **comparator from outside APAC**: the European Union, limited to banks supervised by the European Central Bank (EU law plus the ECB's own instruments, such as DORA, the GDPR and the ECB's guide on outsourcing cloud services). It is not one of the ten and is not ranked with them. Member-State rules, the United Kingdom, and insurance-only or markets-only rules are out of its scope.
+
 ## Coverage Domains (per market)
 
 For each market, structure findings under:
@@ -46,7 +48,7 @@ For each market, structure findings under:
 
 ## Structure & File Conventions
 
-- `index.html` is the brief: one section per market (`#indonesia` to `#thailand`), then the comparative matrix (`#matrix`), the glossary and the per-market list of primary sources (`#sources`).
+- `index.html` is the brief: one section per market (`#indonesia` to `#thailand`), then the European Union comparator (`#eu`), then the comparative matrix (`#matrix`), the glossary and the per-market list of primary sources (`#sources`).
 - `presentation.html` is a slide deck derived from `index.html`: update it whenever the page's facts change.
 - `VERIFICATION.md` records the last source check: what was verified, against which sources, and the known gaps.
 - Living document: the page carries a **"Last reviewed"** date in the masthead and in the JSON-LD `dateModified`; update both when facts change.

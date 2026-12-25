@@ -6,6 +6,7 @@
 
 - The ten market sections of `index.html` (twelve dimensions and five implications each), the severity scores, the comparative matrix, the timeline and the glossary.
 - `presentation.html`, which was then brought into line with the corrected page.
+- The European Union comparator section, added on the same day. Its record is kept apart under [European Union comparator](#european-union-comparator), and the counts under Outcome leave it out.
 
 ## Method
 
@@ -34,11 +35,11 @@ Three severity scores changed as a result:
 
 ## Sources
 
-- 222 instruments are listed by market under [Sources](https://regulatory-apac-regulations.vercel.app/#sources), each with issuer, date and status.
+- 222 instruments are listed by market under [Sources](https://regulatory-apac-regulations.vercel.app/#sources), each with issuer, date and status. The European Union comparator adds 40, which gives the 262 shown on the page.
 - For 97 of them the linked text is not in English: Indonesian 27, Chinese 39, Japanese 24, Thai 7. The list shows the language on those entries.
 - Three entries carry dates that could not be confirmed at source, and the list marks them: Indonesia's GR 33/2026 and POJK 8/2023, and Malaysia's Policy Document on Open Finance.
 - Some instruments that the page names are not in the list: international and industry standards such as FIPS 140-3, PCI DSS and FAPI, Malaysia's AMLA 2001, India's SPDI Rules 2011, the HKMA's C-RAF 2.0 framework, and the HKMA circulars of 2019 and 2021 on remote on-boarding that the 2026 circular replaced.
-- A link check on 25 December 2026 found 221 of the page's 242 external links answering normally. Of the other 21, 16 are sites that refuse or stall automated requests, three are links the checker misreads and two are font-host addresses that are not pages.
+- A link check on 25 December 2026, before the European Union section was added, found 221 of the page's 242 external links answering normally. Of the other 21, 16 are sites that refuse or stall automated requests, three are links the checker misreads and two are font-host addresses that are not pages.
 
 ## Known gaps
 
@@ -56,6 +57,29 @@ Three severity scores changed as a result:
 - **Absence of a rule.** More than 40 lines on the page say that no rule or source was found. Each records what the texts read did not contain. None proves that no rule exists.
 - **Implications.** The architectural implications are design advice. Seven implications and one dimension line are labelled as design advice or design choices where they go further than the rules cited.
 - **Companion repository.** The reference architecture in `zta-financial-institution-c4-ai` was not checked against these corrections.
+
+## European Union comparator
+
+**Added and checked on 25 December 2026.** The section on banks supervised by the European Central Bank (ECB) is a comparator from outside APAC. It is not one of the ten markets.
+
+- **Scope.** EU law and the ECB's own instruments as they apply to banks under ECB supervision. Member-State rules, the United Kingdom, and insurance-only or markets-only rules are left out.
+- **Statements.** The section holds 64 statements: 59 lines across the twelve dimensions and five implications. They were written from the sources and were not corrections of an earlier draft, so there is no table of outcomes. Each statement is tied to passages in the official English texts, 248 passages in all, and each passage was matched word for word against a saved copy of its text.
+- **Sources.** 40 instruments are listed under S.11, all in English: 30 legal acts on EUR-Lex, and 10 documents and pages of the ECB, the European Banking Authority (EBA), the European Commission and the European Parliament.
+- **Texts read.** EUR-Lex answers automated requests with a holding response, so the acts were read in copies from the Publications Office of the European Union. Most were read as first published. Ten were read in a consolidated version, so that articles inserted or changed by later acts were read as they now stand: Directive 2013/36/EU (versions of 11 July 2026 and 11 January 2027), Directive (EU) 2015/849, Directive (EU) 2015/2366, Regulation (EU) No 260/2012, Regulation (EU) No 910/2014, Delegated Regulation (EU) 2018/389, Guideline (EU) 2022/912, Regulation (EU) 2024/1620, Regulation (EU) 2024/1689 and Implementing Regulation (EU) 2024/2979.
+- **Links.** The 45 external links that came with the section all answered on 25 December 2026: 15 to an automated request, and the 30 EUR-Lex links in a browser, where each opened on the act named.
+- **Severity scores.** Light for data localisation, for system and process localisation and for legal entity segregation, and Moderate for workload isolation. They are the author's assessment on the page's scale. Moderate is arguable for legal entity segregation, because the rules on an intermediate EU parent undertaking and on branches of third-country undertakings are binding.
+
+Known gaps in the comparator:
+
+- **PSD3 and the Payment Services Regulation.** The final texts were not read, and their publication in the Official Journal was not confirmed. The page relies on the European Parliament's press release of 15 December 2026 and marks both as not yet in force.
+- **Proposals in progress.** The status of the digital euro Regulation, of the Financial Data Access proposal and of the Digital Omnibus proposal comes from pages of the ECB, the European Parliament and the European Commission. The ECB's opinion CON/2026/9 on the Digital Omnibus proposal could not be downloaded and was not read; the page does not cite it.
+- **Identity wallets.** Whether each Member State provided a European Digital Identity Wallet by 24 December 2026 was not checked, and the page says so.
+- **EBA guidelines on third-party risk (EBA/GL/2026/09).** They are final but have no application date yet. The page marks them as in transition.
+- **Directives.** Directives take effect through national law. The page describes the directives' own text, and no national transposition was read.
+- **Cloud regions.** Unlike the ten market sections, the comparator does not say which providers run regions in the Union.
+- **Absence of a rule.** Nine lines say that no rule, or no named standard, was found. Each records what the texts named in the line did not contain. None proves that no rule exists.
+- **Implications.** Two of the five implications are labelled as design advice where they go further than the rules cited.
+- **Deck.** The glossary slides of `presentation.html` do not carry the five European Union entries added to the page's glossary.
 
 ## How to re-check
 

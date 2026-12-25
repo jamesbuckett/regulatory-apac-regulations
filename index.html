@@ -659,6 +659,32 @@
     text-transform: uppercase;
     background: var(--surface);
   }
+  /* Comparator section (European Union): outside APAC, so it takes no chapter number */
+  .country.comparator { counter-increment: none; }
+  .country.comparator::before { content: "EU"; }
+  .country.comparator .country-index { font-size: 12px; color: var(--muted); }
+  .country.comparator .country-index::before { content: "EU"; }
+  .country.comparator .country-index::after { content: none; }
+  .country-scope {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .comparator-note {
+    margin: 0 0 var(--sp-6);
+    padding: var(--sp-3) var(--sp-4);
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.55;
+  }
 
   .dim {
     display: grid;
@@ -824,6 +850,18 @@
     white-space: nowrap;
   }
   table.matrix td.country-cell span { color: var(--muted); font-weight: 400; font-family: var(--mono); font-size: 13px; margin-left: 8px; }
+  /* Comparator row group: labelled, below the ten ranked markets */
+  table.matrix tbody.matrix-ref th {
+    padding: 8px 16px;
+    border-top: 2px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--surface-sunk);
+    font-weight: 500;
+  }
   .sev {
     display: inline-flex;
     align-items: center;
@@ -1050,6 +1088,19 @@
     font-weight: 400;
     letter-spacing: 0.08em;
   }
+  /* Label row ahead of the comparator, spanning the grid */
+  .hm .hm-ref {
+    grid-column: 1 / -1;
+    min-height: 0;
+    padding: 8px 16px;
+    border-top: 2px solid var(--ink);
+    background: var(--surface-sunk);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
   .hm .cell {
     color: #FFFFFF;
     font-family: var(--mono);
@@ -1215,6 +1266,7 @@
   .comp-chip.active .dot { background: var(--accent); }
   .comp-chip[disabled] { opacity: 0.35; cursor: not-allowed; }
   .comp-chip[disabled]:hover { border-color: var(--rule-strong); color: var(--ink); }
+  .comp-chip.ref { border-style: dashed; }
   .comp-counter {
     font-family: var(--mono);
     font-size: 12px;
@@ -1795,7 +1847,7 @@
         <span class="hs-sub">Strict · Mod · Light · None</span>
       </div>
       <div class="hero-stat">
-        <span class="hs-num">222</span>
+        <span class="hs-num">262</span>
         <span class="hs-lbl">Primary Sources</span>
         <span class="hs-sub">Listed in Sources</span>
       </div>
@@ -1848,6 +1900,7 @@
       <li><a href="#malaysia">08 · Malaysia</a></li>
       <li><a href="#australia">09 · Australia</a></li>
       <li><a href="#thailand">10 · Thailand</a></li>
+      <li><a href="#eu">EU · European Union</a></li>
       <li><a href="#matrix">↳ Matrix</a></li>
       <li><a href="#compare">↳ Comparison Lab</a></li>
       <li><a href="#flow">↳ Decision Flow</a></li>
@@ -1880,7 +1933,7 @@
           The text separates <b>binding rules</b> (statute, regulation, notice or circular) from <b>supervisory guidance</b> and from <b>industry practice</b> (de facto standards), and says where no primary source was found. Instruments read only in Indonesian, Chinese, Japanese or Thai are marked in the <a href="#sources">Sources</a> list. Nearly every Indonesian and Japanese instrument falls in that group; in the China, Taiwan and Thailand sections the lines that rest on such texts are flagged individually. Areas of active regulatory flux are marked <span class="tag flux">Flux</span>.
         </p>
         <p>
-          Each country section closes with an <em>Architectural Implications</em> callout of five design constraints. A comparative matrix, a comparison tool, a decision tree, a glossary and the list of sources follow the country sections.
+          Each country section closes with an <em>Architectural Implications</em> callout of five design constraints. A comparative matrix, a comparison tool, a decision tree, a glossary and the list of sources follow the country sections. The <a href="#eu">European Union</a> section, on banks supervised by the European Central Bank, is a comparator from outside APAC and is not counted among the ten.
         </p>
       </div>
       <aside class="legend" aria-label="Severity legend">
@@ -1905,7 +1958,7 @@
     <div class="eyebrow">Regional Overview</div>
     <h2>At a Glance — Localisation &amp; Isolation Heat Map</h2>
     <p class="sub">
-      A colour-coded view of severity across the four localisation and isolation dimensions. Use the buttons to sort the rows. Hover a cell for its anchor instrument; the matrix below lists the same anchors.
+      A colour-coded view of severity across the four localisation and isolation dimensions. Use the buttons to sort the rows. Hover a cell for its anchor instrument; the matrix below lists the same anchors. The European Union row is a comparator from outside APAC and stays at the foot whichever sort is chosen.
     </p>
 
     <aside class="takeaways" aria-label="Regional takeaways">
@@ -1922,7 +1975,7 @@
 
     <div class="vcard" style="margin-bottom: var(--sp-8);">
       <div class="vcard-head">
-        <span>Severity by Jurisdiction &middot; 10 × 4</span>
+        <span>Severity by Jurisdiction &middot; 10 × 4 + EU comparator</span>
         <div class="hm-toggle" role="group" aria-label="Heatmap sort">
           <button type="button" data-sort="idx" class="on" aria-pressed="true">Default</button>
           <button type="button" data-sort="total" aria-pressed="false">Strictest first</button>
@@ -3556,6 +3609,188 @@
   </section>
 
   <!-- ============================================================= -->
+  <!-- COMPARATOR · EUROPEAN UNION (ECB-SUPERVISED BANKS)             -->
+  <!-- ============================================================= -->
+  <section class="country comparator" id="eu">
+    <header class="country-head">
+      <div>
+        <div class="country-index">Comparator · outside APAC</div>
+        <h2 class="country-name">European Union <span class="country-scope">ECB-supervised banks</span></h2>
+      </div>
+      <div></div>
+      <div class="country-badge">EU · EUR · UTC+1</div>
+    </header>
+
+    <p class="comparator-note"><b>Comparator from outside APAC.</b> This section is not counted in the ten. It covers EU law and the ECB's own instruments as they apply to banks under ECB supervision, read in the official English texts on 25 December 2026. Member-State rules, the United Kingdom, and insurance-only or markets-only rules are left out.</p>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">01</span>Regulatory Bodies</h3>
+      <div class="dim-body">
+        <ul>
+          <li><b>European Central Bank (ECB)</b> — banking supervisor under the Single Supervisory Mechanism (Regulation (EU) No 1024/2013). It authorises every bank in the participating Member States (Art 4(1)(a)) and directly supervises the significant ones — 112 at the 1 Nov 2026 cut-off — for which it is also the competent authority under the Digital Operational Resilience Act (DORA, Regulation (EU) 2022/2554, Art 46(a)). <a href="https://www.bankingsupervision.europa.eu" rel="noopener">bankingsupervision.europa.eu</a></li>
+          <li><b>Eurosystem</b> (the ECB with the euro-area national central banks) — runs the T2 and TIPS settlement services and oversees payment systems. Six are systemically important payment systems (SIPS) under the ECB's SIPS Regulation: TARGET (T2), EURO1, STEP2-T, CORE(FR), the Mastercard Clearing Management System and the Visa Europe Payment System. <a href="https://www.ecb.europa.eu/paym/pol/systems/html/index.en.html" rel="noopener">ecb.europa.eu</a></li>
+          <li><b>EBA, EIOPA and ESMA</b> — the European Supervisory Authorities (ESAs). They draft DORA's technical standards (Arts 15, 20 and 26(11)) and designate the critical providers of ICT (information and communication technology) services (Art 31); the EBA is Lead Overseer for the 19 on the 16 Dec 2026 list. <a href="https://www.eba.europa.eu" rel="noopener">eba.europa.eu</a></li>
+          <li><b>National authorities</b> — the national banking supervisor receives DORA incident reports and passes those of significant banks to the ECB (DORA Art 19(1)). National data-protection authorities monitor the application of the General Data Protection Regulation (GDPR, Art 51), and the European Data Protection Board (EDPB) keeps its application consistent (Art 70).</li>
+          <li><b>AMLA</b> — the EU Authority for Anti-Money Laundering and Countering the Financing of Terrorism (Regulation (EU) 2024/1620, applying since 1 Jul 2025). It must start selecting the firms it will supervise directly by 1 Jul 2027 (Art 13(4)).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">02</span>Data Localisation</h3>
+      <div class="dim-body">
+        <ul>
+          <li>No EU data-localisation mandate for banks was found: DORA "does not impose a data localisation obligation" (recital 82), Member States may not impose localisation of non-personal data except on public-security grounds (Regulation (EU) 2018/1807 Art 4(1)), and the GDPR bars restricting the movement of personal data within the Union on data-protection grounds (Art 1(3)).</li>
+          <li>Location is declared, not fixed: every ICT contract must state "the regions or countries" where services are provided and data is processed and stored, and oblige the provider to give advance notice of a change (DORA Art 30(2)(b)).</li>
+          <li><b>ECB Guide on outsourcing cloud services to cloud service providers</b> (16 Jul 2025; non-binding) — the ECB considers it good practice to restrict the locations where a cloud provider can store the bank's data and to trace compliance, and advises drawing up a list of countries where data can be stored and processed.</li>
+          <li>For critical or important functions the contract must give the bank and its competent authority "unrestricted rights of access, inspection and audit" over the provider (DORA Art 30(3)(e)(i)). The article sets no location for the data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">03</span>System &amp; Process Localisation</h3>
+      <div class="dim-body">
+        <ul>
+          <li>The euro settlement services are run by the Eurosystem under the TARGET Guideline (EU) 2022/912: <b>T2</b> (real-time gross settlement, launched March 2023) and <b>TIPS</b> (instant payments in central bank money, around the clock). A bank established outside the European Economic Area (EEA) is eligible to participate only if it acts through a branch established in the Union or the EEA (Annex I, Part I, Art 4(1)(b), as consolidated to 14 Nov 2026).</li>
+          <li>No rule requiring a bank's systems to run inside the Union was found in DORA or its technical standards; DORA says critical ICT providers "should be able to provide ICT services from anywhere in the world" (recital 83). The fixed point is the provider: a bank may use a third-country provider designated as critical only if it sets up a subsidiary in the Union within 12 months of designation (Art 31(12)).</li>
+          <li>Resilience rather than location: banks must maintain redundant ICT capacities (DORA Art 12(4)), restore backup data on systems "physically and logically segregated" from the source (Art 12(3)) and test continuity plans at least yearly (Art 11(6)). No onshore-recovery rule was found. The ECB Guide adds that two hot-synced data centres in the same physical location "might not suffice" for a critical or important function (non-binding).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">04</span>Legal Entity Segregation</h3>
+      <div class="dim-body">
+        <ul>
+          <li>Third-country groups: two or more EU institutions of one group must sit under a single intermediate EU parent undertaking once the group's assets in the Union reach EUR 40 billion (Capital Requirements Directive 2013/36/EU Art 21b, added by Directive (EU) 2019/878). Groups already that size on 27 Jun 2019 had until 30 Dec 2023.</li>
+          <li>From 11 Jan 2027 Member States must require a third-country undertaking to set up a branch and seek authorisation before it takes deposits in their territory or, if it would qualify as a credit institution in the Union, lends or gives guarantees there (Arts 21c and 47, as amended by Directive (EU) 2024/1619). Outside the rule: a client approaching "at its own exclusive initiative", clients that are credit institutions, the undertaking's own group, investment services under Directive 2014/65/EU (Art 21c(2) and (4)) and contracts entered into before 11 Jul 2026 (Art 21c(5)). <span class="tag flux">In transition</span></li>
+          <li>Group ICT companies are inside the rules: DORA defines an "ICT intra-group service provider" (Art 3(20)), and recital 31 says intra-group ICT services "should therefore be subject to the same regulatory framework" as those of outside providers. The register of ICT contracts is kept at entity, sub-consolidated and consolidated levels (Art 28(3)).</li>
+          <li>The management body must "bear the ultimate responsibility for managing the financial entity's ICT risk" (DORA Art 5(2)(a)). No rule requiring separate infrastructure for each legal entity was found in DORA or the ECB Guide.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">05</span>Workload Isolation &amp; Placement</h3>
+      <div class="dim-body">
+        <ul>
+          <li>Public cloud is accepted and handled as ICT third-party risk under DORA. The ECB Guide lists "the risks of a multi-tenant environment" among those to assess before contracting; no dedicated-tenancy rule was found.</li>
+          <li>Binding network rules (Delegated Regulation (EU) 2024/1774 Art 13): segregation and segmentation of ICT systems and networks by the criticality of the function they support, "a separate and dedicated network for the administration of ICT assets", and a review of firewall rules at least every 6 months for systems supporting critical or important functions.</li>
+          <li>ICT operating procedures must cover the separation of production from development, testing and other non-production environments (Art 8(2)(b)(v)). Where data in use cannot be encrypted it is processed "in a separated and protected environment", or under equivalent measures (Art 6(2)).</li>
+          <li>ECB Guide good practice (non-binding): encryption keys for the bank's data are unique and "not shared with other users of the cloud service", and backups are kept on systems physically and logically segregated from the source.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">06</span>Cross-Border Data Flow</h3>
+      <div class="dim-body">
+        <ul>
+          <li><b>GDPR Chapter V</b> — personal data may go to a third country only under an adequacy decision (Art 45), appropriate safeguards such as the Commission's standard contractual clauses (Implementing Decision (EU) 2021/914) or binding corporate rules approved by the data-protection authority (Arts 46–47), or a derogation for specific situations (Art 49). Breaking the transfer rules carries fines of up to EUR 20 million or 4 % of worldwide annual turnover, whichever is higher (Art 83(5)(c)).</li>
+          <li>Of the ten APAC markets in this brief only Japan has an adequacy decision (Implementing Decision (EU) 2019/419, 23 Jan 2019); transfers to the other nine rest on safeguards or derogations. The Commission's list, read on 25 Dec 2026, also names New Zealand and the Republic of Korea.</li>
+          <li>Foreign orders: a third-country court judgment or administrative decision requiring disclosure of personal data is recognised only if based on an international agreement such as a mutual legal assistance treaty, without prejudice to the other transfer grounds in Chapter V (GDPR Art 48).</li>
+          <li>Non-personal data: since 12 Sep 2025 the Data Act (Regulation (EU) 2023/2854 Art 32) makes providers of data processing services, cloud providers included, take measures to prevent third-country governmental access to non-personal data held in the Union where that would conflict with Union or national law.</li>
+          <li>Where a provider for a critical or important function is established in a third country, the bank must also consider "the compliance with Union data protection rules and the effective enforcement of the law in that third country" (DORA Art 29(2)). Transfers under an adequacy decision or the standard clauses need no specific authorisation (GDPR Arts 45(1) and 46(2)), and no approval step by the banking supervisor was found.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">07</span>Cybersecurity Standards</h3>
+      <div class="dim-body">
+        <ul>
+          <li><b>DORA — Regulation (EU) 2022/2554</b>, applying since 17 Jan 2025: the binding ICT-risk framework for banks, with the detail in Delegated Regulation (EU) 2024/1774. <span class="tag">binding</span></li>
+          <li>Major ICT incidents (Delegated Regulation (EU) 2025/301 Art 5): initial notification within 4 hours of classifying the incident as major and no later than 24 hours after becoming aware of it; intermediate report within 72 hours of the initial notification; final report within one month of the latest intermediate report. A significant bank reports to its national authority, which passes the report to the ECB immediately (DORA Art 19(1)).</li>
+          <li>Threat-led penetration testing: banks identified by the authorities — global and other systemically important institutions unless the assessment says otherwise (Delegated Regulation (EU) 2025/1190 Art 2) — test "at least every 3 years", on "live production systems" (DORA Art 26). The testing standard was drafted in agreement with the ECB and in accordance with <b>TIBER-EU</b> (Art 26(11)), the ECB framework published in May 2018 and updated in 2024.</li>
+          <li>DORA is the sector-specific act for banks under the NIS 2 Directive (DORA Art 1(2)), so that Directive's risk-management and incident-notification provisions do not apply where the sector rules are at least equivalent (Directive (EU) 2022/2555 Art 4). A personal-data breach goes to the data-protection authority "not later than 72 hours" after the bank becomes aware of it, where feasible (GDPR Art 33(1)).</li>
+          <li>The ECB's own cyber-incident reporting framework for the banks it supervises is being phased out in favour of DORA reporting (<a href="https://www.bankingsupervision.europa.eu/press/blog/2025/html/ssm.blog20250117~32b79d4efa.en.html" rel="noopener">ECB Banking Supervision, 17 Jan 2025</a>). The EBA cut its Guidelines on ICT and security risk management back to payment-user relationship management from 20 May 2025 (EBA/GL/2025/02).</li>
+          <li>Payment-system operators: the SIPS Regulation (EU) 2025/1355 requires a cyber resilience framework and TIBER-EU threat-led penetration tests (Art 21). The ECB's cyber resilience oversight expectations (CROE, Dec 2018) are the base its recitals cite.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">08</span>API &amp; Open Banking</h3>
+      <div class="dim-body">
+        <ul>
+          <li>Open banking is compelled by law: a bank must let payment-initiation and account-information providers reach payment accounts that are accessible online, on the customer's explicit consent (second Payment Services Directive, PSD2, Directive (EU) 2015/2366, Arts 66–67).</li>
+          <li>Access runs through a dedicated interface or the customer interface (Delegated Regulation (EU) 2018/389 Art 31), and providers identify themselves with qualified certificates under the eIDAS Regulation ((EU) No 910/2014) (Art 34). Interfaces must follow standards issued by international or European standardisation organisations (Art 30(3)); the Regulation names no API profile.</li>
+          <li>Instant payments: euro-area payment service providers had to receive instant credit transfers in euro by 9 Jan 2025 and send them by 9 Oct 2025, with a verification-of-payee service by 9 Oct 2025 (Regulation (EU) No 260/2012 Arts 5a and 5c, inserted by Regulation (EU) 2024/886).</li>
+          <li>Parliament approved the Payment Services Regulation and the third Payment Services Directive (PSD3) on 15 Dec 2026. They enter into force 20 days after publication in the Official Journal, and Member States have 21 months to transpose most provisions (<a href="https://www.europarl.europa.eu/news/en/press-room/20261210IPR49330/new-eu-payment-rules-for-better-protection-against-fraud-and-hidden-fees" rel="noopener">Parliament press release</a>). PSD2 governs until they apply. <span class="tag flux">In transition</span></li>
+          <li>The Commission's 2027 work programme (COM(2026) 710, Annex III) lists the Financial Data Access proposal (COM(2023) 360) for withdrawal. PSD2's access right covers payment accounts only. <span class="tag flux">In transition</span></li>
+          <li>Digital euro: the ECB plans a pilot with 36 payment service providers in the second half of 2027 (<a href="https://www.ecb.europa.eu/euro/digital_euro/progress/html/index.en.html" rel="noopener">ECB progress page</a>). The Regulation that would establish it was still being negotiated by Parliament and the Council on 13 Dec 2026. <span class="tag flux">In transition</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">09</span>Cloud &amp; Infrastructure</h3>
+      <div class="dim-body">
+        <ul>
+          <li>Cloud and other ICT services fall under DORA Arts 28–30: a risk assessment before contracting, concentration risk included (Art 28(4)); a register of information on all ICT contracts (Art 28(3), with templates in Implementing Regulation (EU) 2024/2956); and timely notice to the competent authority of any planned contract for a critical or important function (Art 28(3)). No prior-approval step was found.</li>
+          <li>Exit is binding for critical or important functions: exit strategies and transition plans (Art 28(8)), a "mandatory adequate transition period" in the contract (Art 30(3)(f)) and termination rights (Art 28(7)).</li>
+          <li><b>ECB Guide on outsourcing cloud services to cloud service providers</b> (16 Jul 2025; non-binding; addressed to banks the ECB supervises directly) — good practices include multiple active data centres in different geographical locations, exit plans drawn up before go-live, and not relying solely on the provider's certifications or monitoring tools.</li>
+          <li>Critical providers are overseen directly: the ESAs' list of 16 Dec 2026 names 19, among them Amazon Web Services EMEA, Google Cloud EMEA and Microsoft Ireland Operations. The Lead Overseer can impose a daily penalty of up to 1 % of average daily worldwide turnover for up to six months (DORA Art 35(6)–(8)), and authorities may, as a last resort, require banks to suspend or end their use of a critical provider (Art 42(6)).</li>
+          <li>Switching provider: since 12 Sep 2025 the Data Act caps the notice period at two months and sets a mandatory maximum transitional period of 30 calendar days for switching between data processing services (Regulation (EU) 2023/2854 Art 25); from 12 Jan 2027 providers may charge nothing for switching (Art 29).</li>
+          <li>The EBA Guidelines on the sound management of third-party risk for non-ICT services (EBA/GL/2026/09, 18 Sep 2026) are final but not yet applicable. Once they apply they repeal the 2019 Guidelines on outsourcing arrangements. <span class="tag flux">In transition</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">10</span>Licensing &amp; Compliance Tech</h3>
+      <div class="dim-body">
+        <ul>
+          <li>Licensing: an application for a banking licence goes to the national authority, and the ECB grants or withdraws the authorisation (Regulation (EU) No 1024/2013 Arts 4(1)(a) and 14).</li>
+          <li>Anti-money laundering: national laws transposing Directive (EU) 2015/849 apply until 10 Jul 2027, when Regulation (EU) 2024/1624 applies directly and the Directive is repealed (Directive (EU) 2024/1640 Art 77). <span class="tag flux">In transition</span></li>
+          <li>Remote onboarding: EBA Guidelines EBA/GL/2022/15, applying since 2 Oct 2023, cover the use of remote customer-onboarding solutions. Under Regulation (EU) 2024/1624 identity can be verified with eIDAS electronic identification at assurance level "substantial" or "high" (Art 22(6)(b)).</li>
+          <li><b>European Digital Identity Wallet</b> (Regulation (EU) No 910/2014 Arts 5a and 5f, as amended by Regulation (EU) 2024/1183): each Member State was due to provide at least one wallet by 24 Dec 2026, and a bank required to use strong user authentication must accept the wallet, at the user's request, by 24 Dec 2027 (24 and 36 months after the implementing acts entered into force on 24 Dec 2024). Delivery by each Member State was not checked.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">11</span>Encryption &amp; Authentication</h3>
+      <div class="dim-body">
+        <ul>
+          <li>No cipher suite, TLS version or key length is named in DORA or its technical standards. A bank's policy on encryption must cover data at rest and in transit and, where necessary, in use; select techniques by "leading practices, and standards"; and provide for change as cryptanalysis develops (Delegated Regulation (EU) 2024/1774 Art 6).</li>
+          <li>Keys are managed "through their whole lifecycle", and a register of certificates and certificate-storing devices is kept for at least the ICT assets supporting critical or important functions (Art 7).</li>
+          <li>Customers: strong customer authentication for online account access and electronic payments (PSD2 Art 97) — two or more of knowledge, possession and inherence, with an authentication code specific to the amount and the payee for remote payments (Delegated Regulation (EU) 2018/389 Arts 4–5).</li>
+          <li>Staff and systems: strong authentication for remote access to the bank's network, for privileged access and for access to ICT assets supporting critical or important functions (Delegated Regulation (EU) 2024/1774 Art 21).</li>
+          <li>Post-quantum: Commission Recommendation (EU) 2024/1101 (11 Apr 2024) called for a coordinated roadmap. The Member States' roadmap of 23 Jun 2025 says all should start the transition by the end of 2026 and move critical infrastructures "as soon as possible, no later than by the end of 2030" (non-binding).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dim">
+      <h3 class="dim-label"><span class="num">12</span>Key Legislation</h3>
+      <div class="dim-body">
+        <ul>
+          <li><b>Regulation (EU) No 1024/2013</b> (Single Supervisory Mechanism) · <b>Directive 2013/36/EU</b> (Capital Requirements Directive), amended by Directives (EU) 2019/878 and (EU) 2024/1619</li>
+          <li><b>Regulation (EU) 2022/2554 (DORA)</b>, applying since 17 Jan 2025, with Delegated Regulations (EU) 2024/1774, 2025/301, 2025/532 and 2025/1190 and Implementing Regulation (EU) 2024/2956</li>
+          <li><b>GDPR — Regulation (EU) 2016/679</b> (applying since 25 May 2018) · Regulation (EU) 2018/1807 (free flow of non-personal data) · <b>Data Act — Regulation (EU) 2023/2854</b></li>
+          <li><b>PSD2 — Directive (EU) 2015/2366</b> · Delegated Regulation (EU) 2018/389 · Regulation (EU) 2024/886 (instant payments) · Payment Services Regulation and PSD3, approved 15 Dec 2026 and awaiting publication <span class="tag flux">In transition</span></li>
+          <li>ECB instruments: <b>SIPS Regulation (EU) 2025/1355</b> (ECB/2025/22, 2 Jul 2025; replaced Regulation (EU) No 795/2014) · TARGET Guideline (EU) 2022/912 (ECB/2022/8) · <b>ECB Guide on outsourcing cloud services</b> (2025; non-binding) · TIBER-EU</li>
+          <li><b>AML Regulation (EU) 2024/1624</b> (applies 10 Jul 2027) · <b>AI Act — Regulation (EU) 2024/1689</b>: AI systems that evaluate creditworthiness or set credit scores for natural persons are high-risk, fraud detection excepted (Annex III point 5(b)); those rules apply from 2 Dec 2027 after Regulation (EU) 2026/1744.</li>
+          <li>The Digital Omnibus proposal (COM(2025) 837; procedure 2025/0360(COD)) would repeal Regulation (EU) 2018/1807 and amend the GDPR, DORA, the NIS 2 Directive and the Data Act. It was awaiting a Parliament committee decision on 25 Dec 2026. <span class="tag flux">In transition</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="implications">
+      <h3>Architectural Implications</h3>
+      <ol>
+        <li>Keep one inventory of where each ICT service runs and where its data is processed and stored, by region or country. DORA wants those locations in every contract (Art 30(2)(b)) and the contracts in a register (Art 28(3)); feeding both from one inventory is design advice, not a cited rule.</li>
+        <li>Build the binding technical standards into the platform baseline: segmented networks, a dedicated administration network, production kept apart from non-production, and an encryption policy that can change techniques (Delegated Regulation (EU) 2024/1774 Arts 6, 8 and 13). A bank identified for threat-led testing is tested on live production systems at least every 3 years (DORA Art 26).</li>
+        <li>Run one incident pipeline against two sets of clocks: DORA's 4-hour, 24-hour, 72-hour and one-month steps for a major ICT incident, and the GDPR's 72 hours for a personal-data breach. The 4 hours run from classification, so the pipeline has to classify an incident quickly.</li>
+        <li>Prove exit for every cloud service behind a critical or important function. Exit strategies and transition plans are binding (DORA Art 28(8)); the ECB Guide adds, as good practice, exit plans in place before go-live, portable technologies such as virtual machines and containers, and periodic tests of the most critical migration steps.</li>
+        <li>Treat every flow of personal data from the EU to an APAC platform as a transfer: adequacy covers Japan alone among the ten markets, so the other nine need standard contractual clauses or another safeguard (GDPR Arts 45–46). Routing those flows through policy-controlled egress, so that each destination can be listed, is design advice; no cited rule requires it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
   <!-- COMPARATIVE MATRIX                                             -->
   <!-- ============================================================= -->
   <section id="matrix">
@@ -3657,11 +3892,24 @@
             <td>APRA CPS 234 / CPS 230 · CDR · SOCI</td>
           </tr>
         </tbody>
+        <tbody class="matrix-ref">
+          <tr>
+            <th colspan="6" scope="rowgroup">Comparator · outside APAC</th>
+          </tr>
+          <tr>
+            <td class="country-cell">European Union <span>EU</span></td>
+            <td><span class="sev light"><span class="bar"></span>Light</span></td>
+            <td><span class="sev light"><span class="bar"></span>Light</span></td>
+            <td><span class="sev light"><span class="bar"></span>Light</span></td>
+            <td><span class="sev moderate"><span class="bar"></span>Moderate</span></td>
+            <td>DORA · Delegated Regulation (EU) 2024/1774 · GDPR · CRD Art 21b · ECB cloud Guide</td>
+          </tr>
+        </tbody>
       </table>
     </div>
 
     <p class="small" style="margin-top: 16px;">
-      Severity reflects the author's assessment of binding rules as of 25 December 2026 and is intended as a design-input heuristic, not a legal conclusion. All multi-tenant workload placement requires institution-level controls regardless of the matrix score; the "Workload Isolation" rating captures the <em>minimum</em> segregation expectation.
+      Severity reflects the author's assessment of binding rules as of 25 December 2026 and is intended as a design-input heuristic, not a legal conclusion. All multi-tenant workload placement requires institution-level controls regardless of the matrix score; the "Workload Isolation" rating captures the <em>minimum</em> segregation expectation. The European Union row is a comparator from outside APAC, scored on the same scale and not ranked with the ten.
     </p>
   </section>
 
@@ -3672,7 +3920,7 @@
     <div class="eyebrow">Synthesis · Interactive</div>
     <h2>Comparison Lab</h2>
     <p class="sub">
-      Select up to three jurisdictions to see their binding-severity profile side by side across the four topology-shaping dimensions. Useful for triaging a regional build when you must pick a primary, a secondary, and an exception.
+      Select up to three jurisdictions to see their binding-severity profile side by side across the four topology-shaping dimensions. Useful for triaging a regional build when you must pick a primary, a secondary, and an exception. The dashed EU chip is the comparator from outside APAC.
     </p>
 
     <div class="vcard">
@@ -4032,6 +4280,16 @@
           <div class="gloss-name">National Cyber Security Committee</div>
           <p class="gloss-def">Designates critical information infrastructure organisations and issued the cloud security standard (B.E. 2567; Thai only).</p>
         </article>
+        <article class="gloss-item" data-cat="regulator">
+          <div class="gloss-top"><span class="gloss-abbr">ECB</span><span class="gloss-jur">European Union</span></div>
+          <div class="gloss-name">European Central Bank</div>
+          <p class="gloss-def">Banking supervisor under the Single Supervisory Mechanism: authorises every bank in the participating Member States and directly supervises the significant ones. With the euro-area national central banks it forms the Eurosystem, which runs T2 and TIPS.</p>
+        </article>
+        <article class="gloss-item" data-cat="regulator">
+          <div class="gloss-top"><span class="gloss-abbr">EBA</span><span class="gloss-jur">European Union</span></div>
+          <div class="gloss-name">European Banking Authority</div>
+          <p class="gloss-def">One of the three European Supervisory Authorities, with EIOPA and ESMA. They draft DORA's technical standards and designate critical ICT providers; the EBA is Lead Overseer for the 19 providers on the 16 Dec 2026 list.</p>
+        </article>
 
       </div>
     </div>
@@ -4192,6 +4450,21 @@
           <div class="gloss-top"><span class="gloss-abbr">Cap. 653</span><span class="gloss-jur">Hong Kong</span></div>
           <div class="gloss-name">Protection of Critical Infrastructures (Computer Systems) Ordinance</div>
           <p class="gloss-def">In force 1 Jan 2026; designated operators report incidents within 12 hours where a core function is disrupted, and otherwise within 48 hours.</p>
+        </article>
+        <article class="gloss-item" data-cat="instrument">
+          <div class="gloss-top"><span class="gloss-abbr">DORA</span><span class="gloss-jur">European Union</span></div>
+          <div class="gloss-name">Digital Operational Resilience Act — Regulation (EU) 2022/2554</div>
+          <p class="gloss-def">Applying since 17 Jan 2025. Binding rules for banks and other financial entities on ICT risk, incident reporting, resilience testing and contracts with ICT providers; it sets no data-localisation obligation (recital 82).</p>
+        </article>
+        <article class="gloss-item" data-cat="instrument">
+          <div class="gloss-top"><span class="gloss-abbr">GDPR</span><span class="gloss-jur">European Union</span></div>
+          <div class="gloss-name">General Data Protection Regulation — Regulation (EU) 2016/679</div>
+          <p class="gloss-def">Applying since 25 May 2018. Chapter V lets personal data leave the Union only under an adequacy decision, appropriate safeguards or a derogation.</p>
+        </article>
+        <article class="gloss-item" data-cat="instrument">
+          <div class="gloss-top"><span class="gloss-abbr">TIBER-EU</span><span class="gloss-jur">European Union</span></div>
+          <div class="gloss-name">Threat Intelligence-Based Ethical Red Teaming framework</div>
+          <p class="gloss-def">ECB framework for threat-led penetration tests, published in May 2018 and updated in 2024. DORA's testing standard was drafted in accordance with it.</p>
         </article>
 
       </div>
@@ -4849,6 +5122,96 @@
             <span class="src-meta">BOT · Issued 30 Dec 2021 · Guidance · Text in Thai</span></li>
       </ul>
     </div>
+
+    <div class="src-group">
+      <header class="src-head">
+        <span class="src-num">S.11</span>
+        <h3>European Union (comparator)</h3>
+        <span class="src-count">40 sources</span>
+      </header>
+      <ul class="src-list">
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2013/1024/oj" rel="noopener">Regulation conferring specific tasks on the ECB concerning the prudential supervision of credit institutions (SSM Regulation)</a> <span class="src-ref">Regulation (EU) No 1024/2013</span>
+            <span class="src-meta">Council of the European Union · 15 Oct 2013 · In force</span></li>
+          <li><a href="https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html" rel="noopener">ECB list of supervised entities</a>
+            <span class="src-meta">ECB Banking Supervision · Cut-off 1 Nov 2026 · In force · List page; the count changes with each update</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2025/1355/oj" rel="noopener">Regulation of the ECB on oversight requirements for systemically important payment systems (recast)</a> <span class="src-ref">Regulation (EU) 2025/1355 (ECB/2025/22)</span>
+            <span class="src-meta">European Central Bank · 2 Jul 2025 · In force · Replaced Regulation (EU) No 795/2014</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/guideline/2022/912/oj" rel="noopener">Guideline of the ECB on a new-generation TARGET system</a> <span class="src-ref">Guideline (EU) 2022/912 (ECB/2022/8)</span>
+            <span class="src-meta">European Central Bank · 24 Feb 2022; consolidated to 14 Nov 2026 · In force (amended) · Link is the text as first published; the consolidated text was read</span></li>
+          <li><a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides202507.en.pdf" rel="noopener">ECB Guide on outsourcing cloud services to cloud service providers</a>
+            <span class="src-meta">ECB Banking Supervision · 16 Jul 2025 · Guidance</span></li>
+          <li><a href="https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html" rel="noopener">TIBER-EU framework for threat intelligence-based ethical red-teaming</a>
+            <span class="src-meta">European Central Bank · May 2018; since updated · Guidance · Link is the ECB&#x27;s framework page</span></li>
+          <li><a href="https://www.ecb.europa.eu/paym/pdf/cons/cyberresilience/Cyber_resilience_oversight_expectations_for_financial_market_infrastructures.pdf" rel="noopener">Cyber resilience oversight expectations for financial market infrastructures</a> <span class="src-ref">CROE</span>
+            <span class="src-meta">European Central Bank · Dec 2018 · Guidance</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dir/2013/36/oj" rel="noopener">Capital Requirements Directive</a> <span class="src-ref">Directive 2013/36/EU</span>
+            <span class="src-meta">European Parliament and Council · 26 Jun 2013; consolidated to 11 Jul 2026 · In force (amended) · Link is the text as first published; consolidated texts were read</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dir/2019/878/oj" rel="noopener">Directive amending Directive 2013/36/EU (CRD V)</a> <span class="src-ref">Directive (EU) 2019/878</span>
+            <span class="src-meta">European Parliament and Council · 20 May 2019 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dir/2024/1619/oj" rel="noopener">Directive amending Directive 2013/36/EU (CRD VI)</a> <span class="src-ref">Directive (EU) 2024/1619</span>
+            <span class="src-meta">European Parliament and Council · 31 May 2024 · In force · Branch requirement (Art 21c) applies from 11 Jan 2027</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj" rel="noopener">Digital Operational Resilience Act (DORA)</a> <span class="src-ref">Regulation (EU) 2022/2554</span>
+            <span class="src-meta">European Parliament and Council · 14 Dec 2022; applies from 17 Jan 2025 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj" rel="noopener">Regulatory technical standards on ICT risk management tools, methods, processes and policies</a> <span class="src-ref">Delegated Regulation (EU) 2024/1774</span>
+            <span class="src-meta">European Commission · 13 Mar 2024 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg_del/2025/301/oj" rel="noopener">Regulatory technical standards on reporting major ICT-related incidents</a> <span class="src-ref">Delegated Regulation (EU) 2025/301</span>
+            <span class="src-meta">European Commission · 23 Oct 2024 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg_del/2025/532/oj" rel="noopener">Regulatory technical standards on subcontracting ICT services supporting critical or important functions</a> <span class="src-ref">Delegated Regulation (EU) 2025/532</span>
+            <span class="src-meta">European Commission · 24 Mar 2025 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg_del/2025/1190/oj" rel="noopener">Regulatory technical standards on threat-led penetration testing</a> <span class="src-ref">Delegated Regulation (EU) 2025/1190</span>
+            <span class="src-meta">European Commission · 13 Feb 2025 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj" rel="noopener">Implementing technical standards on the register of information</a> <span class="src-ref">Implementing Regulation (EU) 2024/2956</span>
+            <span class="src-meta">European Commission · 29 Nov 2024 · In force</span></li>
+          <li><a href="https://www.eba.europa.eu/publications-and-media/press-releases/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their-2026-dora-designation" rel="noopener">List of critical ICT third-party service providers (2026 designation)</a> <span class="src-ref">ESAs list of 16 Dec 2026</span>
+            <span class="src-meta">EBA, EIOPA and ESMA · 16 Dec 2026 · In force · Link is the ESAs&#x27; announcement</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">General Data Protection Regulation (GDPR)</a> <span class="src-ref">Regulation (EU) 2016/679</span>
+            <span class="src-meta">European Parliament and Council · 27 Apr 2016; applies from 25 May 2018 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj" rel="noopener">Standard contractual clauses for the transfer of personal data to third countries</a> <span class="src-ref">Implementing Decision (EU) 2021/914</span>
+            <span class="src-meta">European Commission · 4 Jun 2021 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dec_impl/2019/419/oj" rel="noopener">Adequacy decision for Japan</a> <span class="src-ref">Implementing Decision (EU) 2019/419</span>
+            <span class="src-meta">European Commission · 23 Jan 2019 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2018/1807/oj" rel="noopener">Regulation on a framework for the free flow of non-personal data</a> <span class="src-ref">Regulation (EU) 2018/1807</span>
+            <span class="src-meta">European Parliament and Council · 14 Nov 2018 · In force · The Digital Omnibus proposal (COM(2025) 837) would repeal it</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2023/2854/oj" rel="noopener">Data Act</a> <span class="src-ref">Regulation (EU) 2023/2854</span>
+            <span class="src-meta">European Parliament and Council · 13 Dec 2023; applies from 12 Sep 2025 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj" rel="noopener">NIS 2 Directive</a> <span class="src-ref">Directive (EU) 2022/2555</span>
+            <span class="src-meta">European Parliament and Council · 14 Dec 2022 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dir/2015/2366/oj" rel="noopener">Payment Services Directive (PSD2)</a> <span class="src-ref">Directive (EU) 2015/2366</span>
+            <span class="src-meta">European Parliament and Council · 25 Nov 2015; consolidated to 17 Jan 2025 · In force (amended) · Link is the text as first published; the consolidated text was read</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg_del/2018/389/oj" rel="noopener">Regulatory technical standards for strong customer authentication and common and secure open standards of communication</a> <span class="src-ref">Delegated Regulation (EU) 2018/389</span>
+            <span class="src-meta">European Commission · 27 Nov 2017; consolidated to 12 Sep 2023 · In force (amended) · Link is the text as first published; the consolidated text was read</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/886/oj" rel="noopener">Instant Payments Regulation</a> <span class="src-ref">Regulation (EU) 2024/886</span>
+            <span class="src-meta">European Parliament and Council · 13 Mar 2024 · In force · Amends Regulation (EU) No 260/2012, where the dates sit</span></li>
+          <li><a href="https://www.europarl.europa.eu/news/en/press-room/20261210IPR49330/new-eu-payment-rules-for-better-protection-against-fraud-and-hidden-fees" rel="noopener">Payment Services Regulation and third Payment Services Directive (PSD3)</a> <span class="src-ref">PSR and PSD3</span>
+            <span class="src-meta">European Parliament · Approved 15 Dec 2026 · Not yet in force · Link is Parliament&#x27;s press release; the final texts were not read</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj" rel="noopener">Regulation establishing the European Digital Identity Framework</a> <span class="src-ref">Regulation (EU) 2024/1183</span>
+            <span class="src-meta">European Parliament and Council · 11 Apr 2024 · In force · Amends Regulation (EU) No 910/2014 (eIDAS), where the wallet rules sit</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj" rel="noopener">Implementing Regulation on the integrity and core functionalities of European Digital Identity Wallets</a> <span class="src-ref">Implementing Regulation (EU) 2024/2979</span>
+            <span class="src-meta">European Commission · 28 Nov 2024; consolidated to 11 Aug 2026 · In force (amended) · Link is the text as first published; amended by Implementing Regulation (EU) 2026/1731</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1624/oj" rel="noopener">Anti-Money Laundering Regulation</a> <span class="src-ref">Regulation (EU) 2024/1624</span>
+            <span class="src-meta">European Parliament and Council · 31 May 2024; applies from 10 Jul 2027 · In force · Applies from 10 Jul 2027</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dir/2024/1640/oj" rel="noopener">Sixth Anti-Money Laundering Directive</a> <span class="src-ref">Directive (EU) 2024/1640</span>
+            <span class="src-meta">European Parliament and Council · 31 May 2024 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dir/2015/849/oj" rel="noopener">Fourth Anti-Money Laundering Directive</a> <span class="src-ref">Directive (EU) 2015/849</span>
+            <span class="src-meta">European Parliament and Council · 20 May 2015; consolidated to 30 Dec 2024 · In force (amended) · Repealed with effect from 10 Jul 2027</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1620/oj" rel="noopener">Regulation establishing the Authority for Anti-Money Laundering and Countering the Financing of Terrorism</a> <span class="src-ref">Regulation (EU) 2024/1620</span>
+            <span class="src-meta">European Parliament and Council · 31 May 2024; applies from 1 Jul 2025 · In force (amended)</span></li>
+          <li><a href="https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2022/EBA-GL-2022-15%20GL%20on%20remote%20customer%20onboarding/1043884/Guidelines%20on%20the%20use%20of%20Remote%20Customer%20Onboarding%20Solutions.pdf" rel="noopener">Guidelines on the use of remote customer onboarding solutions</a> <span class="src-ref">EBA/GL/2022/15</span>
+            <span class="src-meta">European Banking Authority · 22 Nov 2022; apply from 2 Oct 2023 · Guidance</span></li>
+          <li><a href="https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/internal-governance/guidelines-ict-and-security-risk-management" rel="noopener">Guidelines on ICT and security risk management, as amended</a> <span class="src-ref">EBA/GL/2019/04, amended by EBA/GL/2025/02</span>
+            <span class="src-meta">European Banking Authority · 27 Nov 2019; amended 11 Feb 2025 · Guidance · Link is the EBA&#x27;s page for the guidelines</span></li>
+          <li><a href="https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/internal-governance/guidelines-third-party-risk-management" rel="noopener">Guidelines on the sound management of third-party risk</a> <span class="src-ref">EBA/GL/2026/09</span>
+            <span class="src-meta">European Banking Authority · 18 Sep 2026 · Not yet in force · Guidelines; application date not set. Link is the EBA&#x27;s page</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener">Artificial Intelligence Act</a> <span class="src-ref">Regulation (EU) 2024/1689</span>
+            <span class="src-meta">European Parliament and Council · 13 Jun 2024; consolidated to 27 Jul 2026 · In force (amended) · Annex III high-risk rules apply from 2 Dec 2027</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" rel="noopener">Digital Omnibus on AI</a> <span class="src-ref">Regulation (EU) 2026/1744</span>
+            <span class="src-meta">European Parliament and Council · 8 Jul 2026 · In force</span></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reco/2024/1101/oj" rel="noopener">Recommendation on a Coordinated Implementation Roadmap for the transition to Post-Quantum Cryptography</a> <span class="src-ref">Recommendation (EU) 2024/1101</span>
+            <span class="src-meta">European Commission · 11 Apr 2024 · Guidance</span></li>
+          <li><a href="https://commission.europa.eu/strategy-and-policy/strategy-documents/commission-work-programme/commission-work-programme-2027_en" rel="noopener">2027 Commission work programme</a> <span class="src-ref">COM(2026) 710</span>
+            <span class="src-meta">European Commission · 4 Nov 2026 · Government programme · Annex III lists the Financial Data Access proposal for withdrawal</span></li>
+      </ul>
+    </div>
   </section>
 
   <footer>
@@ -4886,7 +5249,9 @@
     { id:'singapore', code:'SG', name:'Singapore', idx:7,  sev:{data:1, sys:1, entity:1, workload:2}, anchor:'MAS TRM Guidelines · Notices FSM-N05 / FSM-N06 · Notice 658' },
     { id:'malaysia',  code:'MY', name:'Malaysia',  idx:8,  sev:{data:2, sys:2, entity:2, workload:2}, anchor:'BNM RMiT · Outsourcing Policy' },
     { id:'australia', code:'AU', name:'Australia', idx:9,  sev:{data:1, sys:1, entity:1, workload:2}, anchor:'APRA CPS 234 / CPS 230 · CDR · SOCI' },
-    { id:'thailand',  code:'TH', name:'Thailand',  idx:10, sev:{data:2, sys:2, entity:1, workload:2}, anchor:'BOT SorKorChor. 5/2566 (IT risk) · NCSC cloud standard B.E. 2567 · PDPA' }
+    { id:'thailand',  code:'TH', name:'Thailand',  idx:10, sev:{data:2, sys:2, entity:1, workload:2}, anchor:'BOT SorKorChor. 5/2566 (IT risk) · NCSC cloud standard B.E. 2567 · PDPA' },
+    // Comparator from outside APAC: always listed last, never sorted or counted with the ten.
+    { id:'eu',        code:'EU', name:'European Union', idx:11, ref:true, sev:{data:1, sys:1, entity:1, workload:2}, anchor:'DORA · Delegated Regulation (EU) 2024/1774 · GDPR · CRD Art 21b · ECB cloud Guide' }
   ];
 
   var KEY_LAWS = [
@@ -5055,6 +5420,12 @@
         '<rect y="5.33" width="24" height="5.34" fill="#2D2A4A"/>' +
         '<rect y="10.67" width="24" height="2.66" fill="#F4F5F8"/>' +
         '<rect y="13.33" width="24" height="2.67" fill="#A51931"/>' +
+        '</svg>',
+
+    // European Union — blue with a circle of twelve gold stars
+    EU: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">' +
+        '<rect width="24" height="16" fill="#003399"/>' +
+        '<path fill="#FFCC00" d="M12.00,1.78L12.20,2.39L12.85,2.39L12.32,2.77L12.52,3.39L12.00,3.01L11.48,3.39L11.68,2.77L11.15,2.39L11.80,2.39ZM14.67,2.49L14.87,3.11L15.51,3.11L14.99,3.49L15.19,4.10L14.67,3.72L14.14,4.10L14.34,3.49L13.82,3.11L14.47,3.11ZM16.62,4.44L16.82,5.06L17.47,5.06L16.94,5.44L17.14,6.05L16.62,5.67L16.10,6.05L16.30,5.44L15.77,5.06L16.42,5.06ZM17.33,7.11L17.53,7.72L18.18,7.72L17.66,8.11L17.86,8.72L17.33,8.34L16.81,8.72L17.01,8.11L16.49,7.72L17.13,7.72ZM16.62,9.78L16.82,10.39L17.47,10.39L16.94,10.77L17.14,11.39L16.62,11.01L16.10,11.39L16.30,10.77L15.77,10.39L16.42,10.39ZM14.67,11.73L14.87,12.34L15.51,12.34L14.99,12.72L15.19,13.34L14.67,12.96L14.14,13.34L14.34,12.72L13.82,12.34L14.47,12.34ZM12.00,12.44L12.20,13.06L12.85,13.06L12.32,13.44L12.52,14.05L12.00,13.67L11.48,14.05L11.68,13.44L11.15,13.06L11.80,13.06ZM9.33,11.73L9.53,12.34L10.18,12.34L9.66,12.72L9.86,13.34L9.33,12.96L8.81,13.34L9.01,12.72L8.49,12.34L9.13,12.34ZM7.38,9.78L7.58,10.39L8.23,10.39L7.70,10.77L7.90,11.39L7.38,11.01L6.86,11.39L7.06,10.77L6.53,10.39L7.18,10.39ZM6.67,7.11L6.87,7.72L7.51,7.72L6.99,8.11L7.19,8.72L6.67,8.34L6.14,8.72L6.34,8.11L5.82,7.72L6.47,7.72ZM7.38,4.44L7.58,5.06L8.23,5.06L7.70,5.44L7.90,6.05L7.38,5.67L6.86,6.05L7.06,5.44L6.53,5.06L7.18,5.06ZM9.33,2.49L9.53,3.11L10.18,3.11L9.66,3.49L9.86,4.10L9.33,3.72L8.81,4.10L9.01,3.49L8.49,3.11L9.13,3.11Z"/>' +
         '</svg>'
   };
 
@@ -5148,7 +5519,7 @@
     });
     HM.appendChild(headRow);
 
-    var list = COUNTRIES.slice();
+    var list = COUNTRIES.filter(function (c) { return !c.ref; });
     if (sortMode === 'total') {
       list.sort(function (a, b) {
         var ta = a.sev.data + a.sev.sys + a.sev.entity + a.sev.workload;
@@ -5160,8 +5531,22 @@
     } else {
       list.sort(function (a, b) { return a.idx - b.idx; });
     }
+    // The comparator keeps the last row in every sort order.
+    list = list.concat(COUNTRIES.filter(function (c) { return c.ref; }));
 
     list.forEach(function (c) {
+      if (c.ref) {
+        var sep = document.createElement('div');
+        sep.className = 'hm-row';
+        sep.setAttribute('role', 'row');
+        var lab = document.createElement('div');
+        lab.className = 'hm-ref';
+        lab.setAttribute('role', 'cell');
+        lab.setAttribute('aria-colspan', DIMS.length + 1);
+        lab.textContent = 'Comparator · outside APAC';
+        sep.appendChild(lab);
+        HM.appendChild(sep);
+      }
       var tr = document.createElement('div');
       tr.className = 'hm-row';
       tr.setAttribute('role', 'row');
@@ -5368,7 +5753,7 @@
     COUNTRIES.slice().sort(function(a,b){return a.idx-b.idx;}).forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'comp-chip';
+      b.className = 'comp-chip' + (c.ref ? ' ref' : '');
       b.setAttribute('data-id', c.id);
       b.innerHTML = flagHTML(c.code, 'sm') + '<span class="dot"></span>' + c.code + ' &nbsp;' + c.name;
       b.addEventListener('click', function () { toggleCountry(c.id); });

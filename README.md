@@ -9,7 +9,7 @@
 
 ## About
 
-Documents the technology architecture constraints imposed by financial-services regulators across 10 APAC jurisdictions. Covers 12 dimensions per market — data localisation, system localisation, legal-entity segregation, cross-border flow, cloud, cyber resilience, and more — with dated claims and the primary sources listed per market. Targets solutions architects, security architects, and technology-risk leads sizing up regional constraints during workload placement and platform design. Ships as static HTML with no framework and no build step: `index.html` is the brief and `presentation.html` is a slide deck derived from it.
+Documents the technology architecture constraints imposed by financial-services regulators across 10 APAC jurisdictions. Covers 12 dimensions per market — data localisation, system localisation, legal-entity segregation, cross-border flow, cloud, cyber resilience, and more — with dated claims and the primary sources listed per market. One further section covers the European Union, limited to banks supervised by the European Central Bank, as a comparator from outside APAC; it is not counted among the ten. Targets solutions architects, security architects, and technology-risk leads sizing up regional constraints during workload placement and platform design. Ships as static HTML with no framework and no build step: `index.html` is the brief and `presentation.html` is a slide deck derived from it.
 
 ## Usage
 

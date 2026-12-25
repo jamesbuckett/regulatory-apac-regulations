@@ -363,7 +363,7 @@
       grid-template-columns: 1fr;
       gap: var(--space-4);
     }
-    ol.agenda.agenda-2col { grid-template-columns: 1fr 1fr; column-gap: var(--space-7); }
+    ol.agenda.agenda-2col { grid-template-columns: 1fr 1fr; column-gap: var(--space-7); row-gap: var(--space-3); }
     ol.agenda li {
       display: flex;
       align-items: baseline;
@@ -548,6 +548,9 @@
       white-space: nowrap;
     }
     table.compare td { color: var(--text-muted); }
+    /* Comparator row (European Union): set off from the ranked markets above it */
+    table.compare tr.ref-row th,
+    table.compare tr.ref-row td { border-top: 2px solid var(--text); }
     table.compare.tight th,
     table.compare.tight td { padding: var(--space-2) var(--space-4); }
     table.compare .w-term { width: 200px; }
@@ -715,14 +718,15 @@
           <li><span class="agenda-num">10</span> Malaysia</li>
           <li><span class="agenda-num">11</span> Australia</li>
           <li><span class="agenda-num">12</span> Thailand</li>
-          <li><span class="agenda-num">13</span> Comparative Matrix</li>
-          <li><span class="agenda-num">14</span> Comparison Lab</li>
-          <li><span class="agenda-num">15</span> Architecture Decision Flow</li>
-          <li><span class="agenda-num">16</span> Glossary</li>
+          <li><span class="agenda-num">13</span> European Union (comparator)</li>
+          <li><span class="agenda-num">14</span> Comparative Matrix</li>
+          <li><span class="agenda-num">15</span> Comparison Lab</li>
+          <li><span class="agenda-num">16</span> Architecture Decision Flow</li>
+          <li><span class="agenda-num">17</span> Glossary</li>
         </ol>
       </div>
       <aside class="notes">
-        <p>Sixteen sections in source order. Each of the ten jurisdictions follows the same 12-domain structure and closes with five architectural implications; the comparative matrix and glossary close the deck.</p>
+        <p>Seventeen sections in source order. Each of the ten jurisdictions follows the same 12-domain structure and closes with five architectural implications, and so does the European Union comparator from outside APAC; the comparative matrix and glossary close the deck.</p>
       </aside>
     </section>
 
@@ -1336,7 +1340,68 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-35" data-title="Severity Matrix (1/2)">
+    <section class="slide" id="slide-35" data-title="European Union (1/3)">
+      <p class="slide-kicker">Comparator &middot; outside APAC &middot; Domains 01–06</p>
+      <h2 class="slide-title">European Union (1/3)</h2>
+      <div class="slide-body">
+        <ul class="bullets dense">
+          <li><strong>01 Regulatory Bodies</strong> — ECB supervises 112 significant banks; Eurosystem runs T2, TIPS; EBA; EU AML authority (AMLA).</li>
+          <li><strong>02 Data Localisation</strong> — no EU mandate found; DORA sets none (recital 82); contracts must state where data is kept.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — no in-Union rule found; non-EEA banks join TARGET through an EU / EEA branch.</li>
+          <li><strong>04 Legal Entity Segregation</strong> — one EU parent undertaking at EUR 40bn of EU assets; branch rule from 11 Jan 2027.</li>
+          <li><strong>05 Workload Isolation</strong> — public cloud accepted; binding network segmentation; no dedicated-tenancy rule found.</li>
+          <li><strong>06 Cross-Border Data Flow</strong> — GDPR Chapter V; of the ten, only Japan has EU adequacy.</li>
+        </ul>
+      </div>
+      <aside class="notes">
+        <p>The European Union is a comparator from outside APAC and is not counted in the ten. These slides cover EU law and the ECB's own instruments for banks under ECB supervision; Member-State rules are left out.</p>
+        <p><strong>01</strong> — The ECB authorises every bank in the participating Member States and directly supervises the significant ones (112 at 1 Nov 2026); under DORA it is their competent authority. EBA, EIOPA and ESMA draft DORA's technical standards and designate critical ICT providers. <strong>02</strong> — Regulation (EU) 2018/1807 bars Member-State localisation of non-personal data except on public-security grounds; the ECB cloud Guide (non-binding) counts restricting storage locations as good practice.</p>
+        <p><strong>03</strong> — DORA requires redundant ICT capacity and yearly continuity tests; a bank may use a third-country ICT provider designated as critical only if it sets up an EU subsidiary within 12 months (Art 31(12)). <strong>04</strong> — Capital Requirements Directive Arts 21b and 21c; intra-group ICT providers fall under the same DORA rules. <strong>05</strong> — Delegated Regulation (EU) 2024/1774 Arts 8 and 13; the ECB Guide lists multi-tenant risk among those to assess.</p>
+        <p><strong>06</strong> — Japan's adequacy decision is Implementing Decision (EU) 2019/419; transfers to the other nine markets rest on safeguards such as standard contractual clauses, or on a derogation. Fines for breaking the transfer rules go up to EUR 20 million or 4 % of worldwide annual turnover, whichever is higher.</p>
+        <p>GDPR Art 48 recognises a third-country court order to disclose personal data only if it rests on an international agreement, without prejudice to the other transfer grounds. Since 12 Sep 2025 the Data Act (Art 32) makes cloud providers take measures against third-country government access to non-personal data held in the Union where it would conflict with Union or national law.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-36" data-title="European Union (2/3)">
+      <p class="slide-kicker">Comparator &middot; outside APAC &middot; Domains 07–12</p>
+      <h2 class="slide-title">European Union (2/3)</h2>
+      <div class="slide-body">
+        <ul class="bullets dense">
+          <li><strong>07 Cybersecurity Standards</strong> — DORA since 17 Jan 2025; major incidents in 4 h / 24 h, then 72 h and one month.</li>
+          <li><strong>08 API &amp; Open Banking</strong> — PSD2 access to payment accounts; instant payments; Parliament approved PSD3 and PSR, Dec 2026.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — DORA register and contract terms; notice, no approval step found; binding exit plans.</li>
+          <li><strong>10 Licensing &amp; Compliance Tech</strong> — ECB grants bank licences; AML Regulation applies 10 Jul 2027; identity wallets.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — no cipher or TLS version named; key lifecycle rules; strong authentication.</li>
+          <li><strong>12 Key Legislation</strong> — SSM Regulation, CRD, DORA, GDPR, PSD2, Data Act, SIPS Regulation, AI Act.</li>
+        </ul>
+      </div>
+      <aside class="notes">
+        <p><strong>07</strong> — Delegated Regulation (EU) 2025/301 Art 5 sets the incident time limits; a significant bank reports to its national authority, which passes the report to the ECB. Identified banks run threat-led penetration tests at least every 3 years on live production systems; the testing standard was drafted in accordance with TIBER-EU (ECB, 2018; updated 2024). A personal-data breach goes to the data-protection authority within 72 hours where feasible (GDPR).</p>
+        <p>The ECB's own cyber-incident reporting framework for the banks it supervises is being phased out in favour of DORA reporting. Operators of systemically important payment systems fall under the ECB's SIPS Regulation (EU) 2025/1355, which requires a cyber resilience framework and TIBER-EU tests.</p>
+        <p><strong>08</strong> — Delegated Regulation (EU) 2018/389 names no API profile; providers identify themselves with eIDAS qualified certificates. Parliament approved PSD3 and the Payment Services Regulation on 15 Dec 2026; PSD2 governs until they apply. The Financial Data Access proposal is listed for withdrawal in the Commission's 2027 work programme; the digital euro pilot is planned for the second half of 2027.</p>
+        <p><strong>09</strong> — DORA Arts 28–30: a register of ICT contracts, set contract terms and timely notice to the competent authority of planned contracts for critical or important functions. The list of 16 Dec 2026 names 19 critical ICT providers with the EBA as Lead Overseer; the ECB cloud Guide (16 Jul 2025) is non-binding.</p>
+        <p><strong>10</strong> — Regulation (EU) 2024/1624 replaces national laws transposing Directive (EU) 2015/849 on 10 Jul 2027; banks required to use strong user authentication must accept the European Digital Identity Wallet, at the user's request, by 24 Dec 2027. <strong>11</strong> — Delegated Regulation (EU) 2024/1774 Arts 6, 7 and 21; PSD2 Art 97. <strong>12</strong> — AI Act rules for credit scoring apply from 2 Dec 2027; the Digital Omnibus proposal would amend the GDPR and DORA.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-37" data-title="European Union (3/3)">
+      <p class="slide-kicker">Comparator &middot; outside APAC &middot; Architectural Implications</p>
+      <h2 class="slide-title">European Union (3/3)</h2>
+      <div class="slide-body">
+        <ul class="bullets">
+          <li>Keep one inventory of where each ICT service runs and where its data sits; contracts and the DORA register both draw on it.</li>
+          <li>Build DORA's technical standards into the platform baseline — segmented networks, a separate admin network, split environments.</li>
+          <li>Run one incident pipeline against two sets of clocks — DORA's 4 h / 24 h / 72 h / one month and the GDPR's 72 hours.</li>
+          <li>Prove exit for every cloud service behind a critical or important function; exit strategies and transition plans are binding.</li>
+          <li>Treat EU-to-APAC personal-data flows as transfers — only Japan has adequacy, so the other nine markets need safeguards.</li>
+        </ul>
+      </div>
+      <aside class="notes">
+        <p>No EU data-localisation mandate for banks was found: DORA sets no such obligation (recital 82). It binds contract terms, a register of ICT contracts, technical standards and exit planning, and places critical ICT providers under direct oversight. Feeding contracts and the register from one inventory is design advice, not a cited rule.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-38" data-title="Severity Matrix (1/2)">
       <p class="slide-kicker">Comparative Matrix</p>
       <h2 class="slide-title">Localisation &amp; Isolation Severity (1/2)</h2>
       <div class="slide-body">
@@ -1367,7 +1432,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-36" data-title="Severity Matrix (2/2)">
+    <section class="slide" id="slide-39" data-title="Severity Matrix (2/2)">
       <p class="slide-kicker">Comparative Matrix</p>
       <h2 class="slide-title">Localisation &amp; Isolation Severity (2/2)</h2>
       <div class="slide-body">
@@ -1388,17 +1453,18 @@
               <tr><th scope="row">Singapore<span class="jur-code">SG</span></th><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
               <tr><th scope="row">Japan<span class="jur-code">JP</span></th><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
               <tr><th scope="row">Australia<span class="jur-code">AU</span></th><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
+              <tr class="ref-row"><th scope="row">European Union<span class="jur-code">EU &middot; comparator</span></th><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
             </tbody>
           </table>
         </div>
         <p class="table-note">Author's assessment of binding rules as of 25 December 2026 — a design-input heuristic, not a legal conclusion.</p>
       </div>
       <aside class="notes">
-        <p>All multi-tenant workload placement requires institution-level controls regardless of the matrix score; the Workload Isolation rating captures the minimum segregation expectation. Every jurisdiction rates at least Moderate on workload isolation, and no jurisdiction rates None on any dimension.</p>
+        <p>All multi-tenant workload placement requires institution-level controls regardless of the matrix score; the Workload Isolation rating captures the minimum segregation expectation. Every jurisdiction rates at least Moderate on workload isolation, and no jurisdiction rates None on any dimension. The European Union row is a comparator from outside APAC, scored on the same scale and not ranked with the ten.</p>
       </aside>
     </section>
 
-    <section class="slide" id="slide-37" data-title="Matrix — Anchors (1/2)">
+    <section class="slide" id="slide-40" data-title="Matrix — Anchors (1/2)">
       <p class="slide-kicker">Comparative Matrix</p>
       <h2 class="slide-title">Notable anchors (1/2)</h2>
       <div class="slide-body">
@@ -1425,7 +1491,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-38" data-title="Matrix — Anchors (2/2)">
+    <section class="slide" id="slide-41" data-title="Matrix — Anchors (2/2)">
       <p class="slide-kicker">Comparative Matrix</p>
       <h2 class="slide-title">Notable anchors (2/2)</h2>
       <div class="slide-body">
@@ -1443,16 +1509,17 @@
               <tr><th scope="row">Singapore<span class="jur-code">SG</span></th><td>MAS TRM Guidelines &middot; Notices FSM-N05 / FSM-N06 &middot; Notice 658</td></tr>
               <tr><th scope="row">Japan<span class="jur-code">JP</span></th><td>FSA Cybersecurity Guidelines (2024) &middot; FISC Security Guidelines &middot; APPI</td></tr>
               <tr><th scope="row">Australia<span class="jur-code">AU</span></th><td>APRA CPS 234 / CPS 230 &middot; CDR &middot; SOCI</td></tr>
+              <tr class="ref-row"><th scope="row">European Union<span class="jur-code">EU &middot; comparator</span></th><td>DORA &middot; Delegated Regulation (EU) 2024/1774 &middot; GDPR &middot; CRD Art 21b &middot; ECB cloud Guide</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <aside class="notes">
-        <p>Same anchor column, continued for the five lighter-rated jurisdictions in the severity split.</p>
+        <p>Same anchor column, continued for the five lighter-rated jurisdictions in the severity split. The last row is the European Union comparator.</p>
       </aside>
     </section>
 
-    <section class="slide" id="slide-39" data-title="Comparison Lab">
+    <section class="slide" id="slide-42" data-title="Comparison Lab">
       <p class="slide-kicker">Comparison Lab</p>
       <h2 class="slide-title">Side-by-side severity profiles</h2>
       <div class="slide-body">
@@ -1466,7 +1533,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-40" data-title="Architecture Decision Flow">
+    <section class="slide" id="slide-43" data-title="Architecture Decision Flow">
       <p class="slide-kicker">Architecture Decision Flow</p>
       <h2 class="slide-title">Where does this workload live?</h2>
       <div class="slide-body">
@@ -1482,7 +1549,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-41" data-title="Glossary — Regulators (1/3)">
+    <section class="slide" id="slide-44" data-title="Glossary — Regulators (1/3)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Regulators &amp; Supervisory Bodies (1/3)</h2>
       <div class="slide-body">
@@ -1509,7 +1576,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-42" data-title="Glossary — Regulators (2/3)">
+    <section class="slide" id="slide-45" data-title="Glossary — Regulators (2/3)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Regulators &amp; Supervisory Bodies (2/3)</h2>
       <div class="slide-body">
@@ -1536,7 +1603,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-43" data-title="Glossary — Regulators (3/3)">
+    <section class="slide" id="slide-46" data-title="Glossary — Regulators (3/3)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Regulators &amp; Supervisory Bodies (3/3)</h2>
       <div class="slide-body">
@@ -1563,7 +1630,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-44" data-title="Glossary — Instruments (1/5)">
+    <section class="slide" id="slide-47" data-title="Glossary — Instruments (1/5)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Legal Instruments &amp; Prudential Standards (1/5)</h2>
       <div class="slide-body">
@@ -1592,7 +1659,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-45" data-title="Glossary — Instruments (2/5)">
+    <section class="slide" id="slide-48" data-title="Glossary — Instruments (2/5)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Legal Instruments &amp; Prudential Standards (2/5)</h2>
       <div class="slide-body">
@@ -1619,7 +1686,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-46" data-title="Glossary — Instruments (3/5)">
+    <section class="slide" id="slide-49" data-title="Glossary — Instruments (3/5)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Legal Instruments &amp; Prudential Standards (3/5)</h2>
       <div class="slide-body">
@@ -1646,7 +1713,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-47" data-title="Glossary — Instruments (4/5)">
+    <section class="slide" id="slide-50" data-title="Glossary — Instruments (4/5)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Legal Instruments &amp; Prudential Standards (4/5)</h2>
       <div class="slide-body">
@@ -1673,7 +1740,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-48" data-title="Glossary — Instruments (5/5)">
+    <section class="slide" id="slide-51" data-title="Glossary — Instruments (5/5)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Legal Instruments &amp; Prudential Standards (5/5)</h2>
       <div class="slide-body">
@@ -1700,7 +1767,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-49" data-title="Glossary — Concepts (1/3)">
+    <section class="slide" id="slide-52" data-title="Glossary — Concepts (1/3)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Architectural &amp; Security Concepts (1/3)</h2>
       <div class="slide-body">
@@ -1727,7 +1794,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-50" data-title="Glossary — Concepts (2/3)">
+    <section class="slide" id="slide-53" data-title="Glossary — Concepts (2/3)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Architectural &amp; Security Concepts (2/3)</h2>
       <div class="slide-body">
@@ -1754,7 +1821,7 @@
       </aside>
     </section>
 
-    <section class="slide" id="slide-51" data-title="Glossary — Concepts (3/3)">
+    <section class="slide" id="slide-54" data-title="Glossary — Concepts (3/3)">
       <p class="slide-kicker">Glossary</p>
       <h2 class="slide-title">Architectural &amp; Security Concepts (3/3)</h2>
       <div class="slide-body">
@@ -1781,7 +1848,7 @@
       </aside>
     </section>
 
-    <section class="slide slide-closing" id="slide-52" data-title="Closing">
+    <section class="slide slide-closing" id="slide-55" data-title="Closing">
       <p class="slide-kicker">Thanks</p>
       <h2>Thank you</h2>
       <p class="deck-lede">Regulator circulars, distilled into deployment decisions — a design-input heuristic, not a legal conclusion. Verify any rule with qualified counsel before design commitment.</p>
