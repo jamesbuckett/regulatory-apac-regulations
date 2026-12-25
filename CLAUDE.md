@@ -9,13 +9,13 @@ A **research reference** covering financial-services regulatory and technology c
 | Market | Primary Regulator(s) | Key Frameworks |
 |---|---|---|
 | Australia | APRA, ASIC, OAIC | CPS 234, CPS 230, Privacy Act |
-| China | PBOC, CBIRC, CAC | DSL, PIPL, MLPS 2.0, Cybersecurity Law |
+| China | PBOC, NFRA, CAC | DSL, PIPL, MLPS 2.0, Cybersecurity Law |
 | Hong Kong | HKMA, SFC, PCPD | SA-2, OR-2, PDPO |
 | India | RBI, SEBI, MeitY | RBI Cyber Framework, DPDP Act 2023 |
-| Indonesia | OJK, BI, KOMINFO | OJK 11/POJK.03/2022, PDP Law (UU PDP) |
+| Indonesia | OJK, BI, Komdigi | OJK 11/POJK.03/2022, PDP Law (UU PDP) |
 | Japan | FSA, PPC | FISC Security Guidelines, APPI |
 | Malaysia | BNM, Securities Comm. | RMiT, PDPA |
-| Singapore | MAS, IMDA, PDPC | MAS TRM, MAS Notice 644, PDPA |
+| Singapore | MAS, IMDA, PDPC | MAS TRM, MAS Notice FSM-N05, PDPA |
 | Taiwan | FSC, NCC | Cybersecurity Mgmt Act, PDPA |
 | Thailand | BOT, SEC | BOT Notification on IT Risk, PDPA |
 
@@ -46,9 +46,10 @@ For each market, structure findings under:
 
 ## Structure & File Conventions
 
-- One file per market: `markets/<iso2>-<market>.md` (e.g. `markets/sg-singapore.md`).
-- Cross-market comparison tables: `compare/<dimension>.md` (e.g. `compare/data-localisation.md`).
-- Living documents: every file has a **"Last verified"** date in the front matter.
+- `index.html` is the brief: one section per market (`#indonesia` to `#thailand`), then the comparative matrix (`#matrix`), the glossary and the per-market list of primary sources (`#sources`).
+- `presentation.html` is a slide deck derived from `index.html`: update it whenever the page's facts change.
+- `VERIFICATION.md` records the last source check: what was verified, against which sources, and the known gaps.
+- Living document: the page carries a **"Last reviewed"** date in the masthead and in the JSON-LD `dateModified`; update both when facts change.
 
 ## Companion Repo
 

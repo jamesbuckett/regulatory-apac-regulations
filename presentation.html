@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>APAC FinTech Architecture — 10 Jurisdictions, 12 Constraints Each</title>
-  <meta name="description" content="Architect-grade reference on data residency, workload isolation, and cyber rules across 10 APAC jurisdictions — with binding citations.">
+  <meta name="description" content="Reference on data residency, workload isolation and cyber rules for financial institutions in 10 APAC jurisdictions. Primary sources are listed per market on the source page.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -673,8 +673,8 @@
 
     <section class="slide slide-title-page" id="slide-1" data-title="Title">
       <h1>APAC FinTech Architecture — 10 Jurisdictions, 12 Constraints Each</h1>
-      <p class="deck-lede">Architect-grade reference on data residency, workload isolation, and cyber rules across 10 APAC jurisdictions — with binding citations.</p>
-      <p class="deck-meta">James Buckett &middot; July 2026</p>
+      <p class="deck-lede">Reference on data residency, workload isolation and cyber rules for financial institutions in 10 APAC jurisdictions.</p>
+      <p class="deck-meta">James Buckett &middot; December 2026</p>
       <p class="deck-note">Reference only. This brief distils binding instruments into architectural implications. Regulation evolves quickly — verify any rule with qualified counsel before design commitment.</p>
       <ul class="branding" aria-label="Personal links">
         <li><a href="https://github.com/jamesbuckett" rel="noopener noreferrer" target="_blank">
@@ -694,7 +694,7 @@
         </a></li>
       </ul>
       <aside class="notes">
-        <p>A working reference for architects who must turn regulator circulars into deployment decisions. For each of 10 APAC jurisdictions: data residency, workload isolation, cross-border transfer rules, and the binding instrument behind each — plus five architectural implications you can apply this week.</p>
+        <p>A working reference for architects who must turn regulator circulars into deployment decisions. For each of 10 APAC jurisdictions it covers data residency, workload isolation, cross-border transfer rules and the instrument behind each, and closes with five architectural implications. Primary sources are listed per market on the source page.</p>
       </aside>
     </section>
 
@@ -733,32 +733,32 @@
         <ul class="bullets dense">
           <li>Twelve dimensions per jurisdiction — regulator identity through residency, isolation, cryptography, binding legislation.</li>
           <li>Citations name the circular or master direction that constrains architecture — not the headline statute.</li>
-          <li><strong class="sev-strict">Strict</strong> — hard localization or onshore-only processing mandated by statute or binding circular.</li>
+          <li><strong class="sev-strict">Strict</strong> — hard localisation or onshore-only processing mandated by statute or binding circular.</li>
           <li><strong class="sev-moderate">Moderate</strong> — approval, mirroring, or supervisory-access conditions; cross-border permitted.</li>
           <li><strong class="sev-light">Light</strong> — principles-based expectations; notification or best-effort onshore preference.</li>
           <li><strong class="sev-none">None</strong> — no explicit mandate; industry practice and commercial considerations apply.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>The brief distinguishes binding rules (statute / circular) from supervisory expectation (letters, guidance, examination practice) and industry practice (de facto standards). Areas of active regulatory flux are marked Flux.</p>
-        <p>Each country section closes with an Architectural Implications callout — five design constraints a practitioner would apply today. The document ends with a comparative matrix across the four localization / isolation dimensions that most materially determine deployment topology.</p>
+        <p>The brief separates binding rules (statute, regulation, notice or circular) from supervisory guidance and from industry practice (de facto standards), and says where no primary source was found. Instruments read only in Indonesian, Chinese, Japanese or Thai are marked in the Sources list on the source page. Areas of active regulatory flux are marked Flux.</p>
+        <p>Each country section closes with an Architectural Implications callout of five design constraints. On the source page a comparative matrix, a comparison tool, a decision tree, a glossary and the list of sources follow the country sections.</p>
       </aside>
     </section>
 
     <section class="slide" id="slide-4" data-title="At a Glance — Heat Map">
-      <p class="slide-kicker">At a Glance — Localization &amp; Isolation Heat Map</p>
+      <p class="slide-kicker">At a Glance — Localisation &amp; Isolation Heat Map</p>
       <h2 class="slide-title">Regional takeaways — 30-second read</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li><strong>Strictest tier</strong> — China is strict on all four dimensions; India is strict on data and process.</li>
-          <li><strong>Lightest tier</strong> — Australia, Singapore and Japan are permissive on data and entity rules, but all three hold a moderate workload-isolation floor.</li>
-          <li><strong>Hidden trap</strong> — Hong Kong and Thailand rate Light on data but Moderate on workload isolation; easy to under-scope segregation.</li>
-          <li><strong>Most active flux (2024–2026)</strong> — India DPDP rules, Indonesia PDP phase-in, Australia CPS 230 in force, Hong Kong CFI 2.0 rollout.</li>
+          <li><strong>Strictest tier</strong> — China is strict on all four dimensions; India on payment-data storage, Indonesia on system location.</li>
+          <li><strong>Lightest tier</strong> — Australia, Singapore and Japan rate Light on data, process and entity, with a Moderate floor on workload isolation.</li>
+          <li><strong>Hidden trap</strong> — Hong Kong, Singapore, Japan and Australia rate Light on data but Moderate on workload isolation; easy to under-scope segregation.</li>
+          <li><strong>Most active flux (2024–2026)</strong> — India's re-issued RBI directions and DPDP Rules 2025, Indonesia's PBI 10/2025, Malaysia's rewritten RMiT.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>India's nuance: strict on data and process but moderate on entity and workload isolation.</p>
-        <p>The source page carries an interactive colour-coded heat map of binding severity across the four topology-shaping dimensions — columns can be toggled, and hovering any cell shows the governing instrument. The severity data itself appears later in this deck as the comparative matrix.</p>
+        <p>India and Indonesia are each strict on one dimension and moderate on the other three. Also in flux: Taiwan's amended Cyber Security Management Act, Australia's CPS 230 and Hong Kong's critical-infrastructure ordinance (Cap. 653) all took effect in 2025–2026.</p>
+        <p>The source page carries an interactive colour-coded heat map of severity across the four localisation and isolation dimensions — buttons sort the rows, and hovering a cell shows its anchor instrument. The severity data itself appears later in this deck as the comparative matrix.</p>
       </aside>
     </section>
 
@@ -767,19 +767,19 @@
       <h2 class="slide-title">Indonesia (1/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>01 Regulatory Bodies</strong> — OJK (prudential &amp; conduct), BI (payments), Kominfo (data), BSSN (cyber).</li>
-          <li><strong>02 Data Localization</strong> — BI 19/14/PBI/2017: payment data onshore; POJK 11/2022 allows offshore with approval.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — GPN switching, clearing &amp; settlement onshore; onshore DR preferred.</li>
-          <li><strong>04 Legal Entity Segregation</strong> — local PT subsidiary or KCBA branch; fintechs must be Indonesian entities.</li>
-          <li><strong>05 Workload Isolation</strong> — public cloud permitted; payment switching and keys dedicated, with onshore HSM.</li>
-          <li><strong>06 Cross-Border Data Flow</strong> — PDP Law 27/2022: adequacy, safeguards or consent; BI restricts payment data.</li>
+          <li><strong>01 Regulatory Bodies</strong> — OJK (prudential &amp; conduct), BI (payments), Komdigi (data), BSSN (cyber).</li>
+          <li><strong>02 Data Localisation</strong> — PBI 10/2025: payments processed onshore; POJK 11/2022: offshore needs prior OJK permission.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — GPN switching, clearing &amp; settlement onshore; bank data centre and DR in Indonesia.</li>
+          <li><strong>04 Legal Entity Segregation</strong> — PT subsidiary or KCBLN branch; non-bank payment providers must be Indonesian entities.</li>
+          <li><strong>05 Workload Isolation</strong> — public cloud permitted; payment processing onshore; no rule on dedicated tenancy or HSM found.</li>
+          <li><strong>06 Cross-Border Data Flow</strong> — PDP Law in order: equal or higher protection, safeguards, consent; BI limits payment data.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>02</strong> — GR 71/2019 relaxed the general mandate, splitting public-scope (government) from private-scope ESOs; financial services keep tighter sectoral rules. Bank customer / transaction data may be mirrored offshore with an onshore primary copy and regulator access.</p>
-        <p><strong>03</strong> — Core payment authorization and fraud screening on domestic rails execute onshore; regional DR permitted for non-payment workloads with OJK consent; cross-border admin / DevOps allowed under OJK-approved access controls.</p>
-        <p><strong>04</strong> — Intra-group outsourcing permitted under POJK 9/POJK.03/2016 with documented oversight and local board accountability; local director accountability for IT risk is supervisory practice.</p>
-        <p><strong>05</strong> — Logical tenancy isolation acceptable for customer PII when supported by controls; production / non-production segregation explicit in OJK TRM. <strong>06</strong> — insurance and capital-markets carve-outs largely align with banking TRM.</p>
+        <p><strong>01</strong> — Komdigi is the renamed Kominfo. <strong>02</strong> — GR 71/2019 relaxed the general mandate, splitting public-scope (government) from private-scope ESOs; financial services keep tighter sectoral rules. No mirroring rule found: bank systems may sit offshore only under an OJK permission (POJK 11/POJK.03/2022 Art. 35), limited to six listed system categories, and OJK's FAQ keeps core banking in Indonesia. PBI 10/2025 Art. 122: payment processing abroad needs BI approval.</p>
+        <p><strong>03</strong> — Payment initiation, authorisation, clearing and settlement must run on systems in Indonesia (PBI 10/2025 Art. 122). Under POJK 11/POJK.03/2022, banks keep both the data centre and the DR centre in Indonesia (Art. 35); an offshore site needs OJK permission and is limited to six system categories; transaction processing by an offshore IT service provider also needs OJK permission (Art. 39).</p>
+        <p><strong>04</strong> — POJK 9/POJK.03/2016 lets banks hand low-risk supporting work to Indonesian legal entities; IT service providers, including related parties, fall under POJK 11/POJK.03/2022 Arts 29–34 and PADK 1/2026. Board accountability for IT is set by regulation: POJK 11/POJK.03/2022 Arts 4–7 define directors' and commissioners' duties and require an IT steering committee.</p>
+        <p><strong>05</strong> — No OJK text on tenancy models and no BI rule on dedicated tenancy or HSM found; SEOJK 29/SEOJK.03/2022 lists separation of development and testing from production. <strong>06</strong> — other sectors follow the banking pattern: OJK's summary of POJK 4/POJK.05/2021 (non-bank institutions, including insurers) and POJK 13/2025 Art. 57 (securities underwriters and broker-dealers) describe the same onshore data-centre rule, with OJK approval for offshore placement (Indonesian only).</p>
       </aside>
     </section>
 
@@ -788,19 +788,19 @@
       <h2 class="slide-title">Indonesia (2/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>07 Cybersecurity Standards</strong> — POJK 11/2022 (ISO 27001 / NIST-aligned); OJK incidents ~24 h, BI disruptions 1 h.</li>
-          <li><strong>08 API &amp; Open Banking</strong> — SNAP standard mandatory for payment providers; OAuth 2.0, mTLS, signed payloads.</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — material outsourcing needs OJK notification and exit plans; payment CSPs onshore.</li>
-          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AML per Law 8/2010 (PPATK); e-KYC via Dukcapil biometrics; IKD digital ID.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+; customer MFA mandatory; onshore HSM for payment-switching keys.</li>
+          <li><strong>07 Cybersecurity Standards</strong> — POJK 11/2022 (no specific standard prescribed); notify OJK within 24 h, BI within 1 h.</li>
+          <li><strong>08 API &amp; Open Banking</strong> — SNAP (BI, 2021): staged deadlines ran to 30 Jun 2025; OAuth 2.0, signed requests, TLS 1.3.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — OJK access in contract; offshore cloud needs prior OJK permission; payment CSPs onshore.</li>
+          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AML per Law 8/2010 (PPATK); e-KYC needs two factors, one biometric; IKD digital ID.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — SNAP requires TLS 1.3; customer MFA mandatory; no HSM rule found in BI or OJK texts.</li>
           <li><strong>12 Key Legislation</strong> — UU ITE, GR 71/2019, PDP Law 27/2022, POJK 11/2022, BI PBI payment rules.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — Annual penetration testing, quarterly vulnerability scans; red-teaming is a supervisory expectation for systemically important banks.</p>
-        <p><strong>08</strong> — SNAP (Standar Nasional Open API Pembayaran, BI 2021) has phased onboarding; data-sharing beyond payments stays voluntary / industry-led. <strong>09</strong> — concentration risk addressed via demonstrable alternative-provider plans.</p>
-        <p><strong>10</strong> — e-KYC under POJK 12/POJK.03/2018 (digital banking) with biometric liveness. <strong>11</strong> — BI payment rails prescribe cipher suites and key-rotation intervals; no mandated national algorithm, SNI / international standards accepted.</p>
-        <p><strong>12</strong> — UU ITE is Law 11/2008 as amended by Law 19/2016 and Law 1/2024; PBI 23/6/PBI/2021 covers payment service providers.</p>
+        <p><strong>07</strong> — Banks run vulnerability-based testing at a frequency they set, and scenario-based cyber testing at least once a year, reported to OJK within 10 working days (POJK 11/POJK.03/2022 Arts 23–25). Incident notification is followed by a report: banks to OJK within 5 working days (Art. 60); payment system operators (banks and non-banks providing payment services or infrastructure) to BI within 3 calendar days (PADG 32/2025 Art. 206).</p>
+        <p><strong>08</strong> — SNAP (Standar Nasional Open API Pembayaran): set by BI in 2021 (PADG 23/15/PADG/2021), managed by ASPI since 1 Sep 2023. No open-banking mandate beyond payments was found; PBI 10/2026 (29 Oct 2026) governs payment-system data. <strong>09</strong> — banks must run effective control and monitoring, especially where material activities are concentrated in one IT service provider (POJK 11/POJK.03/2022, elucidation of Art. 30); the regulation does not require an alternative-provider plan.</p>
+        <p><strong>10</strong> — e-KYC under POJK 21/2023 on Digital Services by Commercial Banks (in force 22 Dec 2023; it revoked POJK 12/POJK.03/2018): two authentication factors, one biometric; banks may use data held by government agencies. <strong>11</strong> — TLS 1.2 fallback with four named AES-GCM suites was allowed only until 30 Jun 2026 (SNAP Technical and Security Standard v1.0.2); SNAP names SHA256withRSA, HMAC_SHA512 and AES-256; no mandated national algorithm, SNI / international standards accepted.</p>
+        <p><strong>12</strong> — UU ITE is Law 11/2008 as amended by Law 19/2016 and Law 1/2024. PDP Law: compliance transition ended 17 Oct 2024; implementing GR 33/2026 applies from 16 Jan 2027. POJK 11/POJK.03/2022 is implemented by SEOJK 29/SEOJK.03/2022 and PADK 1/2026. BI rules: PBI 10/2025 (Payment System Industry; in force 31 Mar 2026), PBI 10/2026 (Payment System Data) and PBI 19/8/PBI/2017 (GPN); PBI 23/6/PBI/2021 on Payment Service Providers survives only where consistent.</p>
       </aside>
     </section>
 
@@ -809,15 +809,15 @@
       <h2 class="slide-title">Indonesia (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>Payment workloads onshore — dedicated VPC, onshore HSM, primary and DR inside Indonesia.</li>
-          <li>Non-payment workloads may process cross-border with OJK notification — design a clean data-classification boundary.</li>
-          <li>SNAP-compliant API gateway with mTLS and signed JWS payloads; key material stays onshore.</li>
-          <li>GPN / QRIS routing gateway inside Indonesia — foreign switching not permitted for domestic transactions.</li>
+          <li>Payment processing onshore — data centre and DR centre in Indonesia; dedicated tenancy and onshore HSM are design choices, not cited rules.</li>
+          <li>Offshore bank systems need prior OJK permission and must fit one of six categories; core banking stays onshore — draw the boundary there.</li>
+          <li>SNAP-compliant API gateway (OAuth 2.0 access tokens, X-SIGNATURE request signing, TLS 1.3) for participant-facing endpoints.</li>
+          <li>GPN / QRIS switching in Indonesia for domestic transactions — processing outside Indonesia needs BI approval (PBI 10/2025 Art. 122).</li>
           <li>Incident pipelines — 24-hour OJK notification and 1-hour BI disruption channel — must survive a CSP outage.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>The classification boundary exists so only non-sensitive, non-payment data (CRM, analytics, collaboration) exits the country. Both regulator-notification channels are architectural dependencies in their own right: they must keep working while the cloud provider is down.</p>
+        <p>The system boundary follows the six categories OJK may permit outside Indonesia — for example group-integrated risk management or AML, or internal management systems; core banking stays onshore. Onshore payment processing rests on PBI 10/2025 Art. 122; dedicated tenancy and an onshore HSM are design choices, not cited rules. Both regulator-notification channels are architectural dependencies in their own right: they must keep working while the cloud provider is down.</p>
       </aside>
     </section>
 
@@ -827,18 +827,18 @@
       <div class="slide-body">
         <ul class="bullets dense">
           <li><strong>01 Regulatory Bodies</strong> — RBI (banks, payments), SEBI, IRDAI, CERT-In (cyber), NPCI (UPI rails).</li>
-          <li><strong>02 Data Localization</strong> — RBI circular (6 Apr 2018): payment-system data stored only in India.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — domestic authorization, clearing, settlement in India; NPCI on-soil hosting.</li>
-          <li><strong>04 Legal Entity Segregation</strong> — Indian-incorporated payment aggregators; local CIO / CISO and board IT committee.</li>
-          <li><strong>05 Workload Isolation</strong> — IT Governance Direction 2023: segregation; dedicated core-banking and HSM environments.</li>
-          <li><strong>06 Cross-Border Data Flow</strong> — DPDP 2023 negative-list model (rules pending); payment localization overrides.</li>
+          <li><strong>02 Data Localisation</strong> — RBI Operational Governance Directions (24 Dec 2026): payment-system data stored only in India.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — processing abroad allowed with 24-hour data return; no on-soil hosting rule found.</li>
+          <li><strong>04 Legal Entity Segregation</strong> — Indian-incorporated non-bank payment aggregators; board IT committee, Head of IT, CISO.</li>
+          <li><strong>05 Workload Isolation</strong> — RBI Cybersecurity &amp; Technology Directions 2026: segregation; no dedicated CBS/HSM rule found.</li>
+          <li><strong>06 Cross-Border Data Flow</strong> — DPDP from May 2027: allowed unless country restricted; payment localisation overrides.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>02</strong> — RBI Circular DPSS.CO.OD.No. 2785/06.08.005/2017-18 applies to all payment-system operators including foreign schemes; KYC documents keep an onshore primary with offshore mirroring permitted under access and deletion guarantees.</p>
-        <p><strong>03</strong> — NPCI requires direct connectivity into its Mumbai / Hyderabad / Chennai data centres; DR must be in India in a different seismic zone; overseas admin access must be governed, logged and CERT-In compliant.</p>
-        <p><strong>04</strong> — Foreign banks operate as branches or wholly-owned subsidiaries; PA-PG Master Direction (2020, updated 2024). Group platforms allowed under the outsourcing direction with effective local control.</p>
-        <p><strong>05</strong> — Zero-trust not explicit but strongly aligned with the Digital Payment Security Controls direction. <strong>06</strong> — SEBI Cloud Framework (2023) and IRDAI outsourcing rules add accessibility and audit rights.</p>
+        <p><strong>02</strong> — RBI (Payment Systems – Operational Governance) Directions, 2026 replaced the 2018 circular; the rule (para 4) applies to all payment-system operators and participants, banks included (RBI FAQ, 26 Jun 2019); foreign-leg data may also be stored abroad. KYC: no general location rule found in the RBI KYC Directions 2025; video-KYC data and recordings must be stored in India, as must all original records where a foreign service provider is used (Outsourcing Directions 2025).</p>
+        <p><strong>03</strong> — Data processed abroad should be deleted there and brought back within one business day or 24 hours, whichever is earlier (RBI FAQ, 26 Jun 2019). No public NPCI or RBI source found for on-soil hosting or direct connectivity; NPCI's UPI circular says user PII is to reside in a bank or bank-owned data centre. DR: banks' sites "geographically well separated", non-bank PSOs in another seismic zone; neither says "within India". Admin access: no overseas-specific rule found.</p>
+        <p><strong>04</strong> — Foreign banks operate as branches or wholly-owned subsidiaries. RBI Master Direction on Regulation of Payment Aggregator (15 Sep 2025, updated 11 Nov 2026): non-bank PAs must be Indian-incorporated and RBI-authorised; payment gateways fall outside its scope. Governance: foreign banks in branch mode may use head-office or regional committees and follow "comply or explain". Group platforms allowed under the outsourcing direction with effective local control.</p>
+        <p><strong>05</strong> — Segregated development, test and production environments; multi-tenant cloud permitted with bank-controlled keys and HSMs (Outsourcing Directions 2025). Zero trust not named in RBI's 2026 cybersecurity or digital payment security directions; SEBI's CSCRF (20 Aug 2024) requires regulated entities to follow a Zero Trust Model. <strong>06</strong> — SEBI Cloud Services Framework (Mar 2023) and IRDAI's 2024 Regulations (reg. 53, outsourcing) each give the regulator access and audit rights.</p>
       </aside>
     </section>
 
@@ -847,18 +847,18 @@
       <h2 class="slide-title">India (2/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>07 Cybersecurity Standards</strong> — CERT-In: 6-hour incident reporting, 180-day onshore logs; SEBI CSCRF (2024).</li>
-          <li><strong>08 API &amp; Open Banking</strong> — Account Aggregator consent framework; UPI; OAuth 2.0, signed JWS, mTLS to NPCI.</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — RBI draft cloud framework (2024); SEBI framework sets CSP selection and audit.</li>
+          <li><strong>07 Cybersecurity Standards</strong> — CERT-In: 6-hour incident reports, 180-day logs in Indian jurisdiction; SEBI CSCRF (2024).</li>
+          <li><strong>08 API &amp; Open Banking</strong> — Account Aggregator consent framework; UPI: no OAuth 2.0, JWS, mTLS or FAPI requirement found.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — RBI Outsourcing Directions 2025 cover cloud; SEBI framework sets CSP selection and audit.</li>
           <li><strong>10 Licensing &amp; Compliance Tech</strong> — PMLA / FIU-IND reporting; Aadhaar e-KYC and video KYC; CKYCR registry.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+; 2FA for card-not-present; CCA-approved signatures; FIPS L3 HSMs.</li>
-          <li><strong>12 Key Legislation</strong> — IT Act 2000, DPDP Act 2023, RBI Payment Security &amp; IT Governance Directions.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — no TLS version named; digital-payment 2FA; CCA-licensed CAs; HSMs typically FIPS L3.</li>
+          <li><strong>12 Key Legislation</strong> — IT Act 2000; DPDP Act 2023 and Rules 2025; RBI directions on payments, cyber and outsourcing.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — RBI Cyber Security Framework in Banks (2016) plus Master Direction on Digital Payment Security Controls (2021); CERT-In Directions (28 Apr 2022) also mandate NTP sync to NPL/NIC; annual red-teaming for SCB/PSB, VAPT twice-yearly, ISO 27001 and PCI-DSS widespread.</p>
-        <p><strong>08</strong> — The AA model is an RBI-regulated NBFC-AA consent architecture (ReBIT specs); UPI is ISO 20022-aligned with 2.0 / AutoPay extensions; ONDC (Beckn protocol) influences payment orchestration; FAPI-like profiles being adopted.</p>
-        <p><strong>09</strong> — MeitY empanelment historically for government workloads; banks pick STQC / empanelled providers for sensitive workloads. <strong>11</strong> — keys held onshore for payment-system functions. <strong>12</strong> — includes SPDI Rules 2011 and CERT-In Directions 2022; DPDP rules notified Jan 2025.</p>
+        <p><strong>07</strong> — RBI Cybersecurity and Technology Directions and Digital Payment Security Controls Directions (both 31 Jul 2026): banks report cyber incidents to RBI within six hours of detection. CERT-In: clocks traceable to NIC or NPL time; its FAQ allows logs abroad if producible in reasonable time (Q35) but keeps financial-transaction logs and records in India (Q36). Banks: vulnerability assessment at least six-monthly, penetration testing at least yearly for critical systems.</p>
+        <p><strong>08</strong> — The AA model is an RBI-regulated NBFC-AA consent architecture; participants are expected to adopt ReBIT's technical specifications (RBI Account Aggregator Directions 2025, paras 32–33). UPI has 2.0 / AutoPay extensions; NPCI's UPI Consolidated Circular (18 Sep 2026) does not mention ISO 20022 and refers to validating digital signatures; no OAuth 2.0, JWS, mTLS or FAPI requirement was found in it. ONDC (Beckn protocol) influences payment orchestration.</p>
+        <p><strong>09</strong> — MeitY empanelment historically for government workloads; SEBI's cloud framework limits regulated entities to MeitY-empanelled CSPs whose data centres hold valid STQC audit status, while RBI's Outsourcing Directions 2025 set no empanelment condition. <strong>11</strong> — no RBI rule found requiring keys to be held onshore; in cloud, the bank must control keys and HSMs. <strong>12</strong> — includes SPDI Rules 2011 and CERT-In Directions 2022; DPDP Rules 2025 notified 13 Nov 2025, full effect May 2027.</p>
       </aside>
     </section>
 
@@ -867,15 +867,15 @@
       <h2 class="slide-title">India (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>All payment data — at rest, in processing, in backup — resides in India: CBS, switch and HSM with in-country DR.</li>
+          <li>Payment data and backups only in India; if processed abroad, return within a business day or 24 hours. Design advice: CBS, HSM, DR onshore.</li>
           <li>Strict classification and tokenisation so overseas analytics see only non-payment, de-identified records.</li>
-          <li>CERT-In-aligned logging: 180-day onshore retention, NPL/NIC time sync, a 6-hour incident workflow.</li>
-          <li>Account Aggregator consent flows and RBI-compliant video-KYC; CKYCR as the canonical KYC store.</li>
-          <li>Treat cross-border movement as policy-controlled egress — expect a restricted subset under DPDP rules.</li>
+          <li>CERT-In-compliant logs: rolling 180-day retention in India, clocks traceable to NIC or NPL time; 6-hour incident reports to CERT-In and RBI.</li>
+          <li>Account Aggregator consent flows and RBI-compliant video-KYC; CKYCR as the reference KYC record store (a design choice, not a rule).</li>
+          <li>Policy-controlled egress: DPDP may restrict notified-country transfers and bar Significant Data Fiduciaries from exporting specified data.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>The DPDP negative list was still draft as of Jan 2025 — architect on the assumption that some categories of personal data will be barred from leaving India, so egress must be a controllable policy point rather than an ambient capability.</p>
+        <p>DPDP Rules 2025 were notified on 13 Nov 2025; s.16 and Rule 15 take effect in May 2027. The Central Government may restrict transfers of personal data to any country it notifies, and Significant Data Fiduciaries may be barred from exporting specified data (Rule 13(4)) — so egress must be a controllable policy point rather than an ambient capability.</p>
       </aside>
     </section>
 
@@ -884,19 +884,19 @@
       <h2 class="slide-title">Taiwan (1/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>01 Regulatory Bodies</strong> — FSC (integrated), CBC (central bank), NCC / MODA (ICT), PIPC (privacy, phasing in).</li>
-          <li><strong>02 Data Localization</strong> — no general statute; core banking data onshore by supervisory expectation.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — core platform and ledger onshore with onshore DR; FISC rails on-soil.</li>
-          <li><strong>04 Legal Entity Segregation</strong> — branch or subsidiary; subsidiaries required for securities and insurance.</li>
-          <li><strong>05 Workload Isolation</strong> — public cloud for non-core; core banking, AML, card issuance dedicated or isolated.</li>
-          <li><strong>06 Cross-Border Data Flow</strong> — PDPA Art. 21 lets FSC restrict transfers; cross-strait under national-security review.</li>
+          <li><strong>01 Regulatory Bodies</strong> — FSC (integrated), CBC (central bank), MODA (cyber), NCC (telecoms), PDPC (not yet established).</li>
+          <li><strong>02 Data Localisation</strong> — no general statute; cloud rule: material retail systems' customer data in Taiwan in principle.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — no blanket onshore rule; FSC approval to outsource material retail systems abroad.</li>
+          <li><strong>04 Legal Entity Segregation</strong> — branch or subsidiary; securities firms may branch; insurers: FSC permission and licence.</li>
+          <li><strong>05 Workload Isolation</strong> — cloud use not limited by workload class; self-regulatory BAROC norm: tenant segregation.</li>
+          <li><strong>06 Cross-Border Data Flow</strong> — PDPA Art. 21 lets FSC restrict transfers; no Mainland China restriction found for finance.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>02</strong> — FSC can restrict specific datasets by sectoral notification under PDPA Art. 21; credit information (JCIC) and NCC Taiwan rails are strictly onshore.</p>
-        <p><strong>03</strong> — Domestic clearing runs through Financial Information Service Co. (FISC) and the TWD large-value RTGS (CBC); offshore processing of non-core functions needs FSC outsourcing pre-approval.</p>
-        <p><strong>04</strong> — Group-platform sharing allowed with pre-approved outsourcing; local board-level IT governance required. <strong>05</strong> — production / non-production segregation and privileged access audited in annual FSC examinations; the CSP market pairs domestic operators (Chunghwa Telecom) with hyperscale regions.</p>
-        <p><strong>06</strong> — otherwise individual consent plus purpose limitation.</p>
+        <p><strong>02</strong> — Cloud rule (FSC outsourcing regulations, Art. 19): if customer data of a material retail financial business information system is offshore, important customer data is backed up in Taiwan unless the FSC approves otherwise. The FSC may restrict cross-border transfers by financial institutions under PDPA Art. 21 (four listed grounds); no such FSC order found as at Dec 2026. Credit information (JCIC) and credit card clearing (NCCC): no published onshore-only rule found.</p>
+        <p><strong>03</strong> — Domestic interbank clearing via Financial Information Service Co., Ltd. (FISC); TWD large-value RTGS via the CBC Interbank Funds Transfer System (CIFS). Offshore outsourcing is permitted on conditions (Art. 17); only material retail financial business information systems need FSC approval (Art. 18). FSC Q&amp;A (Oct 2023; Chinese only): an offshore DR environment able to restore such a system also needs approval; offshore public-cloud cold storage of backups does not.</p>
+        <p><strong>04</strong> — Foreign bank branches may hand operations to head office or other overseas branches (Arts 17–18); an officer authorised by head office may consent in place of a board resolution. <strong>05</strong> — production / non-production segregation and privileged-account controls come from the Bankers Association (BAROC) cyber security baseline (Chinese only; self-regulatory); no annual FSC examination cycle was found in a primary source. Domestic providers include Chunghwa Telecom.</p>
+        <p><strong>06</strong> — No separate transfer-consent rule: the general PDPA collection and use rules apply. The 11 Nov 2025 amendment (not yet in force) moves the Art. 21 power to the PDPC. The one Art. 21 restriction located is in an NCC letter of 25 Sep 2012 (Chinese only; cited in a Ministry of Justice letter of 21 Aug 2018), restricting communications and broadcasting operators from sending subscriber data to Mainland China; current status not confirmed.</p>
       </aside>
     </section>
 
@@ -905,18 +905,18 @@
       <h2 class="slide-title">Taiwan (2/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>07 Cybersecurity Standards</strong> — FSC e-banking security regulations; Action Plan 4.0 red-teaming; ~2 h reporting.</li>
-          <li><strong>08 API &amp; Open Banking</strong> — voluntary three-phase framework via FISC; FAPI-aligned, mTLS, OAuth 2.0.</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — FSC pre-approval for material cloud; on-site audit rights; documented exit.</li>
-          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AML under Money Laundering Control Act; eKYC via TWID / JCIC; FIDO liveness.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+, MFA mandatory; GCA / TWCA national PKI; FIPS L3 HSMs onshore.</li>
-          <li><strong>12 Key Legislation</strong> — Banking Act Art. 45-1, PDPA, Cyber Security Management Act 2018, FSC outsourcing rules.</li>
+          <li><strong>07 Cybersecurity Standards</strong> — self-regulatory BAROC e-banking standards; FSC Resilience Blueprint; 30-min phone report.</li>
+          <li><strong>08 API &amp; Open Banking</strong> — voluntary, self-regulatory 3-phase scheme; standards unpublished, FAPI alignment unconfirmed.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — FSC approval: only material retail systems overseas; third-party audit option; exit plans.</li>
+          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AML: Money Laundering Control Act; remote ID via TWID, Fast-ID; FIDO is not liveness.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — no TLS version stated; MFA risk-tiered; GCA / TWCA PKI; no HSM-location rule found.</li>
+          <li><strong>12 Key Legislation</strong> — Banking Act Art. 45-1, PDPA, Cyber Security Management Act (amended 2025), FSC outsourcing rules.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — The FSC Regulations Governing Standards for Information System &amp; Security Management of Electronic Banking prescribe controls, logging and incident reporting; ISO 27001 and PCI-DSS widely adopted; ~2 hours applies to material service disruption.</p>
-        <p><strong>08</strong> — Phases: (1) public information, (2) customer information with consent, (3) transaction information. <strong>09</strong> — outsourcing regulations amended Jul 2019 with 2022 clarifications; SOC 2 / ISAE 3402 reports plus local attestations acceptable in lieu of on-site audit.</p>
-        <p><strong>10</strong> — MJIB acts as FIU; eKYC also runs through the National Credit Card Center. <strong>11</strong> — RSA-2048 / ECDSA-P256 for signatures; Electronic Signatures Act amended 2024. <strong>12</strong> — PDPA dates from 1995, amended 2023.</p>
+        <p><strong>07</strong> — The Bankers Association (BAROC) e-banking standards are self-regulatory, acknowledged by the FSC. The FSC Resilience Blueprint (30 Dec 2025) succeeds the 2020 and 2022 action plans. Material cyber incidents: telephone report to the FSC Banking Bureau within 30 minutes of confirmation, written details within 7 business days (FSC rule; Chinese only); designated critical infrastructure providers also report within 1 hour under the Cyber Security Management Act regulations.</p>
+        <p><strong>08</strong> — Phases (Chinese-only sources): (1) public information (Sep 2019), (2) customer information with consent (Dec 2020), (3) transaction information (rules noted by the FSC, 16 Jan 2024). FISC's standards are unpublished, so FAPI, mTLS and OAuth 2.0 alignment cannot be confirmed. <strong>09</strong> — outsourcing regulations rewritten 25 Aug 2023, last amended 13 Apr 2026; other cloud outsourcing needs no approval but must meet Art. 19; banks may commission an independent third-party audit.</p>
+        <p><strong>10</strong> — MJIB acts as FIU; remote identity checks draw on the NCCC and FISC card-holder verification platform; Fast-ID is JCIC-convened FIDO authentication. <strong>11</strong> — BAROC minimums (Chinese only): AES-128 or 3DES-112, RSA-2048 or ECC-256; MFA is not required across the board; TWCA is not a state CA; Electronic Signatures Act amended 2024. <strong>12</strong> — PDPA dates from 1995; 11 Nov 2025 amendment not yet in force; Cyber Security Management Act fully amended 24 Sep 2025, in force 1 Dec 2025.</p>
       </aside>
     </section>
 
@@ -925,15 +925,15 @@
       <h2 class="slide-title">Taiwan (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>Core banking, ledger and customer master onshore with Taiwan DR; auditable FSC access for CSP-hosted components.</li>
-          <li>FSC pre-approval for material cloud outsourcing — deliver reversibility and exit design at approval, not after.</li>
-          <li>Integrate FISC rails and JCIC over onshore private connectivity; no cross-region routing of domestic settlements.</li>
-          <li>FAPI-grade open-banking façade, aligned to the FISC phase applicable to the institution's licence.</li>
-          <li>Design consent capture, purpose-limitation tagging and cross-border hooks now — PIPC is still maturing.</li>
+          <li>Cloud-hosted material retail systems: customer data in Taiwan, or a Taiwan backup unless FSC approves otherwise; keep FSC and CBC access.</li>
+          <li>FSC approval to outsource a material retail system overseas; contingency plan in the application; contract migration, data duties up front.</li>
+          <li>Design advice, not a published rule: FISC rails and JCIC over onshore private links; avoid cross-region routing of domestic settlements.</li>
+          <li>Build the Open API façade to FISC's standards (unpublished; FAPI alignment cannot be verified); each Open Banking phase is voluntary.</li>
+          <li>Plan for the PDPC (2025 PDPA amendment, not yet in force): design consent capture, purpose-limitation tagging and cross-border hooks now.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>PIPC was established in 2024 with phased operationalization — the retrofit cost of consent and purpose-limitation plumbing is the reason to build the hooks before the regulator finishes standing up.</p>
+        <p>The PDPC (Personal Data Protection Commission) is not yet established as at Dec 2026; its Preparatory Office was inaugurated on 5 Dec 2023. PDPA Art. 1-1 (added 31 May 2023, amended 11 Nov 2025; effective date not set) names the PDPC as authority; the 2025 amendment (not yet in force) adds breach reporting to it and moves the Art. 21 transfer-restriction power to it. The Taiwan backup in the first bullet covers important customer data (Art. 19).</p>
       </aside>
     </section>
 
@@ -942,18 +942,18 @@
       <h2 class="slide-title">Japan (1/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>01 Regulatory Bodies</strong> — FSA (regulator), BOJ (BOJ-NET), PPC (APPI), FISC (de facto security guidelines).</li>
-          <li><strong>02 Data Localization</strong> — no statutory mandate; FSA access on request; audit rights for offshore data.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — BOJ-NET and Zengin on-soil; core ledger and AML onshore by convention.</li>
-          <li><strong>04 Legal Entity Segregation</strong> — branches common; named local CIO / CISO accountability; FSA ring-fencing.</li>
-          <li><strong>05 Workload Isolation</strong> — public cloud broadly permitted; FISC guidelines drive isolation and key separation.</li>
-          <li><strong>06 Cross-Border Data Flow</strong> — APPI: consent, adequacy or safeguards; EU–Japan mutual adequacy in place.</li>
+          <li><strong>01 Regulatory Bodies</strong> — FSA (regulator), BOJ (BOJ-NET), PPC (APPI), FISC (voluntary security guidelines).</li>
+          <li><strong>02 Data Localisation</strong> — no statutory mandate; FSA access on request; contracts expected to cover inspection overseas.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — BOJ-NET connection systems in Japan; no onshore mandate found for core ledgers.</li>
+          <li><strong>04 Legal Entity Segregation</strong> — branches common; CISO expected, no residency rule found; asset ring-fencing statutory.</li>
+          <li><strong>05 Workload Isolation</strong> — public cloud broadly permitted; FSA Guidelines require encryption, key-lifecycle management.</li>
+          <li><strong>06 Cross-Border Data Flow</strong> — APPI: consent, PPC-designated country or equivalent measures; EU–Japan mutual adequacy.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>02</strong> — Resolution-planning and records-retention obligations often drive de facto onshore copies. <strong>03</strong> — BOJ-NET and Zengin (RTGS / ACH) must be operated by Japanese-licensed operators; DR is typically a second domestic region in a different seismic zone (FISC guidance).</p>
-        <p><strong>04</strong> — Subsidiaries required for certain securities / insurance business; ring-fencing is implicit through the FSA Comprehensive Supervisory Guidelines. <strong>05</strong> — privileged-access management, segregation of duties and production / non-production separation explicitly prescribed; zero-trust gaining traction via FSA cyber strategy.</p>
-        <p><strong>06</strong> — APPI amended 2022; FSA may attach extra supervisory conditions in outsourcing approvals.</p>
+        <p><strong>02</strong> — No data-location rule found; the Deposit Insurance Act (Art 55-2) requires depositor databases that can be supplied to the Deposit Insurance Corporation without delay on request. <strong>03</strong> — BOJ-NET is run by the BOJ (overseas-office terminals: policy announced 21 Apr 2017), Zengin by Zengin-Net, the licensed fund-clearing organisation; FSA supervisory guidelines expect off-site backup for important systems; no seismic-zone or region rule found (FISC text is paid, not checked).</p>
+        <p><strong>04</strong> — Securities and insurance need separately registered or licensed entities, which may be foreign-firm branches; foreign bank branches must hold assets in Japan against their capital (Banking Act Art 47-2); no infrastructure ring-fencing rule. <strong>05</strong> — privileged-access management and segregation of duties are fundamental measures in the FSA Guidelines on Cybersecurity, development / production separation a recommended one; zero trust noted in the FSA's Feb 2022 cyber policy.</p>
+        <p><strong>06</strong> — APPI Art 28 (2020 amendment in force 1 Apr 2022): transfer abroad needs prior consent with information, unless the recipient is in a PPC-designated equivalent country (EEA, UK) or maintains equivalent measures under PPC standards. Sectoral: the PPC/FSA financial-sector personal-information guidelines (Art 13) add written consent in principle and checks on the recipient country's regime; no outsourcing-approval step was found.</p>
       </aside>
     </section>
 
@@ -962,18 +962,18 @@
       <h2 class="slide-title">Japan (2/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>07 Cybersecurity Standards</strong> — FISC Guidelines at examination; FSA threat-led testing; &lt;24 h reporting.</li>
-          <li><strong>08 API &amp; Open Banking</strong> — Banking Act 2017 open-API: contractual EPSP model, no central mandate.</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — FSA notification for material outsourcing; ISMAP-listed CSPs referenced.</li>
-          <li><strong>10 Licensing &amp; Compliance Tech</strong> — APTCP AML; eKYC via selfie + ID or My Number IC chip; JAFIC as FIU.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+; CRYPTREC informs algorithms; MFA for high-risk; onshore HSM.</li>
-          <li><strong>12 Key Legislation</strong> — Banking Act, APPI (2022), FIEA, FISC Guidelines 10th edition (2024 revisions).</li>
+          <li><strong>07 Cybersecurity Standards</strong> — FISC Guidelines voluntary; TLPT recommended; notify FSA immediately, no hour figure set.</li>
+          <li><strong>08 API &amp; Open Banking</strong> — 2017 Banking Act: open APIs by EPSP contract, no central mandate.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — no general FSA outsourcing notification found; ISMAP listed by BOJ, not in FSA Guidelines.</li>
+          <li><strong>10 Licensing &amp; Compliance Tech</strong> — APTCP AML; eKYC: selfie + ID (abolished 1 Apr 2027), IC chip, JPKI; JAFIC as FIU.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — no FSA TLS rule or HSM wording; CRYPTREC: TLS 1.2+; phishing-resistant MFA default.</li>
+          <li><strong>12 Key Legislation</strong> — Banking Act, APPI (amended 2020; 2026 amendment not yet in force), FIEA, FISC Guidelines 14th ed.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — FISC Security Guidelines (10th edition series) are the de facto examination standard; FSA Cybersecurity Policy / Practical Guidelines (updated 2024) set threat-led testing for G-SIBs / D-SIBs; reporting is "without delay", in practice under 24 hours for material events; ISO 27001 / NIST CSF mapping and PCI-DSS are common.</p>
-        <p><strong>08</strong> — Banks publish APIs under contracts with Electronic Payment Service Providers; JBA API standards; FAPI alignment growing — bilateral rather than a centralized CDR-style scheme.</p>
-        <p><strong>09</strong> — Exit / reversibility plans expected; concentration risk highlighted in supervisory communications. <strong>11</strong> — no mandated national algorithm family.</p>
+        <p><strong>07</strong> — FISC Security Guidelines (14th edition, 25 Mar 2026): voluntary industry standard, cited as a reference in FSA supervisory guidelines. FSA Guidelines on Cybersecurity (4 Oct 2024): regular threat-led penetration testing (TLPT) is recommended for major institutions and financial market infrastructures. Incidents: tell the FSA immediately, then file the report form; no hour figure is set. Designated operators also report under the 2025 cyber response Act from 1 Oct 2026.</p>
+        <p><strong>08</strong> — Banks publish APIs under contracts with Electronic Payment Service Providers; JBA API standards; FAPI alignment growing — bilateral rather than a centralised CDR-style scheme.</p>
+        <p><strong>09</strong> — Supervisory guideline III-3-3-4 expects contract terms on supervisory requests, sub-outsourcing and termination; designated operators pre-file core-system changes under the Economic Security Promotion Act; concentration risk highlighted in supervisory communications. <strong>11</strong> — no mandated national algorithm family; CRYPTREC's TLS guideline recommends a TLS 1.2 floor; phishing-resistant MFA by default for login and withdrawals (supervisory guideline amendment, 27 Feb 2026).</p>
       </aside>
     </section>
 
@@ -982,15 +982,15 @@
       <h2 class="slide-title">Japan (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>Anchor core banking, BOJ-NET and Zengin connectivity on-soil; DR in a second seismic region.</li>
-          <li>Map CSP controls to the FISC Security Guidelines — the lingua franca of FSA examination.</li>
+          <li>Keep BOJ-NET connection systems in Japan (no Zengin location rule found); plan DR on off-site backup systems for important systems.</li>
+          <li>Map CSPs and controls to the FSA Guidelines on Cybersecurity and the FISC Security Guidelines; the supervisory guideline points to both.</li>
           <li>Use EU–Japan adequacy for group analytics on that axis; avoid mixing non-adequate regions.</li>
           <li>Integrate My Number / JPKI for eKYC; design onboarding with pluggable identity evidence.</li>
-          <li>Publish open-API endpoints at FAPI grade; formalise EPSP partner onboarding as change management.</li>
+          <li>Publish open-API endpoints on OAuth 2.0; use the FISC API connection checklist; formalise EPSP partner onboarding as change management.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>Japan is light on statute but heavy on examination practice — FISC alignment is what the supervisor actually tests against, which is why it functions as the control taxonomy for cloud architecture here.</p>
+        <p>DR follows the FSA supervisory guideline on off-site backup; no seismic-zone or region rule found (FISC text is paid, not checked). The FISC Security Guidelines are a voluntary industry standard; the supervisory guideline points to both them and the FSA Guidelines on Cybersecurity (4 Oct 2024). Pair EU–Japan mutual adequacy (23 Jan 2019) with contractual safeguards. FAPI is not a Japanese regulatory standard, hence OAuth 2.0 and the FISC API connection checklist.</p>
       </aside>
     </section>
 
@@ -1000,17 +1000,17 @@
       <div class="slide-body">
         <ul class="bullets dense">
           <li><strong>01 Regulatory Bodies</strong> — NFRA (prudential), PBOC (payments), CSRC, CAC (cyber &amp; data), SCA (cryptography).</li>
-          <li><strong>02 Data Localization</strong> — CSL: CIIOs store personal and important data onshore; PBOC keeps financial data onshore.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — CNAPS, NUCC, UnionPay, NetsUnion clearing onshore; onshore DR and ops.</li>
-          <li><strong>04 Legal Entity Segregation</strong> — local subsidiary / JV licensing; the system of record must be local.</li>
-          <li><strong>05 Workload Isolation</strong> — MLPS 2.0 grades 1–5; financial core is Level 3+ on dedicated environments.</li>
+          <li><strong>02 Data Localisation</strong> — CSL: CIIOs store personal &amp; important data in China; Order 768: non-bank payment data onshore.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — PBOC, UnionPay, NUCC clearing onshore; no in-force onshore-DR rule for banks found.</li>
+          <li><strong>04 Legal Entity Segregation</strong> — JV / WFOE licensing; locally incorporated banks run core systems independently in China.</li>
+          <li><strong>05 Workload Isolation</strong> — MLPS 2.0 grades 1–5; Level 3+ means annual testing; no dedicated-infrastructure mandate found.</li>
           <li><strong>06 Cross-Border Data Flow</strong> — PIPL routes: CAC assessment, standard contract, or certification.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>01</strong> — NFRA formed 2023, absorbing CBIRC; MPS enforces MLPS. <strong>02</strong> — PIPL and DSL (both 2021) reinforce onshore storage and add cross-border assessment regimes; bank-card transactions stay on UnionPay rails onshore; the CIIP Regulation (2021) formalises CIIO designation.</p>
-        <p><strong>03</strong> — Admin / DevOps access from outside China is generally disallowed for CIIO workloads — onshore operations teams required; "two-location, three-centre" multi-active DR patterns are standard.</p>
-        <p><strong>04</strong> — Securities / fund management usually needs a JV or WFOE with specific licences; local CIO / CISO and IT governance board are supervisory norms. <strong>05</strong> — public cloud only for non-CIIO workloads from licensed domestic CSPs. <strong>06</strong> — March 2024 CAC regulations relaxed thresholds, but they still apply to financial data; "important data" catalogues are in flux.</p>
+        <p><strong>01</strong> — NFRA formed 2023, absorbing CBIRC; MPS enforces MLPS. <strong>02</strong> — PIPL and DSL (both 2021) reinforce onshore storage and add cross-border assessment regimes; non-bank payment institutions complete processing, settlement and data storage of domestic transactions in China (State Council Order No. 768, Art 19, in force 1 May 2024); cards issued and used in China go through domestic clearing infrastructure; CIIP Regulations: sector regulators identify CII and notify operators.</p>
+        <p><strong>03</strong> — No in-force rule barring offshore administration of CIIO workloads was found: MPS guiding opinions (2020) ask for assessment and controls where remote maintenance over the internet is needed; an NFRA consultation draft (10 Jul 2026) would require CII to be operated and maintained in China. No in-force onshore-DR or "two-location, three-centre" rule for banks was found; non-bank payment institutions keep business systems and backups in China (Order No. 768, Art 18).</p>
+        <p><strong>04</strong> — Securities / fund management usually needs a JV or WFOE with specific licences; locally incorporated banks appoint a CIO and set up an IT management committee (CBRC 2009 Guidelines); a CISO is not named in the in-force texts found. <strong>05</strong> — public cloud is available from licensed domestic CSPs; CIIO cloud purchases that may affect national security go through cybersecurity review. <strong>06</strong> — CAC Order No. 16 (March 2024) relaxed thresholds; "important data" catalogues are in flux.</p>
       </aside>
     </section>
 
@@ -1019,18 +1019,18 @@
       <h2 class="slide-title">China (Mainland) (2/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>07 Cybersecurity Standards</strong> — MLPS 2.0 (GB/T 22239), CIIP Regulation, JR/T 0071; immediate CAC reporting.</li>
-          <li><strong>08 API &amp; Open Banking</strong> — no unified scheme; PBOC JR/T 0185 sets API security; NetsUnion routes super-apps.</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — foreign CSPs only via licensed partners (AWS × Sinnet, Azure × 21Vianet).</li>
-          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AML Law (amended 2024); MPS ID verification for eKYC; e-CNY expected.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — SM2 / SM3 / SM4 mandated; SCA-certified HSMs; keys onshore.</li>
-          <li><strong>12 Key Legislation</strong> — CSL 2017, DSL 2021, PIPL 2021, CIIP 2021, Crypto Law 2020, CAC flow rules 2024.</li>
+          <li><strong>07 Cybersecurity Standards</strong> — MLPS 2.0 (GB/T 22239), CIIP Regulations, JR/T 0071; 1 h (CIIOs) / 4 h incident reporting.</li>
+          <li><strong>08 API &amp; Open Banking</strong> — no mandatory rule found; JR/T 0185 (recommended) on API security; NetsUnion routes super-apps.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — AWS, Azure still via Chinese partners; MIIT pilot lifts foreign-equity caps in four areas.</li>
+          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AML Law (revised 2024); PBOC-built ID verification for eKYC; no e-CNY mandate found.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — SM2 / SM3 / SM4 recommended; CII uses certified products; no key-location rule found.</li>
+          <li><strong>12 Key Legislation</strong> — CSL 2017 (amended 2025), DSL 2021, PIPL 2021, CIIP 2021, Crypto Law 2019, CAC flow rules 2024.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — Incident reporting to CAC and sector regulators under CSL is immediate / within hours for material events; regular "HW / 护网" attack-defence drills organised by MPS and industry.</p>
-        <p><strong>08</strong> — Alipay and WeChat Pay act as quasi-open-access rails under PBOC supervision. <strong>09</strong> — data sovereignty is absolute for CIIOs; NFRA / PBOC outsourcing rules require notification or approval for material outsourcing; JR/T 0201 drives cloud-native modernisation.</p>
-        <p><strong>10</strong> — PBOC CAMLMAC reporting; facial recognition common in eKYC. <strong>11</strong> — Commercial Cryptography Law (2020) with SM9 also in the family; payment messaging typically signed SM2/SM3; MFA for customer and privileged access. <strong>12</strong> — Counter-Espionage Law amended 2023 also relevant.</p>
+        <p><strong>07</strong> — Incident reporting: "relatively major" incidents and above within 1 hour for CIIOs and 4 hours for other operators (CAC National Cybersecurity Incident Reporting Measures, in force 1 Nov 2025); PBOC business areas: 1-hour brief report, 24-hour incident report (PBOC Order No. 4 of 2025, in force 1 Aug 2025; both Chinese only); JR/T 0071—2020 (MLPS implementation guidelines) is a recommended standard; regular "HW / 护网" attack-defence drills organised by MPS and industry.</p>
+        <p><strong>08</strong> — Alipay and WeChat Pay act as quasi-open-access rails under PBOC supervision. <strong>09</strong> — the MIIT pilot (10 Apr 2024, via Xinhua) covers data-centre services, subject to MIIT approval; CIIOs may export personal information and important data where business requires, after a security assessment (CSL Art 39); banks report listed outsourcing to the regulator 20 working days before signing, with no approval step (CBIRC IT Outsourcing Risk Supervision Measures 2021, Art 37).</p>
+        <p><strong>10</strong> — PBOC CAMLMAC reporting; face recognition is not to be the only method where another works (CAC / MPS Order No. 19, in force 1 Jun 2025); no rule requiring retail payment apps to integrate e-CNY was found. <strong>11</strong> — Cryptography Law (in force 1 Jan 2020) names no algorithm; SM2 / SM3 / SM4 / SM9 are recommended national standards; SCA model approval for HSMs ended on 1 Jan 2020; MFA for customer and privileged access. <strong>12</strong> — Counter-Espionage Law amended 2023 also relevant.</p>
       </aside>
     </section>
 
@@ -1039,15 +1039,15 @@
       <h2 class="slide-title">China (Mainland) (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>Fully onshore stack — licensed domestic CSP or JV, SM-family crypto, SCA-certified HSMs, onshore SRE; assume no foreign admin access.</li>
-          <li>Design MLPS Level-3+ controls from day one — graded testing, dedicated SecOps, MPS go-live approval.</li>
+          <li>Design advice: fully onshore stack — licensed domestic CSP or locally run hyperscaler region, SM-family and certified crypto, onshore SRE.</li>
+          <li>Design for MLPS Level 3+ from the start — public-security filing, graded testing before go-live and at least annually, dedicated SecOps.</li>
           <li>Treat cross-border data as a compliance project: map "important data", budget CAC assessment lead times, minimise egress.</li>
-          <li>Integrate CNAPS, NUCC, NetsUnion and UnionPay via approved domestic connectivity; roadmap e-CNY for retail.</li>
-          <li>Local entity, local CIO / CISO, local board, local system of record — offshore platforms cannot be the book of record.</li>
+          <li>Integrate PBOC's HVPS / BEPS / IBPS, NUCC and UnionPay via approved domestic connectivity; consider e-CNY for retail (no rule requires it).</li>
+          <li>Local entity, CIO and IT management committee, core systems run independently in China — the rules for locally incorporated banks.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>Egress minimisation in practice means tokenisation and aggregation before anything leaves the mainland estate. The go-live approval from MPS for rated systems is a schedule dependency most global programmes underestimate.</p>
+        <p>Bullet 1 is design advice: the texts name no algorithm and no in-force rule bars offshore administration. Egress minimisation means tokenisation and aggregation before data leaves the mainland estate. MLPS Level 3+: graded testing by a qualified body before go-live and at least annually; filing starts at Level 2. The core-systems rule sits in the CBRC IT Risk Management Guidelines 2009, Art 7(11) (Chinese only); foreign bank branches are not expressly covered.</p>
       </aside>
     </section>
 
@@ -1057,17 +1057,17 @@
       <div class="slide-body">
         <ul class="bullets dense">
           <li><strong>01 Regulatory Bodies</strong> — HKMA (banking &amp; payments), SFC (securities &amp; virtual assets), IA, PCPD (privacy).</li>
-          <li><strong>02 Data Localization</strong> — none statutory; records "readily available" in HK; PDPO s.33 not in force.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — CHATS RTGS and FPS onshore; offshore processing under SA-2 non-objection.</li>
-          <li><strong>04 Legal Entity Segregation</strong> — local incorporation or branch; Manager-in-Charge names accountable individuals.</li>
-          <li><strong>05 Workload Isolation</strong> — cloud accepted (HKMA Circular, Aug 2022); logical isolation, customer-managed keys.</li>
-          <li><strong>06 Cross-Border Data Flow</strong> — PDPO: consent plus safeguards; GBA pilots create mainland arrangements.</li>
+          <li><strong>02 Data Localisation</strong> — none statutory; SA-2 expects timely HK availability of outsourced data.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — CHATS RTGS and FPS onshore; offshore processing after prior HKMA discussion (SA-2).</li>
+          <li><strong>04 Legal Entity Segregation</strong> — local bank or branch; SFC Manager-In-Charge regime; banks notify s.72B managers to HKMA.</li>
+          <li><strong>05 Workload Isolation</strong> — cloud accepted (Practice Guide 2026); tenant isolation; independent key control good practice.</li>
+          <li><strong>06 Cross-Border Data Flow</strong> — PDPO s.33 not in operation, so no statutory transfer bar; voluntary GBA Standard Contract.</li>
         </ul>
       </div>
       <aside class="notes">
         <p><strong>02</strong> — PCPD guidance encourages the recommended Model Clauses even though s.33 is dormant; the mainland regime may bite on HK entities handling Chinese customers' data.</p>
-        <p><strong>03</strong> — CHATS and FPS run under HKMA / HKICL with direct onshore connectivity for participants; DR is typically intra-territory plus a regional secondary with documented site-resilience.</p>
-        <p><strong>05</strong> — The 2022 circular also introduced the Shared Assessments Programme for CSP due-diligence reuse; zero-trust / segmentation aligns with the C-RAF framework. <strong>06</strong> — GBA pilots include wealth-management connect and mBridge e-CNY experiments.</p>
+        <p><strong>03</strong> — CHATS and FPS run onshore under HKMA / HKICL; FPS has settlement participants (licensed banks in CHATS) and clearing participants (stored-value-facility licensees that settle through a settlement participant). HKMA sets no DR geography: TM-G-2 (31 May 2022) expects alternate sites "sufficiently distanced to avoid being affected by the same disaster".</p>
+        <p><strong>05</strong> — The HKMA Practice Guide on Cloud Adoption (8 Jan 2026) supersedes the Aug 2022 cloud guidance and lets institutions draw on independent assurance reports and pooled audits of CSPs; independent key control (BYOK, HSM) is good practice "where practicable"; zero-trust / segmentation aligns with the C-RAF framework. <strong>06</strong> — the data protection principles still apply; GBA Standard Contract for cross-boundary personal information: pilot Dec 2023, all sectors from 1 Nov 2024.</p>
       </aside>
     </section>
 
@@ -1076,18 +1076,18 @@
       <h2 class="slide-title">Hong Kong SAR (2/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>07 Cybersecurity Standards</strong> — CFI 2.0: C-RAF, iCAST attack simulation, CIR development; &lt;24 h reporting.</li>
-          <li><strong>08 API &amp; Open Banking</strong> — Open API Framework Phases I–IV (transactional rolling out); CDI for SME data.</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — SA-2 non-objection for material outsourcing; rehearsed exit plans.</li>
-          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AMLO / JFIU; biometric remote onboarding; iAM Smart digital identity.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+ per TM-E-1; strong customer authentication; FIPS HSMs onshore.</li>
-          <li><strong>12 Key Legislation</strong> — Banking Ordinance, PDPO, SPM TM-E-1 / SA-2, CFI 2.0, Cloud Circular 2022.</li>
+          <li><strong>07 Cybersecurity Standards</strong> — CFI 2.0: C-RAF (with iCAST), PDP, CISP; notify HKMA "immediately" (no hour figure).</li>
+          <li><strong>08 API &amp; Open Banking</strong> — Open API Framework Phases I–IV (IV ongoing); CDI for SME data.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — SA-2: discuss banking-related outsourcing with HKMA in advance; tested exit plans.</li>
+          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AMLO / JFIU; remote account opening: iAM Smart step-up or equivalent by 31 Mar 2027.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — TM-E-1 names no TLS version; TLS 1.2+ is practice; 2FA before high-risk transactions.</li>
+          <li><strong>12 Key Legislation</strong> — Banking Ordinance, PDPO, SPM TM-E-1 / SA-2, CFI 2.0, Practice Guide on Cloud Adoption (Jan 2026).</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — CFI 2.0's three pillars: C-RAF assessment, iCAST intelligence-led attack simulation, CIR professional development; SFC and IA publish their own cyber codes; significant disruption is reportable immediately, other material events "as soon as practicable" (&lt;24 h in practice).</p>
-        <p><strong>08</strong> — CDI (Commercial Data Interchange) shares consented corporate data across banks to accelerate SME credit; API security is OAuth 2.0, mTLS, signed JWTs.</p>
-        <p><strong>09</strong> — Concentration-risk assessment formalised; AWS / Azure / Alibaba HK regions widely used. <strong>10</strong> — remote onboarding per HKMA 2019/2020 guidance; SFC VATP licensing (Jun 2023) covers virtual-asset onboarding. <strong>11</strong> — 2FA is a long-standing norm; onshore HSMs preferred for regulator access.</p>
+        <p><strong>07</strong> — CFI 2.0's three pillars: C-RAF (risk and maturity assessment, with iCAST intelligence-led simulation testing), the Professional Development Programme (PDP) and the Cyber Intelligence Sharing Platform (CISP); SFC and IA publish their own guidelines; notify the HKMA "immediately" of a significant incident (circular 22 Jun 2010; no hour figure); designated critical-infrastructure operators also report under Cap. 653 within 12 hours (core function disrupted) or 48 hours.</p>
+        <p><strong>08</strong> — CDI (Commercial Data Interchange) launched 24 Oct 2022: with the enterprise's consent, banks retrieve its commercial data from public and private data providers, mainly for SME credit. API security: the 2018 Open API Framework recommends OAuth 2.0 for authorisation, TLS for transport and X.509 certificates; it does not mention mTLS, signed JWTs or FAPI.</p>
+        <p><strong>09</strong> — assess dependence on individual CSPs or locations (Practice Guide 4A); AWS, Azure, Google Cloud and Alibaba Cloud run Hong Kong regions (vendor documentation). <strong>10</strong> — remote onboarding per the 3 Sep 2026 HKMA circular; iAM Smart step-up deadline: 4 Dec 2026 circular; SFC VATP licensing since Jun 2023. <strong>11</strong> — TM-E-1: 2FA before high-risk transactions; independent key control (BYOK, HSM) is good practice "where practicable"; no onshore preference for keys is stated.</p>
       </aside>
     </section>
 
@@ -1096,15 +1096,15 @@
       <h2 class="slide-title">Hong Kong SAR (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>Onshore HK regions for customer data, CHATS / FPS connectivity and the primary system of record; regional DR with proven recovery.</li>
+          <li>Design advice, not a rule: onshore HK regions for customer data, CHATS / FPS and the system of record; regional DR with proven recovery.</li>
           <li>Design to C-RAF and iCAST from the outset — threat modelling and SOC maturity belong in the target state.</li>
-          <li>Expose Open-API Phase III/IV endpoints at FAPI grade, with CDI integration for SME credit journeys.</li>
-          <li>Use iAM Smart for consented identity and remote onboarding; fail open to branch where assurance is insufficient.</li>
-          <li>GBA flows: hold mainland customer data to PRC-grade controls — never blend it into the HK-only estate.</li>
+          <li>Expose Open API Phase III/IV endpoints to the 2018 HKMA Framework (OAuth 2.0, TLS, X.509; FAPI not mentioned); integrate CDI for SME credit.</li>
+          <li>iAM Smart step-up (or equivalent) lifts the transfer restriction on remotely opened accounts; otherwise send the customer to a branch.</li>
+          <li>GBA flows: Mainland law governs export of Mainland personal information (GBA Standard Contract route); keep it out of the HK-only estate.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>PRC-grade controls for GBA data means SM-family cryptography and PIPL treatment. The failure mode is a single blended data estate where mainland-origin records silently inherit HK-only controls.</p>
+        <p>For GBA cross-boundary flows, Mainland law governs the export of Mainland personal information, and the voluntary GBA Standard Contract (pilot Dec 2023; all sectors from 1 Nov 2024) is the facilitation route. Keep that data apart from the Hong Kong-only data estate. No Hong Kong source requires SM-series cryptography.</p>
       </aside>
     </section>
 
@@ -1114,17 +1114,17 @@
       <div class="slide-body">
         <ul class="bullets dense">
           <li><strong>01 Regulatory Bodies</strong> — MAS (integrated regulator &amp; central bank), PDPC (privacy), CSA (national cyber).</li>
-          <li><strong>02 Data Localization</strong> — no mandate; cross-border processing permitted with timely regulator access.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — MEPS+, FAST, PayNow onshore; offshore processing under controls.</li>
-          <li><strong>04 Legal Entity Segregation</strong> — licence classes per activity; group outsourcing with local CIO / CISO.</li>
-          <li><strong>05 Workload Isolation</strong> — multi-tenant cloud fully accepted; MAS TRM 2021 controls; Cloud Advisory 2021.</li>
-          <li><strong>06 Cross-Border Data Flow</strong> — PDPA: consent plus comparable protection; ASEAN MCCs; APEC CBPR.</li>
+          <li><strong>02 Data Localisation</strong> — no statutory mandate; offshore processing permitted; Notice 658: MAS audit, records on request.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — domestic rails MEPS+, FAST, PayNow; offshore processing under controls; 4-hour RTO.</li>
+          <li><strong>04 Legal Entity Segregation</strong> — licence types; group outsourcing allowed; CIO / CISO expected; no residency rule found.</li>
+          <li><strong>05 Workload Isolation</strong> — multi-tenant cloud permitted as outsourcing; TRM 2021 and cloud advisory controls non-binding.</li>
+          <li><strong>06 Cross-Border Data Flow</strong> — PDPA: enforceable comparable protection, or consent; ASEAN MCCs; APEC / Global CBPR.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>02</strong> — MAS Notice 658 and outsourcing notices require records retrievable in Singapore with the FI keeping legal custody; CSP representations and warranties expected.</p>
-        <p><strong>03</strong> — Domestic rails run under MAS / ABS governance; DR is principle-based and proportionate — offshore DR allowed if risk-managed with demonstrable recovery to an onshore or equivalently controlled site.</p>
-        <p><strong>04</strong> — Full banks, wholesale banks and DPT licensees under the Payment Services Act 2019; significant FIs need a locally accountable Board IT Committee. <strong>05</strong> — TRM articulates IAM, segregation, encryption, logging; the Cloud Advisory covers concentration risk, exit strategy and continuity; zero-trust and API-gateway security are current supervisory expectations.</p>
+        <p><strong>02</strong> — Notice 658 para 7.1: banks' material outsourcing agreements must provide for MAS audit of the service provider and records on request; for agreements made on or before 11 Dec 2024 it applies from their next extension (para 14.2). Data must be retrievable on MAS request. No "legal custody" or reps-and-warranties rule found in Notice 658. Non-binding Guidelines on Outsourcing: banks should avoid jurisdictions that may impede prompt MAS access.</p>
+        <p><strong>03</strong> — MEPS+ (run by MAS), FAST (administered by the Singapore Clearing House Association) and PayNow (ABS); the Singapore Payments Network is due to take over the national payment schemes from early 2027. Notice FSM-N05 (binding, banks): RTO of not more than 4 hours for each critical system; unscheduled downtime capped at 4 hours in any 12 months. No onshore-recovery rule found: FSM-N05 sets a recovery time, not a location; wider BCM guidance is principles-based, non-binding.</p>
+        <p><strong>04</strong> — Full banks, wholesale banks and DPT licensees (DPT under the Payment Services Act 2019); non-binding guidelines expect a CIO and a CISO, or equivalents — no residency rule or mandatory Board IT Committee found. <strong>05</strong> — IAM, segregation, encryption and logging controls span the public-cloud advisory, Guidelines on Outsourcing Annex 2 and TRM 2021, all non-binding; the advisory says FIs should consider zero-trust and not assume API gateways alone suffice for API security.</p>
       </aside>
     </section>
 
@@ -1133,18 +1133,18 @@
       <h2 class="slide-title">Singapore (2/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>07 Cybersecurity Standards</strong> — TRM 2021; Notice 655 cyber hygiene; Notice 644: 1-hour incident reporting.</li>
-          <li><strong>08 API &amp; Open Banking</strong> — SGFinDex via Singpass; MAS/ABS API Playbook (OAuth 2.0, FAPI, mTLS).</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — outsourcing notices: regulator access, audit, exit clauses; concentration watched.</li>
-          <li><strong>10 Licensing &amp; Compliance Tech</strong> — Notice 626 AML; Singpass / Myinfo eKYC; Singpass Face Verification.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+ with PFS; MFA universal, SMS-OTP phased out; FIPS L3+ HSMs.</li>
+          <li><strong>07 Cybersecurity Standards</strong> — TRM 2021; Notice FSM-N06 cyber hygiene; Notice FSM-N05: 1-hour incident reporting.</li>
+          <li><strong>08 API &amp; Open Banking</strong> — SGFinDex via Singpass; ABS-MAS API Playbook 2016 (OAuth 2.0, OIDC, TLS 1.2; no FAPI or mTLS).</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — Notice 658: MAS audit, records access, termination terms; semi-annual register to MAS.</li>
+          <li><strong>10 Licensing &amp; Compliance Tech</strong> — Notice 626 AML; Singpass / Myinfo eKYC.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+, PFS, FIPS L3+ HSMs: practice; MFA binding for admin &amp; customer-data access.</li>
           <li><strong>12 Key Legislation</strong> — Banking Act, Payment Services Act 2019, PDPA, Cybersecurity Act 2018, MAS TRM + Notices.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — Notice 655 covers patch, MFA, privilege, malware, secure configuration and security updates; Notice 644 requires a root-cause report within 14 days of the 1-hour notification; AASE adversarial attack simulation applies to systemically important FIs.</p>
-        <p><strong>08</strong> — SGFinDex spans banks, CPF, HDB, IRAS and insurers; open banking is facilitated and standardised rather than compelled. <strong>10</strong> — STRO is the FIU.</p>
-        <p><strong>11</strong> — Key management with dual control and split knowledge. <strong>12</strong> — the Notices family includes 655 / 644 / 634 / 1121 plus the Cloud Advisory 2021; the Cybersecurity Act 2018 carries the CII designation regime.</p>
+        <p><strong>07</strong> — Notices FSM-N05 / FSM-N06 replaced Notices 644 / 655 on 10 May 2024. FSM-N06: six binding requirements for banks — administrative accounts, security patches, security standards, network perimeter defence, malware protection, MFA. FSM-N05: root-cause and impact report within 14 days; since 1 Feb 2026 reports should go through MAS-Tx, with an initial report within 24 hours. AASE: red-team testing that the non-binding TRM Guidelines (para 13.4) say an FI should perform.</p>
+        <p><strong>08</strong> — SGFinDex spans banks, CPF, HDB, IRAS and insurers; open banking is facilitated and standardised rather than compelled. <strong>10</strong> — STRO is the FIU; Singpass Face Verification is open only to selected FIs with MAS-approved use cases.</p>
+        <p><strong>11</strong> — MFA is binding for critical-system administrative accounts and internet access to customer information (FSM-N06); the OTP phase-out for digital-token users (MAS and ABS, 9 Jul 2024) is not a notice rule. TRM section 10.2 (non-binding) on key management has no dual-control or split-knowledge wording. <strong>12</strong> — Notices FSM-N05 / FSM-N06 and 658 / 1121, plus the public-cloud advisory 2021; the amended Cybersecurity Act lets virtual systems be designated as CII from 31 Oct 2025.</p>
       </aside>
     </section>
 
@@ -1153,15 +1153,15 @@
       <h2 class="slide-title">Singapore (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>Architect freely across regions — but evidence timely regulator access to records in Singapore, contractually and technically.</li>
-          <li>Bake TRM 2021 and Notice 655 controls into CI/CD — hardening baselines, patch SLAs, MFA, privileged access.</li>
-          <li>Engineer detection-to-notification as a pipeline: the 1-hour Notice 644 SLA needs runbooks and automation.</li>
-          <li>Build on Singpass / Myinfo for onboarding and SGFinDex for data sharing; FAPI-grade security is the minimum bar.</li>
-          <li>Prove exit: portability, data extraction and alternative-provider topologies — tabletop-tested and documented.</li>
+          <li>Architect across regions — but evidence MAS audit and records access wherever the provider sits; binding 4-hour RTO for critical systems.</li>
+          <li>Build TRM Guidelines (2021) and Notice FSM-N06 controls into CI/CD — hardening baselines, patch SLAs, MFA, privileged access.</li>
+          <li>Hit the 1-hour Notice FSM-N05 notification deadline (then the 24-hour initial and 14-day root-cause reports) with runbooks and automation.</li>
+          <li>Build on Singpass / Myinfo (onboarding) and SGFinDex (data sharing); Singpass APIs must meet FAPI 2.0 by 31 Dec 2026 — a platform condition.</li>
+          <li>Prove exit: portability, data extraction and alternative providers should be planned and tested; banks must document disruption measures.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>Singapore trades localization mandates for evidence obligations — the architecture question is not "where may it run" but "can you demonstrate access, control and exit on demand".</p>
+        <p>Singapore has no statutory data-localisation mandate — the architecture question is not "where may it run" but whether you can evidence MAS audit and records access at the provider wherever it sits (Notice 658 para 7.1) and meet the binding 4-hour RTO for critical systems (Notice FSM-N05). Exit planning and testing rest on non-binding guidance; documented measures to minimise disruption if a provider fails or is terminated are binding on banks (Notice 658 para 4.1).</p>
       </aside>
     </section>
 
@@ -1171,17 +1171,17 @@
       <div class="slide-body">
         <ul class="bullets dense">
           <li><strong>01 Regulatory Bodies</strong> — BNM (banking &amp; payments), SC (securities), JPDP (privacy), NACSA (cyber).</li>
-          <li><strong>02 Data Localization</strong> — BNM concurrence to store customer data offshore; onshore primary expected.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — RENTAS and DuitNow onshore (PayNet); offshore needs concurrence.</li>
-          <li><strong>04 Legal Entity Segregation</strong> — locally-incorporated subsidiaries under FSA / IFSA 2013; local CIO / CISO.</li>
-          <li><strong>05 Workload Isolation</strong> — RMiT: segregation; dedicated environments for core banking and payment switch.</li>
-          <li><strong>06 Cross-Border Data Flow</strong> — PDPA s.129 (2024): comparable protection or consent; BNM concurrence.</li>
+          <li><strong>02 Data Localisation</strong> — BNM written approval for material outsourcing; onshore primary copy is practice, no rule found.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — RENTAS (BNM) and DuitNow (PayNet) domestic; no onshore core-banking mandate found.</li>
+          <li><strong>04 Legal Entity Segregation</strong> — locally-incorporated subsidiaries under FSA / IFSA 2013; designated CISO required.</li>
+          <li><strong>05 Workload Isolation</strong> — RMiT: production physically segregated; critical systems in dedicated data-centre space.</li>
+          <li><strong>06 Cross-Border Data Flow</strong> — PDPA s.129 (2024): comparable protection or consent; BNM written approval if material.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>02</strong> — The Outsourcing Policy Document (2019) requires BNM concurrence for offshore storage in material outsourcing; PDPA 2010 originally ran a whitelist of approved jurisdictions and the 2024 amendments moved to an adequacy model — implementation guidance still pending (Flux).</p>
-        <p><strong>03</strong> — DR is typically onshore for critical systems, regional for non-critical. <strong>04</strong> — board risk / technology committees expected; group platforms permitted with BNM-approved outsourcing and sub-outsourcing controls.</p>
-        <p><strong>05</strong> — RMiT (2020) prescribes production / non-production segregation and strong IAM / privileged access; multi-tenant cloud accepted with concurrence. <strong>06</strong> — cross-border outsourcing risk assessment covers geopolitical, legal and concentration risk.</p>
+        <p><strong>02</strong> — The Outsourcing Policy Document (2019) requires BNM's written approval for material outsourcing (S 12.1); offshore arrangements must not impair data recovery or BNM's access (S 10.3). PDPA 2010 originally allowed transfers only to places specified by the Minister; the 2024 amendments removed that power — since 1 Apr 2025 transfers rest on the controller's assessment of comparable protection, or on consent and other listed grounds; transfer guidelines issued 29 Apr 2025.</p>
+        <p><strong>03</strong> — No BNM rule found that fixes the DR location; the RMiT FAQ (1 Jul 2026) contemplates critical systems hosted at regional data centres. <strong>04</strong> — a group-level CISO must be based in a BNM-regulated entity (RMiT FAQ); board-level technology committee required (RMiT S 8.3); group platforms permitted, with no prior approval where an affiliate financial institution performs the activity (Outsourcing S 12.4); data-access, audit and sub-contracting controls still apply.</p>
+        <p><strong>05</strong> — RMiT (in effect 28 Nov 2025, reissued 25 Sep 2026): physical segregation under S 10.7, dedicated production data-centre space under S 10.26, plus IAM / privileged access; public cloud for critical systems: consult BNM before first-time adoption, notify for later adoptions (S 17.1–17.2); no rule requiring dedicated cloud infrastructure found. <strong>06</strong> — outsourcing outside Malaysia needs added due diligence on country, legal and regulatory risk (Outsourcing G 10.1; S 10.2).</p>
       </aside>
     </section>
 
@@ -1190,18 +1190,18 @@
       <h2 class="slide-title">Malaysia (2/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>07 Cybersecurity Standards</strong> — RMiT as the comprehensive standard; Cyber Security Act 2024 adds CII regime.</li>
-          <li><strong>08 API &amp; Open Banking</strong> — BNM Open Data &amp; API policy (2018); PayNet DuitNow APIs; voluntary, FAPI-bound.</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — BNM concurrence for material cloud; MY hyperscale regions arriving 2024–2026.</li>
-          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AMLA 2001; BNM e-KYC Policy (2020) fully digital onboarding; MyDigital ID.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+, AES-256; MFA mandatory, SMS-OTP being replaced; FIPS L3 HSMs.</li>
-          <li><strong>12 Key Legislation</strong> — FSA / IFSA 2013, PDPA 2010 (amended 2024), Cyber Security Act 2024, RMiT 2020.</li>
+          <li><strong>07 Cybersecurity Standards</strong> — RMiT; all cyber incidents to BNM within 2 h; Cyber Security Act 2024 adds NCII duties.</li>
+          <li><strong>08 API &amp; Open Banking</strong> — BNM Open API guidance (2019); PayNet DuitNow APIs; Open Finance Policy (Nov 2026), phased in.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — material cloud: BNM written approval; AWS, Microsoft regions open (vendor announcements).</li>
+          <li><strong>10 Licensing &amp; Compliance Tech</strong> — AMLA 2001; BNM e-KYC Policy (2024) fully digital onboarding; MyDigital ID.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+, AES-256, FIPS L3 HSMs are practice; MFA more secure than unencrypted SMS.</li>
+          <li><strong>12 Key Legislation</strong> — FSA / IFSA 2013, PDPA 2010 (amended 2024), Cyber Security Act 2024, RMiT 2025 (reissued 2026).</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — RMiT spans cyber, cloud, outsourcing, data leakage and resilience; material incidents reportable to BNM promptly with escalation protocols and root-cause timelines; annual penetration testing, SOC capability, threat-led exercises for D-SIBs; the Cyber Security Act 2024 also licenses service providers.</p>
-        <p><strong>08</strong> — Started with product information; converging on FAPI-grade security. <strong>09</strong> — assessment covers CSP resilience, data access, audit rights and exit; AWS / Azure / Google Malaysia regions expected to accelerate onshore adoption.</p>
-        <p><strong>10</strong> — FIED is the FIU; e-KYC requires liveness and document verification. <strong>11</strong> — onshore HSMs preferred for key ceremonies and card issuance; RSA-2048 / ECDSA-P256 standard.</p>
+        <p><strong>07</strong> — RMiT spans cyber, cloud, outsourcing, data leakage and resilience; all cyber incidents to BNM within 2 hours of confirmation (BCM policy document S 10.5); NCII entities also notify NACSA immediately, details within 6 hours (RMiT Appendix 12); annual intelligence-led penetration tests, quarterly vulnerability assessments, SOC capability, red-team exercise at least once every three years; the Cyber Security Act 2024 licenses managed-SOC and penetration-testing providers.</p>
+        <p><strong>08</strong> — The 2 Jan 2019 guidance covers read-only product-information APIs; the Open Finance Policy (17 Nov 2026) sets a consent-based data-sharing framework; the 2025 exposure draft named no FAPI profile. <strong>09</strong> — critical systems on public cloud add RMiT consultation (first adoption) or notification; assessment covers CSP resilience, data access, audit rights, exit; regions: AWS (Aug 2024) and Microsoft (May 2025) open, Google Cloud announced, not yet open (vendor announcements).</p>
+        <p><strong>10</strong> — FIED is the FIU; e-KYC (Policy Document of 15 Apr 2024) requires liveness and document verification. <strong>11</strong> — RMiT names no TLS version or key length; TLS 1.2 or later with AES-256 and RSA-2048 / ECDSA P-256 is industry practice; MFA covers financial and high-risk non-financial transactions (RMiT Appendix 3); HSMs are typically FIPS 140-3 Level 3; RMiT S 10.22 requires key storage in a protected environment (HSM, TEE or similarly secured device); no key-location rule found.</p>
       </aside>
     </section>
 
@@ -1210,15 +1210,15 @@
       <h2 class="slide-title">Malaysia (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>Default customer data and critical systems onshore; treat cross-border processing as a BNM-approval exercise.</li>
+          <li>Design advice: data and critical systems onshore. BNM: written approval for material outsourcing; consult before first critical cloud.</li>
           <li>Build to RMiT as the baseline controls catalogue; map patterns to its appendices for audit defensibility.</li>
-          <li>New Malaysian hyperscale regions make onshore cloud the path of least friction — revisit legacy offshore choices.</li>
+          <li>AWS and Microsoft regions now open (vendor announcements) — revisit earlier offshore choices; BNM consultation and approval still apply.</li>
           <li>BNM-compliant e-KYC with liveness and document verification; engineer for MyDigital ID federation as it matures.</li>
-          <li>Align incident escalation to RMiT; anticipate Cyber Security Act 2024 CII licensing for CSPs and providers.</li>
+          <li>Meet BNM's 2-hour cyber-incident notification; check NCII duties (Cyber Security Act 2024); use licensed managed-SOC and pen-test providers.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>Every cross-border decision comes with a documented risk assessment and exit plan attached — BNM concurrence is a gate, not a formality. The arriving hyperscale regions flip the default: onshore is becoming cheaper than justifying offshore.</p>
+        <p>Material outsourcing needs BNM's written approval and first-time public cloud for critical systems a BNM consultation — each with a documented risk assessment and exit plan. Regions now open in Malaysia: AWS (Aug 2024) and Microsoft (May 2025), per vendor announcements; RMiT consultation or notification and material-outsourcing approval still apply wherever the region is. The 2-hour cyber-incident notification is in the BCM policy document (S 10.5).</p>
       </aside>
     </section>
 
@@ -1228,17 +1228,17 @@
       <div class="slide-body">
         <ul class="bullets dense">
           <li><strong>01 Regulatory Bodies</strong> — APRA (prudential), ASIC, RBA (payments), AUSTRAC (AML), OAIC, ACSC (cyber).</li>
-          <li><strong>02 Data Localization</strong> — no mandate; APRA expects accessible records and effective control; SOCI applies.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — RITS, NPP, BECS onshore; offshore processing under CPS 230 controls.</li>
+          <li><strong>02 Data Localisation</strong> — no statutory mandate, none in SOCI; CPS 230: notify APRA before material offshoring.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — domestic RITS, NPP, BECS; offshoring per CPS 230; no APRA DR-location rule found.</li>
           <li><strong>04 Legal Entity Segregation</strong> — branch (FAB) or subsidiary; subsidiary required for retail deposits.</li>
-          <li><strong>05 Workload Isolation</strong> — CPS 234 proportionate controls; public cloud fully accepted; zero-trust standard.</li>
-          <li><strong>06 Cross-Border Data Flow</strong> — Privacy Act APP 8: discloser stays accountable; tranche-2 reform pending.</li>
+          <li><strong>05 Workload Isolation</strong> — CPS 234 proportionate controls; public cloud permitted; segregation is CPG 234 guidance.</li>
+          <li><strong>06 Cross-Border Data Flow</strong> — APP 8: discloser accountable unless an APP 8.2 exception applies; tranche-2 pending.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>02</strong> — Privacy Act APP 8 keeps the disclosing entity accountable for cross-border data (reasonable-steps obligation); SOCI Act amendments (2022) place critical-infrastructure obligations on banking.</p>
-        <p><strong>03</strong> — Rails run by RBA / NPPA; APRA-notifiable service providers and documented resilience required for offshore processing; DR generally onshore for critical systems, cross-region permissible with demonstrated recovery.</p>
-        <p><strong>04</strong> — CPS 220 (risk management) and CPS 510 (governance) set board-level accountability; material service providers — intra-group or external — fall under CPS 230 from 1 Jul 2025. <strong>05</strong> — APRA cloud information paper (2018, refreshed); MFA, patching SLAs and SOC capability standard. <strong>06</strong> — tranche-1 (2024) added a statutory tort and children's code (Flux).</p>
+        <p><strong>02</strong> — CPS 230 para 60(b): notify APRA before any material offshoring arrangement, including where data will be located offshore. Privacy Act APP 8 keeps the disclosing entity accountable for cross-border data unless an APP 8.2 exception applies (reasonable-steps obligation). The SOCI Act places critical-infrastructure obligations on banking; it has no localisation rule, though since the 2024 amendment data storage systems holding business critical data form part of the asset.</p>
+        <p><strong>03</strong> — Rails: RITS run by the RBA, NPP by NPP Australia; BECS cleared under AusPayNet rules. Offshoring is permitted under CPS 230 (para 60): notify APRA before any material offshoring arrangement, and within 20 business days of entering or materially changing an agreement that supports a critical operation. No APRA rule found that fixes the DR location; CPS 230 requires Board-approved tolerance levels for each critical operation and an annual business continuity exercise.</p>
+        <p><strong>04</strong> — CPS 220 (risk management), CPS 510 (governance); board accountability sits in CPS 230 (operational risk) and CPS 234 (information security); material service providers, intra-group or external, fall under CPS 230. <strong>05</strong> — public cloud permitted under CPS 230 and CPS 234; APRA's 2018 cloud information paper rescinded 19 Feb 2025; MFA, patching and security monitoring are CPG 234 guidance, not CPS 234. <strong>06</strong> — tranche-1 (2024) added a statutory tort and children's code (Flux).</p>
       </aside>
     </section>
 
@@ -1249,16 +1249,16 @@
         <ul class="bullets dense">
           <li><strong>07 Cybersecurity Standards</strong> — CPS 234 binding; CPS 230 from Jul 2025; SOCI 12 h / 72 h incident reporting.</li>
           <li><strong>08 API &amp; Open Banking</strong> — CDR legislated: FAPI 1.0 Advanced, mTLS, PAR; DSB standards; ACCC / OAIC.</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — CPS 230 service-provider register, exit testing; sovereign-cloud dialogue.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — CPS 230: service-provider register, orderly-exit terms, concentration-risk assessment.</li>
           <li><strong>10 Licensing &amp; Compliance Tech</strong> — AML/CTF Act 2006, AUSTRAC; Digital ID Act 2024 phasing in; DVS checks.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+; ACSC-approved algorithms; MFA per CPS 234; FIPS HSMs onshore.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — CDR TLS 1.2+; ASD algorithms (govt); MFA not in CPS 234; no key-location rule found.</li>
           <li><strong>12 Key Legislation</strong> — Banking Act 1959, Privacy Act 1988, SOCI Act, CPS 234 / 230, CDR Act 2019, Digital ID Act.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — CPS 230 supersedes CPS 231/232 for outsourcing / BCM and introduces service-provider registers and impact tolerances; SOCI RMP rules add risk-management-program obligations; ACSC Essential Eight widely adopted with ISO 27001 / NIST CSF mappings.</p>
-        <p><strong>08</strong> — CDR is operational across banking and energy and expanding; insurance, super and non-bank lending arrive in tranches with reform debate ongoing 2025–26.</p>
-        <p><strong>10</strong> — TTR / SMR obligations; myGovID rebranded under the interoperable Digital ID framework; VoI standards common. <strong>11</strong> — AACP guides classified-data protection and informs financial baselines; onshore preferred for customer-authentication keys and CDR cryptographic material.</p>
+        <p><strong>07</strong> — CPS 230 replaced CPS 231/232 for outsourcing / BCM, includes a service-provider register and tolerances, and was remade from 1 Jul 2026; under SOCI, critical banking assets carry mandatory cyber-incident reporting, but in financial services the risk management program and asset register apply only to payment-system assets; ASD Essential Eight, ISO/IEC 27001 and NIST CSF are among the frameworks named in the SOCI risk-management-program rules; CPS 234 prescribes none.</p>
+        <p><strong>08</strong> — CDR is operational in banking and energy; non-bank lending is phased in from 13 Jul 2026 (further tranches 9 Nov 2026 and 10 May 2027); superannuation, insurance and telecommunications have been paused since June 2023.</p>
+        <p><strong>10</strong> — TTR / SMR obligations; Digital ID: myGovID renamed myID (Nov 2024), private-sector entities can apply to join from 1 Dec 2026; DVS runs under the Identity Verification Services Act 2023. <strong>11</strong> — ASD's ISM lists approved algorithms and protocols for government systems; APRA's letter of 26 May 2023 expects MFA coverage reviews and treats material gaps as notifiable control weaknesses; CPG 234 guidance has keys in HSMs or similarly secured devices; no key-location rule found.</p>
       </aside>
     </section>
 
@@ -1267,15 +1267,15 @@
       <h2 class="slide-title">Australia (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>Adopt CPS 230 impact tolerances as first-class architectural inputs — they drive capacity, resilience and dependency design.</li>
+          <li>Use CPS 230 tolerance levels as an architectural input — they set capacity, resilience and dependency design as well as BCM plans.</li>
           <li>Build to CPS 234 control objectives mapped to APRA-expected evidence — the source of truth for assurance scope.</li>
-          <li>Expose CDR endpoints at FAPI 1.0 Advanced; treat the consent dashboard as a product-grade feature.</li>
+          <li>Expose CDR endpoints at FAPI 1.0 Advanced; build the ACCC CDR Register integration and the consent dashboard to production standard.</li>
           <li>Register material service providers; pre-plan SOCI 12-hour / 72-hour incident workflows end-to-end.</li>
-          <li>Use the Digital ID Act 2024 federation as the strategic identity source; keep DVS / VoI fallback for edge cases.</li>
+          <li>Plan for Australian Government Digital ID as an optional channel — use is voluntary (Digital ID Act 2024, s 74); keep a standing DVS route.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>Impact tolerances turn BCM from a document into a design constraint: each critical operation carries a tolerance that caps acceptable downtime and data loss, which flows straight into capacity and dependency choices. DSB register integration is part of the CDR product surface.</p>
+        <p>CPS 230 tolerance levels are an architectural input: the Board approves a tolerance for each critical operation, and that tolerance sets capacity, resilience and dependency design as well as BCM plans. Build both the ACCC CDR Register integration and the consent dashboard to production standard.</p>
       </aside>
     </section>
 
@@ -1285,15 +1285,15 @@
       <div class="slide-body">
         <ul class="bullets dense">
           <li><strong>01 Regulatory Bodies</strong> — BOT (banks &amp; payments), SEC / OIC, PDPC (privacy), NCSA (cyber), ETDA.</li>
-          <li><strong>02 Data Localization</strong> — no general law; BOT can impose onshore licence conditions; PDPA restricts transfer.</li>
-          <li><strong>03 System &amp; Process Localization</strong> — BAHTNET, PromptPay, ICAS onshore; offshore with BOT approval.</li>
+          <li><strong>02 Data Localisation</strong> — no general law; CII high-impact public-cloud data: Thai primary data centre since 10 Sep 2026.</li>
+          <li><strong>03 System &amp; Process Localisation</strong> — BAHTNET, PromptPay, ICAS onshore; offshore with at least 15 days' notice to BOT.</li>
           <li><strong>04 Legal Entity Segregation</strong> — branches / subsidiaries under FIBA 2008; local IT and cyber governance.</li>
-          <li><strong>05 Workload Isolation</strong> — public cloud accepted; core banking and payment switching isolated or dedicated.</li>
+          <li><strong>05 Workload Isolation</strong> — public cloud accepted, core banking too, with added controls; no dedicated-tenancy rule found.</li>
           <li><strong>06 Cross-Border Data Flow</strong> — PDPA: adequacy, BCRs, SCCs or consent; BOT may condition outsourcing.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>02</strong> — PDPA (2019, in force 2022); the BOT IT-risk notification expects regulator access to records in Thailand. <strong>03</strong> — offshore processing requires BOT notification / approval and ongoing oversight; DR typically onshore for critical systems, regional acceptable with demonstrated recovery.</p>
+        <p><strong>02</strong> — CII rule: NCSC cloud security standard (B.E. 2567; Thai only); BOT requires backups in Thailand or a third country when significant systems use public cloud abroad; BOT SorKorChor. 5/2566 (Thai only) requires audit rights for BOT and auditors over significant IT outsourcing providers and sets no records-in-Thailand rule. <strong>03</strong> — specialised FIs need permission; domestic debit-card switching, clearing and settlement must be performed in Thailand; no onshore-DR rule found.</p>
         <p><strong>04</strong> — Board-level oversight expected; intra-group service arrangements permitted with BOT-compliant outsourcing governance. <strong>05</strong> — the IT and cyber risk notification prescribes IAM, production / non-production segregation and logging controls.</p>
         <p><strong>06</strong> — Adequacy is determined by the PDPC. ETDA covers digital-ID and trust services.</p>
       </aside>
@@ -1304,18 +1304,18 @@
       <h2 class="slide-title">Thailand (2/3)</h2>
       <div class="slide-body">
         <ul class="bullets dense">
-          <li><strong>07 Cybersecurity Standards</strong> — BOT IT-risk notification + CRAF; PDPA breaches to PDPC within 72 h.</li>
-          <li><strong>08 API &amp; Open Banking</strong> — open-banking framework advancing; PromptPay / PromptBiz de facto APIs.</li>
-          <li><strong>09 Cloud &amp; Infrastructure</strong> — BOT IT Outsourcing Notification; Thai hyperscale regions emerging.</li>
+          <li><strong>07 Cybersecurity Standards</strong> — BOT IT-risk notification + CRAF; PDPA breaches to PDPC in 72 h.</li>
+          <li><strong>08 API &amp; Open Banking</strong> — open data now a rule: deposit data shareable by 31 Dec 2026, loan &amp; payment by 31 Mar 2027.</li>
+          <li><strong>09 Cloud &amp; Infrastructure</strong> — BOT SorKorChor. 5/2566; AWS &amp; Google Cloud regions open; Azure announced, not yet open.</li>
           <li><strong>10 Licensing &amp; Compliance Tech</strong> — AMLA 1999 (AMLO as FIU); NDID federated eKYC; biometric onboarding.</li>
-          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+; MFA for high-risk access; ETDA PKI; FIPS L3 HSMs onshore.</li>
-          <li><strong>12 Key Legislation</strong> — FIBA 2008, PDPA 2019, Cybersecurity Act 2019, BOT IT Risk &amp; Outsourcing Notifications.</li>
+          <li><strong>11 Encryption &amp; Authentication</strong> — TLS 1.2+ practice, not rule; privileged-account MFA; ETDA PKI; FIPS L3 HSMs typical.</li>
+          <li><strong>12 Key Legislation</strong> — FIBA 2008, PDPA 2019, Cybersecurity Act 2019, BOT SorKorChor. 5/2566 (IT risk) &amp; FPG. 16/2563.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p><strong>07</strong> — The Cybersecurity Act 2019 designates CII and lets the NCSA demand incident reporting and preventive measures; incidents go to BOT promptly; ISO 27001, NIST CSF and PCI-DSS widely adopted.</p>
-        <p><strong>08</strong> — Driven by the Financial Landscape Consultation (2022 and subsequent directions); ETDA digital-services standards inform the API security baseline. <strong>09</strong> — material outsourcing needs notification / non-objection with demonstrable controls; AWS Bangkok, Google and Azure Thailand regions reduce onshore friction.</p>
-        <p><strong>10</strong> — NDID is BOT- and ETDA-endorsed; facial-recognition onboarding permitted under BOT eKYC guidance. <strong>11</strong> — onshore HSMs preferred for PromptPay / domestic card rails.</p>
+        <p><strong>07</strong> — Under the Cybersecurity Act 2019, CII organisations are designated by NCSC notification (current one gazetted 16 Sep 2025, with BOT and the SEC as sector regulators) and report significant cyber threats to NCSA within 24 hours; incidents go to BOT promptly; ISO 27001, NIST and PCI-DSS are cited as reference standards in BOT's IT risk guidelines. The IT-risk notification is BOT SorKorChor. 5/2566 (2023; Thai only).</p>
+        <p><strong>08</strong> — The rule is BOT Notification No. 47/2568 ("Your Data", 2025; Thai only) and covers individuals' data; PromptPay and PromptBiz (ISO 20022 trade-and-payment infrastructure, live 29 Aug 2023) are run by NITMX under BOT supervision. <strong>09</strong> — SorKorChor. 5/2566 Annex 2 cl. 10: commercial banks notify BOT at least 15 days before a significant IT change; specialised FIs need prior permission; regions open (vendor announcements): AWS (7 Jan 2025), Google Cloud (21 Jan 2026).</p>
+        <p><strong>10</strong> — NDID is ETDA-licensed (Dec 2023) and accepted in BOT KYC rules; non-face-to-face account opening requires a photo with liveness detection and biometric comparison (BOT Notification No. FPG. 19/2562, 23 Aug 2019). <strong>11</strong> — no BOT TLS version; important public-cloud data must be encrypted in transit and at rest; MFA also covers staff accounts reaching customer data from public networks; face comparison for mobile transfers of THB 50,000 or more (BOT Notification No. 4/2568).</p>
       </aside>
     </section>
 
@@ -1324,28 +1324,28 @@
       <h2 class="slide-title">Thailand (3/3)</h2>
       <div class="slide-body">
         <ul class="bullets">
-          <li>Keep BAHTNET / PromptPay / ICAS connectivity and supporting workloads onshore; align primary data to Thai regions as they mature.</li>
+          <li>Keep BAHTNET / PromptPay / ICAS connectivity and supporting workloads onshore; CII high-impact public-cloud systems must use a Thai region.</li>
           <li>Integrate NDID as the default eKYC and step-up evidence; identity journeys degrade gracefully without it.</li>
           <li>Build to BOT IT-risk and cyber-resilience expectations; mirror the CRAF controls into the operating model.</li>
           <li>Engineer PDPA into identity, marketing and analytics — 72-hour breach notice, consent, cross-border safeguards.</li>
-          <li>Treat BOT outsourcing rules as gated decisions — material changes assume a consultation cycle, not post-hoc notice.</li>
+          <li>Build BOT's notice period into change plans — at least 15 days before material cloud or offshore changes; BOT can add conditions or suspend.</li>
         </ul>
       </div>
       <aside class="notes">
-        <p>Thailand pairs a light statutory floor with an approval-driven supervisory culture: the binding constraint is usually the BOT consultation cycle in the project plan, not a localization statute.</p>
+        <p>Thailand has no economy-wide data-localisation law, but since 10 Sep 2026 the NCSC cloud security standard (Thai only) requires CII organisations to keep high-impact data or systems on public cloud in a Thailand primary data centre (AWS and Google Cloud regions are open), and domestic debit-card switching, clearing and settlement must be performed in Thailand. Material cloud or offshore changes need at least 15 days' prior notice to BOT, which can add conditions or suspend.</p>
       </aside>
     </section>
 
     <section class="slide" id="slide-35" data-title="Severity Matrix (1/2)">
       <p class="slide-kicker">Comparative Matrix</p>
-      <h2 class="slide-title">Localization &amp; Isolation Severity (1/2)</h2>
+      <h2 class="slide-title">Localisation &amp; Isolation Severity (1/2)</h2>
       <div class="slide-body">
         <div class="table-wrap">
           <table class="compare">
             <thead>
               <tr>
                 <th scope="col">Jurisdiction</th>
-                <th scope="col">Data Localization</th>
+                <th scope="col">Data Localisation</th>
                 <th scope="col">System / Process</th>
                 <th scope="col">Legal Entity</th>
                 <th scope="col">Workload Isolation</th>
@@ -1353,48 +1353,48 @@
             </thead>
             <tbody>
               <tr><th scope="row">China<span class="jur-code">CN</span></th><td><span class="sev-strict">Strict</span></td><td><span class="sev-strict">Strict</span></td><td><span class="sev-strict">Strict</span></td><td><span class="sev-strict">Strict</span></td></tr>
-              <tr><th scope="row">India<span class="jur-code">IN</span></th><td><span class="sev-strict">Strict</span></td><td><span class="sev-strict">Strict</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
+              <tr><th scope="row">India<span class="jur-code">IN</span></th><td><span class="sev-strict">Strict</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
               <tr><th scope="row">Indonesia<span class="jur-code">ID</span></th><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-strict">Strict</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
               <tr><th scope="row">Malaysia<span class="jur-code">MY</span></th><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
               <tr><th scope="row">Taiwan<span class="jur-code">TW</span></th><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Severity reflects the binding floor, not aspiration.</p>
+        <p class="table-note">Severity reflects the binding minimum.</p>
       </div>
       <aside class="notes">
-        <p>Scoring across the four dimensions that most materially determine deployment topology: where data lives, where processing runs, whether a local legal entity is compelled, and how strictly workloads must be segregated. Continued on the next slide with the five lighter-rated jurisdictions.</p>
+        <p>Scores for four dimensions: where data lives, where processing runs, whether a local legal entity is compelled, and how strictly workloads must be segregated. Continued on the next slide with the five lighter-rated jurisdictions.</p>
       </aside>
     </section>
 
     <section class="slide" id="slide-36" data-title="Severity Matrix (2/2)">
       <p class="slide-kicker">Comparative Matrix</p>
-      <h2 class="slide-title">Localization &amp; Isolation Severity (2/2)</h2>
+      <h2 class="slide-title">Localisation &amp; Isolation Severity (2/2)</h2>
       <div class="slide-body">
         <div class="table-wrap">
           <table class="compare">
             <thead>
               <tr>
                 <th scope="col">Jurisdiction</th>
-                <th scope="col">Data Localization</th>
+                <th scope="col">Data Localisation</th>
                 <th scope="col">System / Process</th>
                 <th scope="col">Legal Entity</th>
                 <th scope="col">Workload Isolation</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Thailand<span class="jur-code">TH</span></th><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
+              <tr><th scope="row">Thailand<span class="jur-code">TH</span></th><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
               <tr><th scope="row">Hong Kong<span class="jur-code">HK</span></th><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
               <tr><th scope="row">Singapore<span class="jur-code">SG</span></th><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
               <tr><th scope="row">Japan<span class="jur-code">JP</span></th><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
-              <tr><th scope="row">Australia<span class="jur-code">AU</span></th><td><span class="sev-none">None</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
+              <tr><th scope="row">Australia<span class="jur-code">AU</span></th><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-light">Light</span></td><td><span class="sev-moderate">Moderate</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Author's assessment of binding rules as of 17 April 2026 — a design-input heuristic, not a legal conclusion.</p>
+        <p class="table-note">Author's assessment of binding rules as of 25 December 2026 — a design-input heuristic, not a legal conclusion.</p>
       </div>
       <aside class="notes">
-        <p>All multi-tenant workload placement requires institution-level controls regardless of the matrix score; the Workload Isolation rating captures the minimum segregation expectation. Note the uniform moderate isolation floor across even the lightest jurisdictions.</p>
+        <p>All multi-tenant workload placement requires institution-level controls regardless of the matrix score; the Workload Isolation rating captures the minimum segregation expectation. Every jurisdiction rates at least Moderate on workload isolation, and no jurisdiction rates None on any dimension.</p>
       </aside>
     </section>
 
@@ -1411,9 +1411,9 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">China<span class="jur-code">CN</span></th><td>CSL / DSL / PIPL &middot; MLPS 2.0 &middot; SM crypto</td></tr>
-              <tr><th scope="row">India<span class="jur-code">IN</span></th><td>RBI payment-data localization (2018)</td></tr>
-              <tr><th scope="row">Indonesia<span class="jur-code">ID</span></th><td>BI PBI 19/14/PBI/2017 &middot; OJK POJK 11/2022</td></tr>
+              <tr><th scope="row">China<span class="jur-code">CN</span></th><td>CSL &middot; DSL &middot; PIPL &middot; Order 768 &middot; MLPS 2.0 &middot; Cryptography Law</td></tr>
+              <tr><th scope="row">India<span class="jur-code">IN</span></th><td>RBI payment-data storage rule (2018; Operational Governance Directions 2026) &middot; Outsourcing Directions 2025</td></tr>
+              <tr><th scope="row">Indonesia<span class="jur-code">ID</span></th><td>BI PBI 10/2025 &middot; OJK POJK 11/2022</td></tr>
               <tr><th scope="row">Malaysia<span class="jur-code">MY</span></th><td>BNM RMiT &middot; Outsourcing Policy</td></tr>
               <tr><th scope="row">Taiwan<span class="jur-code">TW</span></th><td>FSC Outsourcing Regulations</td></tr>
             </tbody>
@@ -1421,7 +1421,7 @@
         </div>
       </div>
       <aside class="notes">
-        <p>The anchor column names the binding instrument that sets each jurisdiction's severity floor — the citation an architect should read first.</p>
+        <p>The anchor column names the main instruments behind each jurisdiction's scores — the ones an architect should read first. Not every anchor is binding: MAS's TRM Guidelines and Japan's FISC guidelines are guidance.</p>
       </aside>
     </section>
 
@@ -1438,10 +1438,10 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Thailand<span class="jur-code">TH</span></th><td>BOT IT risk / outsourcing notifications</td></tr>
-              <tr><th scope="row">Hong Kong<span class="jur-code">HK</span></th><td>HKMA SA-2 / TM-E-1 &middot; CFI 2.0</td></tr>
-              <tr><th scope="row">Singapore<span class="jur-code">SG</span></th><td>MAS TRM &middot; Notices 655 / 644</td></tr>
-              <tr><th scope="row">Japan<span class="jur-code">JP</span></th><td>FISC Security Guidelines &middot; APPI</td></tr>
+              <tr><th scope="row">Thailand<span class="jur-code">TH</span></th><td>BOT SorKorChor. 5/2566 (IT risk) &middot; NCSC cloud standard B.E. 2567 &middot; PDPA</td></tr>
+              <tr><th scope="row">Hong Kong<span class="jur-code">HK</span></th><td>HKMA SA-2 &middot; TM-E-1 &middot; CFI 2.0</td></tr>
+              <tr><th scope="row">Singapore<span class="jur-code">SG</span></th><td>MAS TRM Guidelines &middot; Notices FSM-N05 / FSM-N06 &middot; Notice 658</td></tr>
+              <tr><th scope="row">Japan<span class="jur-code">JP</span></th><td>FSA Cybersecurity Guidelines (2024) &middot; FISC Security Guidelines &middot; APPI</td></tr>
               <tr><th scope="row">Australia<span class="jur-code">AU</span></th><td>APRA CPS 234 / CPS 230 &middot; CDR &middot; SOCI</td></tr>
             </tbody>
           </table>
@@ -1473,7 +1473,7 @@
         <ul class="bullets">
           <li>A compact decision tree for siting a new workload — start at the top.</li>
           <li>Follow the path that matches your data classification, jurisdiction and regulator posture.</li>
-          <li>Terminal nodes give the binding architecture the rule set implies — not a legal conclusion.</li>
+          <li>Terminal nodes give the architecture the rule set implies — they are not a legal conclusion.</li>
           <li><strong>Corrections welcome</strong> — the brief is actively maintained; report out-of-date circulars, ambiguities, or jurisdictions to add.</li>
         </ul>
       </div>
@@ -1497,8 +1497,8 @@
             </thead>
             <tbody>
               <tr><th scope="row">BI</th><td>Bank Indonesia</td><td>Central bank; PBI instruments mandate onshore processing for domestic payments.</td></tr>
-              <tr><th scope="row">OJK</th><td>Otoritas Jasa Keuangan</td><td>Integrated financial authority; POJK circulars govern IT risk and data.</td></tr>
-              <tr><th scope="row">RBI</th><td>Reserve Bank of India</td><td>Central bank; authored the 2018 payment-data localization circular.</td></tr>
+              <tr><th scope="row">OJK</th><td>Otoritas Jasa Keuangan</td><td>Integrated financial authority; POJK regulations and SEOJK circulars govern IT and data.</td></tr>
+              <tr><th scope="row">RBI</th><td>Reserve Bank of India</td><td>Central bank; its 2018 payment-data localisation rule now sits in the 2026 Directions.</td></tr>
               <tr><th scope="row">FSC</th><td>Financial Supervisory Commission</td><td>Taiwan's unified regulator; Outsourcing Regulations govern cloud use.</td></tr>
             </tbody>
           </table>
@@ -1526,13 +1526,13 @@
               <tr><th scope="row">FISC</th><td>Center for Financial Industry Information Systems</td><td>Industry body; its Security Guidelines are Japan's de facto baseline.</td></tr>
               <tr><th scope="row">CAC</th><td>Cyberspace Administration of China</td><td>Administers cross-border transfer assessments under CSL / DSL / PIPL.</td></tr>
               <tr><th scope="row">HKMA</th><td>Hong Kong Monetary Authority</td><td>Supervises authorized institutions; issues SA-2, TM-E-1 and CFI 2.0.</td></tr>
-              <tr><th scope="row">MAS</th><td>Monetary Authority of Singapore</td><td>Central bank and regulator; TRM Guidelines and Notices 655 / 644.</td></tr>
+              <tr><th scope="row">MAS</th><td>Monetary Authority of Singapore</td><td>Central bank and regulator; TRM Guidelines and Notices FSM-N05 / FSM-N06.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <aside class="notes">
-        <p>FISC is an industry body rather than a statutory regulator — its guidelines carry weight because FSA examinations test against them.</p>
+        <p>FISC is an industry body rather than a statutory regulator, and says its guidelines are voluntarily observed by most financial institutions in Japan. Since 4 Oct 2024 the FSA's own Guidelines on Cybersecurity are the supervisory reference.</p>
       </aside>
     </section>
 
@@ -1553,13 +1553,13 @@
               <tr><th scope="row">BNM</th><td>Bank Negara Malaysia</td><td>Central bank; issues RMiT and the binding Outsourcing Policy Document.</td></tr>
               <tr><th scope="row">APRA</th><td>Australian Prudential Regulation Authority</td><td>Prudential regulator; issues the CPS standards including 234 and 230.</td></tr>
               <tr><th scope="row">BOT</th><td>Bank of Thailand</td><td>Central bank; IT Risk and Outsourcing Notifications govern cloud adoption.</td></tr>
-              <tr><th scope="row">PDPC</th><td>Personal Data Protection Commission</td><td>Data-protection authority in SG, TH, MY; enforces PDPA and breach notice.</td></tr>
+              <tr><th scope="row">PDPC</th><td>Personal Data Protection Commission</td><td>Singapore's data-protection authority; enforces the PDPA and breach notification.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <aside class="notes">
-        <p>APRA's remit spans ADIs, insurers and superannuation funds. The PDPC title is used, with local variations, in Singapore, Thailand and Malaysia.</p>
+        <p>APRA's remit spans ADIs, insurers and superannuation funds. Thailand's regulator is the Personal Data Protection Committee and Malaysia's is the Personal Data Protection Commissioner; Taiwan's commission is still a preparatory office.</p>
       </aside>
     </section>
 
@@ -1577,17 +1577,18 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">PBI</th><td>Peraturan Bank Indonesia</td><td>Binding BI regulation; PBI 19/14/PBI/2017 is the payment-localization rule.</td></tr>
-              <tr><th scope="row">POJK</th><td>Peraturan OJK</td><td>Binding OJK circular; POJK 11/2022 sets bank IT-risk requirements.</td></tr>
-              <tr><th scope="row">GR 71/2019</th><td>Government Regulation 71 of 2019</td><td>Indonesia: splits public-sector ESOs (onshore-only) from private-sector ESOs.</td></tr>
-              <tr><th scope="row">Master Direction</th><td>RBI Master Direction</td><td>Consolidated RBI guidance; IT Outsourcing and IT Governance (2023) frame cloud use.</td></tr>
-              <tr><th scope="row">DPDP Act</th><td>Digital Personal Data Protection Act 2023</td><td>India's omnibus data law; consent-based processing, negative-list transfers.</td></tr>
+              <tr><th scope="row">PBI</th><td>Peraturan Bank Indonesia</td><td>Binding BI rule; PBI 10/2025 Art. 122: payments made in Indonesia are processed onshore.</td></tr>
+              <tr><th scope="row">POJK</th><td>Peraturan OJK</td><td>Binding OJK regulation (circulars: SEOJK); POJK 11/POJK.03/2022 governs bank IT.</td></tr>
+              <tr><th scope="row">GR 71/2019</th><td>Government Regulation 71 of 2019</td><td>Public-scope ESOs stay onshore, with one exception; private-scope ESOs may go offshore.</td></tr>
+              <tr><th scope="row">Master Direction</th><td>RBI Master Direction</td><td>Consolidated RBI guidance, reissued as Directions in 2025–2026; they frame cloud use.</td></tr>
+              <tr><th scope="row">DPDP Act</th><td>Digital Personal Data Protection Act 2023</td><td>India's omnibus data law; consent-based processing; transfers may be restricted by country.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <aside class="notes">
         <p>Twenty-one instruments across five slides, in source order — Indonesia and India first, then Japan and the PRC statutes, the Hong Kong and Singapore frameworks, and the Malaysian and Australian standards.</p>
+        <p>GR 71/2019's exception: public-scope ESOs may store data offshore only where the storage technology is unavailable in Indonesia; private-scope ESOs must keep supervision and law-enforcement access. The RBI Directions that frame cloud use are the Outsourcing Directions (2025) and the Cybersecurity and Technology Directions (2026).</p>
       </aside>
     </section>
 
@@ -1605,9 +1606,9 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">APPI</th><td>Act on Protection of Personal Information</td><td>Japan's privacy statute; consent and adequacy tests for cross-border transfer.</td></tr>
-              <tr><th scope="row">CSL</th><td>Cybersecurity Law (2017)</td><td>Foundational PRC statute; CIIO designation and onshore-storage mandate.</td></tr>
-              <tr><th scope="row">DSL</th><td>Data Security Law (2021)</td><td>Classifies data General / Important / Core; regulates transfer accordingly.</td></tr>
+              <tr><th scope="row">APPI</th><td>Act on Protection of Personal Information</td><td>Privacy statute; transfers abroad need consent, PPC designation or equivalent measures.</td></tr>
+              <tr><th scope="row">CSL</th><td>Cybersecurity Law (2017, amended 2025)</td><td>Foundational PRC statute; CIIO designation and onshore-storage mandate.</td></tr>
+              <tr><th scope="row">DSL</th><td>Data Security Law (2021)</td><td>Classified and graded data protection; names important data and national core data.</td></tr>
               <tr><th scope="row">PIPL</th><td>Personal Information Protection Law (2021)</td><td>GDPR-style statute; transfers need a standard contract, CAC assessment, or certification.</td></tr>
             </tbody>
           </table>
@@ -1632,16 +1633,16 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">MLPS 2.0</th><td>Multi-Level Protection Scheme 2.0</td><td>PRC graded classification (Levels 1–5); financial workloads typically Level 3+.</td></tr>
-              <tr><th scope="row">SA-2</th><td>HKMA Supervisory Policy Manual SA-2</td><td>Outsourcing policy; cloud adoption, exit planning, supervisory-access rights.</td></tr>
-              <tr><th scope="row">TM-E-1</th><td>HKMA TM-E-1 Risk Management of E-Banking</td><td>E-banking risk guidance; referenced for cloud resilience and customer data.</td></tr>
-              <tr><th scope="row">CFI 2.0</th><td>Cyber Fortification Initiative 2.0</td><td>HKMA's tiered cyber-resilience framework (C-RAF / iCAST); rolling out to 2026.</td></tr>
+              <tr><th scope="row">MLPS 2.0</th><td>Multi-Level Protection Scheme 2.0</td><td>Graded scheme (Levels 1–5); GB/T 22239-2019 controls; Level 2+ filed with public security.</td></tr>
+              <tr><th scope="row">SA-2</th><td>HKMA Supervisory Policy Manual SA-2</td><td>Outsourcing guideline (2001): prior HKMA discussion, confidentiality, HKMA data access.</td></tr>
+              <tr><th scope="row">TM-E-1</th><td>HKMA TM-E-1 Risk Management of E-banking</td><td>E-banking guidance (V.4, Oct 2024): authentication, fraud monitoring, customer data.</td></tr>
+              <tr><th scope="row">CFI 2.0</th><td>Cybersecurity Fortification Initiative 2.0</td><td>HKMA cyber-resilience initiative: C-RAF with iCAST, PDP, CISP; v2.0 effective 1 Jan 2021.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <aside class="notes">
-        <p>The three HKMA entries divide the ground: SA-2 covers outsourcing, TM-E-1 covers e-banking risk, and CFI 2.0 carries the cyber-resilience programme.</p>
+        <p>The three HKMA entries divide the ground: SA-2 covers outsourcing, TM-E-1 covers e-banking risk, and CFI 2.0 carries the cyber-resilience programme. Cloud is covered by the HKMA's Practice Guide on Cloud Adoption (Jan 2026).</p>
       </aside>
     </section>
 
@@ -1659,16 +1660,16 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">TRM</th><td>MAS Technology Risk Management Guidelines</td><td>Principles-based IT-risk framework; anchors cyber hygiene and third-party controls.</td></tr>
-              <tr><th scope="row">Notice 655 / 644</th><td>MAS Notices on Cyber Hygiene / Tech Risk</td><td>Binding baseline cyber-hygiene controls and reporting obligations.</td></tr>
-              <tr><th scope="row">RMiT</th><td>Risk Management in Technology</td><td>BNM's prescriptive IT-risk, cloud-adoption and outsourcing requirements.</td></tr>
+              <tr><th scope="row">TRM</th><td>MAS Technology Risk Management Guidelines</td><td>Principles-based guidance; non-binding, but observance may affect MAS's risk assessment.</td></tr>
+              <tr><th scope="row">Notice FSM-N05 / FSM-N06</th><td>MAS Notices on Technology Risk Management / Cyber Hygiene</td><td>Binding for banks since 10 May 2024 (replacing 644 / 655); 1-hour incident notification.</td></tr>
+              <tr><th scope="row">RMiT</th><td>Risk Management in Technology</td><td>BNM's prescriptive technology-risk, cyber and cloud rules; outsourcing approval separate.</td></tr>
               <tr><th scope="row">CPS 234</th><td>APRA Prudential Standard CPS 234 — Information Security</td><td>Binding infosec standard; board accountability, control testing, incident notice.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <aside class="notes">
-        <p>TRM binds MAS-regulated entities despite being principles-based; the Notices carry the prescriptive floor beneath it.</p>
+        <p>The TRM Guidelines are non-binding; the Notices on Technology Risk Management and Cyber Hygiene carry the binding requirements.</p>
       </aside>
     </section>
 
@@ -1686,16 +1687,16 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">CPS 230</th><td>APRA Prudential Standard CPS 230 — Operational Risk</td><td>Operational-risk and service-provider standard; in force from July 2025.</td></tr>
-              <tr><th scope="row">SOCI</th><td>Security of Critical Infrastructure Act</td><td>Australia's CI regime; asset register, risk management, mandatory incident reporting.</td></tr>
+              <tr><th scope="row">CPS 230</th><td>APRA Prudential Standard CPS 230 — Operational Risk Management</td><td>Operational-risk and service-provider standard; in force 1 July 2025, remade 1 July 2026.</td></tr>
+              <tr><th scope="row">SOCI</th><td>Security of Critical Infrastructure Act</td><td>Australia's CI regime; register, risk-program and reporting duties apply per asset class.</td></tr>
               <tr><th scope="row">CDR</th><td>Consumer Data Right</td><td>Australia's data-portability regime; accredits recipients, governs open banking.</td></tr>
-              <tr><th scope="row">PDPA</th><td>Personal Data Protection Act</td><td>Data statute in SG, TH and MY (local variations); consent, purpose, transfer.</td></tr>
+              <tr><th scope="row">PDPA</th><td>Personal Data Protection Act</td><td>Name shared by separate statutes in SG, TH, MY and TW; each sets its own transfer rules.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <aside class="notes">
-        <p>Three PDPA statutes share a name but differ materially — Singapore's (2012, amended 2020), Thailand's (2019, in force 2022) and Malaysia's (2010, amended 2024) each carry their own transfer mechanics. CPS 230 has been in force since 1 July 2025.</p>
+        <p>Four PDPA statutes share a name but differ materially — Singapore's (2012, amended 2020), Thailand's (2019, in force 2022), Malaysia's (2010, amended 2024) and Taiwan's (renamed 2010; 2025 amendment not yet in force) each carry their own transfer mechanics. CPS 230 has been in force since 1 July 2025.</p>
       </aside>
     </section>
 
@@ -1713,8 +1714,8 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Data Localization</th><td>Onshore storage mandate</td><td>Binding requirement to store data in-country — often extends to processing and backups.</td></tr>
-              <tr><th scope="row">Data Residency</th><td>Contractual location commitment</td><td>Softer than localization — a commercial commitment to a chosen region.</td></tr>
+              <tr><th scope="row">Data Localisation</th><td>Onshore storage mandate</td><td>Binding requirement to store data in-country — often extends to processing and backups.</td></tr>
+              <tr><th scope="row">Data Residency</th><td>Contractual location commitment</td><td>Softer than localisation — a commercial commitment to a chosen region.</td></tr>
               <tr><th scope="row">Workload Isolation</th><td>Tenant / network / compute separation</td><td>Segregating regulated workloads at network, compute, identity or key layers.</td></tr>
               <tr><th scope="row">Legal Entity</th><td>In-country incorporated operator</td><td>A local licensed entity must operate the system — constrains the control plane.</td></tr>
             </tbody>
@@ -1722,7 +1723,7 @@
         </div>
       </div>
       <aside class="notes">
-        <p>Localization versus residency is the distinction that decides whether a rule is a statute problem or a contract problem.</p>
+        <p>Localisation versus residency is the distinction that decides whether a rule is a statute problem or a contract problem.</p>
       </aside>
     </section>
 
@@ -1741,9 +1742,9 @@
             </thead>
             <tbody>
               <tr><th scope="row">Sovereign Cloud</th><td>Jurisdictionally-bounded cloud region</td><td>Region under local law — staffing, key custody, admin access confined in-country.</td></tr>
-              <tr><th scope="row">HSM</th><td>Hardware Security Module</td><td>Tamper-resistant key device; mandated for card-network and PII workloads.</td></tr>
+              <tr><th scope="row">HSM</th><td>Hardware Security Module</td><td>Tamper-resistant key device; BNM's RMiT and APRA's CPG 234 name it for key protection.</td></tr>
               <tr><th scope="row">BYOK / HYOK</th><td>Bring / Hold Your Own Key</td><td>Customer-controlled keys in cloud KMS; HYOK keeps keys outside the provider.</td></tr>
-              <tr><th scope="row">SM Crypto</th><td>Shangmi national cryptographic standards</td><td>PRC national algorithms (SM2 / SM3 / SM4) required for regulated systems.</td></tr>
+              <tr><th scope="row">SM Crypto</th><td>Shangmi national cryptographic standards</td><td>PRC algorithms (SM2 / SM3 / SM4); CII must use certified cryptography; no algorithm named.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1767,7 +1768,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">BCP / DR</th><td>Business Continuity / Disaster Recovery</td><td>Operation through disruption; regulators prescribe RTO / RPO targets and drills.</td></tr>
+              <tr><th scope="row">BCP / DR</th><td>Business Continuity / Disaster Recovery</td><td>MAS sets a 4-hour RTO for critical systems; HKMA and APRA leave targets to institutions.</td></tr>
               <tr><th scope="row">CIIO</th><td>Critical Information Infrastructure Operator</td><td>CSL designation triggering onshore storage and heightened supervision.</td></tr>
               <tr><th scope="row">Supervisory Access</th><td>Regulator inspection rights</td><td>Contractual and technical regulator access to outsourced systems and logs.</td></tr>
               <tr><th scope="row">Exit Plan</th><td>Third-party unwind blueprint</td><td>Documented transition off a critical outsourced service inside a defined window.</td></tr>
@@ -1776,7 +1777,7 @@
         </div>
       </div>
       <aside class="notes">
-        <p>Supervisory access and exit plans appear in nearly every APAC outsourcing rule — they are the two clauses to negotiate with a CSP before architecture work starts.</p>
+        <p>Supervisory access and exit planning recur in the outsourcing texts cited in this brief, but whether each is a binding term or guidance differs by market: in Singapore, MAS audit and records access are binding contract terms while exit planning sits in guidance. Raise both with a CSP before architecture work starts.</p>
       </aside>
     </section>
 
@@ -1802,7 +1803,7 @@
         </a></li>
       </ul>
       <aside class="notes">
-        <p>The brief is actively maintained — out-of-date circulars, ambiguities, and jurisdictions worth adding are all welcome as corrections. Closing beat: restate that every rating in this deck traces to a binding instrument, and invite questions.</p>
+        <p>The brief is actively maintained — out-of-date circulars, ambiguities, and jurisdictions worth adding are all welcome as corrections. Closing beat: restate that every rating in this deck traces to an instrument listed under Sources on the source page, and invite questions.</p>
       </aside>
     </section>
 

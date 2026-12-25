@@ -1,24 +1,60 @@
-# VERIFICATION
+# Verification record
 
-The website `https://apac-regulations.vercel.app/` appears to be a highly accurate and professional research brief titled "Technology Architecture Design Constraints Across APAC Financial Services." As of April 17, 2026, the information provided on the site aligns precisely with the current regulatory landscape in the Asia-Pacific region.
+**Checked on 25 December 2026.** This file records the last source check of `index.html` and `presentation.html`: what was verified, against which sources, and what is still open. It describes a method and its limits. It is not legal advice.
 
-The site is particularly effective for its target audience of solutions and security architects, as it translates complex legal statutes into specific technical design constraints. Below is an assessment of its correctness based on verified regulatory instruments:
+## Scope
 
-### 1. Accuracy of Regulatory Instruments
-The website correctly cites several major regulatory frameworks that are active or in transition in 2026:
-* **Indonesia:** It correctly identifies **POJK 11/POJK.03/2022** regarding IT implementation for commercial banks and the **PDP Law 27/2022**. These are the standard benchmarks for Indonesian digital banking as of this year.
-* **India:** The site accurately references the **RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices (2023)** and the **SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)** issued in August 2024. Its mention of the **DPDP Act 2023** and the expected "negative list" for data transfers also matches current legislative timelines.
-* **Australia:** The site correctly notes that **Prudential Standard CPS 230 (Operational Risk Management)** came into force on **July 1, 2025**, and is currently a primary focus for APRA-regulated entities.
-* **Singapore:** References to the **MAS Technology Risk Management (TRM) Guidelines (2021)** and **MAS Notice 655 (Cyber Hygiene)** are accurate and reflect the core expectations for financial institutions in Singapore.
+- The ten market sections of `index.html` (twelve dimensions and five implications each), the severity scores, the comparative matrix, the timeline and the glossary.
+- `presentation.html`, which was then brought into line with the corrected page.
 
-### 2. Timeliness of Future-Facing Data
-One of the strongest indicators of the site's correctness is its reference to the **Hong Kong Uncertificated Securities Market (USM)** launch. The site notes a launch in November 2026; recent official announcements from the SFC and HKEX have confirmed the specific target date as **November 16, 2026**. This demonstrates that the resource is being maintained with up-to-date market intelligence.
+## Method
 
-### 3. Technical Depth and Scope
-The site correctly distinguishes between "binding rules" (statutes/circulars) and "supervisory expectations." This is a critical distinction for compliance in the APAC region, where regulators like MAS or APRA often lead via principles-based guidance rather than strictly prescriptive law. The "Architectural Implications" sections for each country provide sound advice that reflects standard industry responses to localization and cyber-resilience mandates.
+- Each factual statement was compared with the primary text: the publication of the regulator or legislature, an official gazette or an official law database. Secondary commentary was used only to locate instruments.
+- A statement that could not be tied to a primary text was rewritten to say that no source was found, or removed.
+- Texts that exist only in Indonesian, Chinese, Japanese or Thai were read in the original with machine assistance. Those readings are not authoritative translations, and the page marks them.
 
-### 4. Domain and Source Reliability
-The site is hosted on `vercel.app`, which is a common platform for hosting modern web applications, documentation sites, or research prototypes. While it does not appear to be an official government portal, the density and accuracy of the citations suggest it is a high-quality industry resource, likely produced by a consultancy, law firm, or specialized research group.
+## Outcome
 
-### Conclusion
-The website is **correct and reliable** for professional use as a research summary. However, because financial regulations can change through sudden circulars or letters, this site should be used as a high-level architectural guide rather than a final legal authority. Practitioners should always verify specific requirements against the primary document repositories of the respective national regulators (e.g., the MAS, RBI, or OJK official websites).
+| Result | Statements |
+|---|---|
+| Confirmed as written | 241 |
+| Imprecise, reworded to match the source | 194 |
+| Out of date, updated | 72 |
+| Wrong, corrected | 60 |
+| No primary source found, rewritten to say so or removed | 59 |
+| **Total** | **626** |
+
+Three severity scores changed as a result:
+
+- India, system and process localisation: Strict to Moderate
+- Australia, data localisation: None to Light
+- Thailand, data localisation: Light to Moderate
+
+## Sources
+
+- 222 instruments are listed by market under [Sources](https://regulatory-apac-regulations.vercel.app/#sources), each with issuer, date, status and language.
+- 97 of them were read in a language other than English: Indonesian 27, Chinese 39, Japanese 24, Thai 7.
+- Three dates in the list could not be confirmed at source and are marked there.
+- A link check on 25 December 2026 found 221 of the page's 242 external links answering normally. Of the other 21, 16 are sites that refuse or stall automated requests, three are links the checker misreads and two are font-host addresses that are not pages.
+
+## Known gaps
+
+- **Japan.** The FISC Security Guidelines are a paid publication and were not read. Statements about them rest on FISC's public pages.
+- **Indonesia.** The gazetted text of GR 33/2026 was not reached, so its dates come from a government agency notice. POJK 8/2023 is dated from OJK's press release only.
+- **Thailand.** sec.or.th refuses automated requests, so SEC rules were not checked. The BOT business-continuity guideline of 2008 was not read. The NCSC cloud security standard exists only in Thai.
+- **Malaysia.** bnm.gov.my refuses automated requests, so BNM policy documents were read in web-archive copies. The final Open Finance policy document (17 November 2026) could not be opened. The Act amending AMLA 2001 was not opened, and AMLA 2001 is not in the Sources list.
+- **China.** Several ministry pages could not be opened, so copies on other government sites were used and are marked in the Sources list. The texts of GB/T 22239-2019 and of the JR/T financial standards could not be read on the official platforms, which showed record pages only. One PBOC notice of 2017 was found only in secondary sources.
+- **Hong Kong.** The C-RAF 2.0 control text is restricted to institutions. pcpd.org.hk and ia.org.hk block automated fetches. e-Legislation pages render by script and were not machine-read.
+- **India.** NPCI data-centre arrangements could not be verified from public sources. The SPDI Rules 2011 are not in the Sources list.
+- **Taiwan.** fsc.gov.tw refuses automated requests, so web-archive copies were read. The current status of the NCC letter of 25 September 2012 was not confirmed.
+- **Australia.** cyber.gov.au refuses automated requests, so the ISM was read in a web-archive copy. The commencement section of the AML/CTF Rules 2025 could not be read.
+- **Cloud regions.** Statements about which providers run regions in a market rest on the vendors' own announcements.
+- **Absence of a rule.** 44 statements on the page say that no rule or source was found. Each records what the texts read did not contain. None proves that no rule exists.
+- **Implications.** The architectural implications are design advice. Seven are labelled as design advice or design choices where they go further than the rules cited.
+- **Companion repository.** The reference architecture in `zta-financial-institution-c4-ai` was not checked against these corrections.
+
+## How to re-check
+
+1. Open each link in the Sources list and compare issuer, date and status with the entry.
+2. Before relying on a line in a market section, read the paragraph or article it cites.
+3. After any change of fact, update the "Last reviewed" date in the masthead and `dateModified` in the JSON-LD, then `presentation.html` and this file.

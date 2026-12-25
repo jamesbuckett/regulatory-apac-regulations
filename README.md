@@ -5,15 +5,15 @@
 [![Last commit](https://img.shields.io/github/last-commit/jamesbuckett/regulatory-apac-regulations)](https://github.com/jamesbuckett/regulatory-apac-regulations/commits)
 [![Open issues](https://img.shields.io/github/issues/jamesbuckett/regulatory-apac-regulations)](https://github.com/jamesbuckett/regulatory-apac-regulations/issues)
 
-> FinTech architecture constraints across 10 APAC markets — data, cloud, cyber, AI/model risk.
+> FinTech architecture constraints across 10 APAC markets — data, cloud, cyber.
 
 ## About
 
-Documents the technology architecture constraints imposed by financial-services regulators across 10 APAC jurisdictions. Covers 12 dimensions per market — data localization, system localization, legal-entity segregation, cross-border flow, cloud, cyber resilience, AI/model risk, and more — with binding-instrument citations and dated claims. Targets solutions architects, security architects, and technology-risk leads sizing up regional constraints during workload placement and platform design. Ships as a single self-contained `index.html` with no framework, no build step, and no runtime dependencies.
+Documents the technology architecture constraints imposed by financial-services regulators across 10 APAC jurisdictions. Covers 12 dimensions per market — data localisation, system localisation, legal-entity segregation, cross-border flow, cloud, cyber resilience, and more — with dated claims and the primary sources listed per market. Targets solutions architects, security architects, and technology-risk leads sizing up regional constraints during workload placement and platform design. Ships as static HTML with no framework and no build step: `index.html` is the brief and `presentation.html` is a slide deck derived from it.
 
 ## Usage
 
-The brief is a single self-contained HTML file. Open it directly:
+The brief is a static HTML file. Open it directly:
 
 ```bash
 xdg-open index.html        # Linux
@@ -22,15 +22,19 @@ open index.html            # macOS
 
 Or visit the live deployment: <https://regulatory-apac-regulations.vercel.app/>
 
+The slide deck is at <https://regulatory-apac-regulations.vercel.app/presentation.html>.
+
 ![APAC Regulations brief — masthead, hero stats, severity heat map, and the start of the Indonesia jurisdiction.](./preview.png)
 
 ## Project Structure
 
 ```
 .
-├── index.html        # Self-contained brief — open to read the document
+├── index.html        # The brief — open to read the document
+├── presentation.html # Slide deck derived from index.html
 ├── preview.png       # Hero screenshot
-├── VERIFICATION.md   # Third-party correctness check
+├── VERIFICATION.md   # Record of the December 2026 source check
+├── CLAUDE.md         # Project instructions for Claude Code
 ├── screenshot.mjs    # Local Playwright helper (gitignored)
 ├── screenshots/      # Generated PNGs (gitignored)
 ├── LICENSE           # MIT
