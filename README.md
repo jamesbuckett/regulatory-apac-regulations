@@ -33,6 +33,8 @@ The slide deck is at <https://regulatory-apac-regulations.vercel.app/presentatio
 ├── index.html        # The brief — open to read the document
 ├── presentation.html # Slide deck derived from index.html
 ├── preview.png       # Hero screenshot
+├── favicon.svg       # The site icon: the Lucide landmark icon on the accent colour
+├── favicon.ico       # The same icon at 32 px, for browsers that ask for /favicon.ico
 ├── VERIFICATION.md   # Record of the December 2026 source check
 ├── CLAUDE.md         # Project instructions for Claude Code
 ├── screenshot.mjs    # Local Playwright helper (gitignored)
