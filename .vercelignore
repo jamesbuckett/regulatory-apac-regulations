@@ -1,0 +1,7 @@
+# The repo is private and the site is public, so only what the pages need is published.
+# This is an allow-list: a new file that has to be served must be named here.
+/*
+!index.html
+!presentation.html
+!favicon.svg
+!favicon.ico
