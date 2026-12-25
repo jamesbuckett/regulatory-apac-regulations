@@ -22,17 +22,22 @@
       --bg: #FAFAFA;
       --surface: #FFFFFF;
       --text: #0A0A0A;
-      --text-muted: #6B7280;
+      --text-muted: #4B5563;
       --border: #E5E7EB;
       --border-strong: #D1D5DB;
 
       /* Pick exactly ONE accent. Alternatives commented for reference. */
+      /* --accent: #AD1FFF; */  /* electric violet (default) */
       /* --accent: #2563EB; */  /* restrained blue */
-      /* --accent: #4F46E5; */  /* indigo (default) */
+      /* --accent: #4F46E5; */  /* indigo */
       --accent: #059669;        /* emerald — matches the source page */
       /* --accent: #EA580C; */  /* warm orange */
       --accent-hover: color-mix(in srgb, var(--accent) 88%, black);
       --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--bg));
+      /* The accent as a text colour. Emerald is 3.8:1 on --bg, so text takes
+         a darker mix that clears 4.5:1, as on the source page. */
+      --accent-text: color-mix(in srgb, var(--accent) 80%, black);
+      --accent-text-hover: color-mix(in srgb, var(--accent-text) 80%, var(--text));
 
       /* Categorical (data-viz) palette. ROYGBIV for charts, multi-series
          diagrams, or taxonomy badges only. Do NOT use for CTAs, headings,
@@ -46,11 +51,12 @@
       --cat-7: #7C3AED;  /* violet */
 
       /* Severity state scale — mirrored from the source page's heat map.
-         Genuine-state use only (Strict/Moderate/Light/None ratings). */
-      --sev-strict: #8C1F0E;
-      --sev-moderate: #C2670A;
-      --sev-light: #B88906;
-      --sev-none: #5B6478;
+         Genuine-state use only (Strict/Moderate/Light/None ratings). Each
+         step takes its categorical value, so it turns neon in dark mode. */
+      --sev-strict: var(--cat-1);
+      --sev-moderate: var(--cat-2);
+      --sev-light: var(--cat-3);
+      --sev-none: var(--text-muted);
 
       /* Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 */
       --space-1: 4px;
@@ -84,6 +90,8 @@
       --radius-lg: 12px;
       --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.04);
       --shadow: 0 1px 3px rgba(10, 10, 10, 0.06), 0 1px 2px rgba(10, 10, 10, 0.04);
+      /* Neon halo. Empty here; the dark theme switches it on. */
+      --glow: 0 0 0 0 transparent;
       --transition: 180ms ease;
       --transition-slide: 200ms ease;
 
@@ -93,28 +101,27 @@
     }
 
     [data-theme="dark"] {
-      --bg: #0B0B0C;
-      --surface: #161618;
+      /* Neon on near-black: cool-tinted darks, fully saturated signal colours. */
+      --bg: #050508;
+      --surface: #0D0D14;
       --text: #F5F5F5;
       --text-muted: #9CA3AF;
-      --border: #27272A;
-      --border-strong: #3F3F46;
+      --border: #22222E;
+      --border-strong: #3A3A4D;
       --accent-soft: color-mix(in srgb, var(--accent) 18%, var(--bg));
-      /* Categorical palette — lifted for near-black backgrounds. */
-      --cat-1: #F87171;
-      --cat-2: #FB923C;
-      --cat-3: #FACC15;
-      --cat-4: #4ADE80;
-      --cat-5: #60A5FA;
-      --cat-6: #818CF8;
-      --cat-7: #A78BFA;
-      /* Severity scale — lifted for near-black backgrounds (source page's dark values). */
-      --sev-strict: #F87171;
-      --sev-moderate: #FB923C;
-      --sev-light: #FACC15;
-      --sev-none: #94A3B8;
+      --accent-text: color-mix(in srgb, var(--accent) 80%, white);
+      /* Categorical palette — neon for near-black backgrounds. The severity
+         scale follows it through the :root mappings. */
+      --cat-1: #FF3355;
+      --cat-2: #FF8A1F;
+      --cat-3: #FFE600;
+      --cat-4: #39FF14;
+      --cat-5: #00E5FF;
+      --cat-6: #5C7CFF;
+      --cat-7: #D24DFF;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+      --glow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
     }
 
     /* ------------------------------------------------------------------
@@ -142,11 +149,11 @@
     p { margin: 0; }
     code, pre, kbd { font-family: var(--font-mono); font-size: var(--fs-deck-mono); }
     a {
-      color: var(--accent);
+      color: var(--accent-text);
       text-decoration: none;
       transition: color var(--transition);
     }
-    a:hover { color: var(--accent-hover); }
+    a:hover { color: var(--accent-text-hover); }
     :focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
@@ -192,6 +199,7 @@
       border-radius: 6px;
       background: var(--accent);
       color: #fff;
+      box-shadow: var(--glow);
     }
     .header-links {
       display: flex;
@@ -260,7 +268,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: var(--space-3);
     }
     .slide-title { font-size: var(--fs-deck-h2); margin-bottom: var(--space-6); }
@@ -282,7 +290,7 @@
     ul.bullets li + li, ol.bullets li + li { margin-top: var(--space-4); }
     ul.bullets li::marker { color: var(--accent); }
     ol.bullets li::marker {
-      color: var(--accent);
+      color: var(--accent-text);
       font-family: var(--font-mono);
       font-size: 20px;
     }
@@ -376,7 +384,7 @@
       font-family: var(--font-mono);
       font-size: 18px;
       font-weight: 400;
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     /* ------------------------------------------------------------------
@@ -466,9 +474,9 @@
       cursor: pointer;
       transition: border-color var(--transition), box-shadow var(--transition);
     }
-    .ov-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .ov-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm), var(--glow); }
     .ov-card[aria-current="true"] { border-color: var(--accent); }
-    .ov-card[aria-current="true"] .ov-num { color: var(--accent); }
+    .ov-card[aria-current="true"] .ov-num { color: var(--accent-text); }
     .ov-num { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); }
     .ov-title { font-size: 15px; font-weight: 700; line-height: 1.35; letter-spacing: var(--tracking-tight); }
     body:not(.overview-open) .overview { display: none; }
@@ -502,7 +510,7 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: var(--space-2);
     }
     .notes-panel p { margin: 0; }
@@ -570,12 +578,22 @@
     /* Dense bullets — the 6-domain jurisdiction slides */
     ul.bullets.dense li + li { margin-top: var(--space-3); }
 
-    /* Severity state colours — genuine state only (matrix cells, method legend) */
-    .sev-strict, .sev-moderate, .sev-light, .sev-none { font-weight: 700; }
-    .sev-strict   { color: var(--sev-strict); }
-    .sev-moderate { color: var(--sev-moderate); }
-    .sev-light    { color: var(--sev-light); }
-    .sev-none     { color: var(--sev-none); }
+    /* Severity state colours — genuine state only (matrix cells, method legend).
+       The word stays in the text colour; the dot beside it carries the state. */
+    .sev-strict, .sev-moderate, .sev-light, .sev-none { font-weight: 700; color: var(--text); }
+    .sev-none { color: var(--text-muted); }
+    .sev-strict::before, .sev-moderate::before, .sev-light::before, .sev-none::before {
+      content: "";
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: var(--space-2);
+      border-radius: 50%;
+      background: var(--sev-strict);
+    }
+    .sev-moderate::before { background: var(--sev-moderate); }
+    .sev-light::before    { background: var(--sev-light); }
+    .sev-none::before     { background: var(--sev-none); }
 
     /* Title-slide disclaimer note */
     .deck-note {
@@ -596,9 +614,14 @@
         --bg: #FFFFFF;
         --surface: #FFFFFF;
         --text: #0A0A0A;
-        --text-muted: #6B7280;
+        --text-muted: #4B5563;
         --border: #E5E7EB;
         --border-strong: #D1D5DB;
+        --accent-text: color-mix(in srgb, var(--accent) 80%, black);
+        --cat-1: #DC2626;
+        --cat-2: #EA580C;
+        --cat-3: #CA8A04;
+        --glow: 0 0 0 0 transparent;
       }
       body { overflow: visible; }
       .deck-header, .deck-controls, .overview, .notes-panel { display: none !important; }
@@ -630,6 +653,12 @@
         color: var(--text-muted);
         font-size: var(--fs-deck-small);
       }
+    }
+
+    /* Neon, dark theme only: a soft halo behind the deck heading. Screen
+       only, so it never reaches a printed page. */
+    @media screen {
+      [data-theme="dark"] h1 { text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 55%, transparent); }
     }
 
     @media (prefers-reduced-motion: reduce) {

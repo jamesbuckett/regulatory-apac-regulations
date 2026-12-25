@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,7 +12,7 @@
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Mono:wght@400;700&display=swap" />
 
 <!-- Open Graph -->
 <meta property="og:type"        content="article" />
@@ -69,6 +69,17 @@
     /* The accent as a text colour. Emerald is 3.8:1 on --bg, so small text
        takes a darker mix that clears 4.5:1 on --bg, --surface and --accent-soft. */
     --accent-text: color-mix(in srgb, var(--accent) 80%, black);
+    --accent-text-hover: color-mix(in srgb, var(--accent-text) 80%, var(--text));
+
+    /* Categorical (data-viz) palette — the style guide's ROYGBIV scale. For
+       fills, bars and strokes only, never for text, links or chrome. */
+    --cat-1: #DC2626;  /* red */
+    --cat-2: #EA580C;  /* orange */
+    --cat-3: #CA8A04;  /* yellow */
+    --cat-4: #16A34A;  /* green */
+    --cat-5: #2563EB;  /* blue */
+    --cat-6: #4F46E5;  /* indigo */
+    --cat-7: #7C3AED;  /* violet */
 
     /* Legacy aliases — kept so existing component CSS continues to resolve. */
     --ink: var(--text);
@@ -79,26 +90,26 @@
     --rule-strong: var(--border-strong);
 
     /* Severity scale — state colors (PASS/FAIL-style gradient) deliberately
-       outside the one-accent rule. Heatmap reads hot → warm → warning → neutral. */
-    --strict: #8C1F0E;
-    --moderate: #C2670A;
-    --light-sev: #B88906;
-    --none: #5B6478;
+       outside the one-accent rule. Heatmap reads hot → warm → warning → neutral.
+       Each step takes its categorical value, so it turns neon in dark mode.
+       A severity word stays in --text; a fill, bar or border carries the colour. */
+    --strict: var(--cat-1);
+    --moderate: var(--cat-2);
+    --light-sev: var(--cat-3);
+    --none: var(--text-muted);
 
-    /* Severity cell colors (heatmap) */
-    --sev-3-bg: #8C1F0E;
-    --sev-2-bg: #D27607;
-    --sev-1-bg: #E5B61C;
-    --sev-0-bg: #B6BFCE;
-    --sev-1-fg: #2A1F00;
-    --sev-0-fg: #2A3140;
+    /* Severity cell colors (heatmap), and the text that sits on each fill */
+    --sev-3-bg: var(--strict);
+    --sev-2-bg: var(--moderate);
+    --sev-1-bg: var(--light-sev);
+    --sev-0-bg: var(--border-strong);
+    --sev-1-fg: var(--text);
+    --sev-0-fg: var(--text);
     --cell-text-hi: #FFFFFF;
 
-    /* Severity tints — paired with severity hues, stay warm. */
-    --tint-strict: #FBF2ED;
-    --tint-light: #FEF9E7;
-    --t-light-text: #854D0E;
-    --t-moderate-text: #9A5208;
+    /* Severity tints — derived from the severity hues. */
+    --tint-strict: color-mix(in srgb, var(--strict) 8%, var(--surface));
+    --tint-light: color-mix(in srgb, var(--light-sev) 10%, var(--surface));
 
     /* Accent-derived tints (re-derived from --accent) */
     --tint-accent: color-mix(in srgb, var(--accent) 8%, var(--surface));
@@ -111,13 +122,14 @@
     --tip-bg: #0F172A;
     --tip-fg: #FFFFFF;
 
-    /* Shadows & decorative glow */
+    /* Shadows */
     --shadow-flag-border: rgba(15, 23, 42, 0.14);
     --shadow-flag-drop: rgba(15, 23, 42, 0.05);
     --shadow-flag-lg: rgba(15, 23, 42, 0.08);
     --shadow-heat: rgba(15, 23, 42, 0.22);
     --shadow-tl: rgba(15, 23, 42, 0.3);
-    --glow: rgba(5, 150, 105, 0.05);
+    /* Neon halo. Empty here; the dark theme switches it on. */
+    --glow: 0 0 0 0 transparent;
     --grid-line: rgba(15, 23, 42, 0.04);
     --grid-line-strong: rgba(15, 23, 42, 0.08);
 
@@ -147,52 +159,52 @@
   }
 
   [data-theme="dark"] {
-    --bg: #0B0B0C;
-    --surface: #161618;
-    --surface-sunk: #0E0E10;
+    /* Neon on near-black: cool-tinted darks, fully saturated signal colours. */
+    --bg: #050508;
+    --surface: #0D0D14;
+    --surface-sunk: color-mix(in srgb, var(--bg) 50%, var(--surface));
     --text: #F5F5F5;
     --text-muted: #9CA3AF;
-    --border: #27272A;
-    --border-strong: #3F3F46;
+    --border: #22222E;
+    --border-strong: #3A3A4D;
     /* --accent inherits from :root — same emerald in both themes */
     --accent-soft: color-mix(in srgb, var(--accent) 18%, var(--bg));
     --accent-text: color-mix(in srgb, var(--accent) 80%, white);
 
+    /* Categorical palette — neon for near-black backgrounds. The severity
+       scale follows it through the :root mappings. */
+    --cat-1: #FF3355;
+    --cat-2: #FF8A1F;
+    --cat-3: #FFE600;
+    --cat-4: #39FF14;
+    --cat-5: #00E5FF;
+    --cat-6: #5C7CFF;
+    --cat-7: #D24DFF;
+
     --ink-soft: #CBD5E1;
     --muted-2: #6B7280;
 
-    --strict: #F87171;
-    --moderate: #FB923C;
-    --light-sev: #FACC15;
-    --none: #94A3B8;
+    /* The neon heat-map fills are bright, so the text on them goes dark. */
+    --sev-1-fg: var(--bg);
+    --cell-text-hi: var(--bg);
 
-    --sev-3-bg: #9B2C1B;
-    --sev-2-bg: #C2650B;
-    --sev-1-bg: #B88906;
-    --sev-0-bg: #2D3A52;
-    --sev-1-fg: #0B0F19;
-    --sev-0-fg: #CBD5E1;
-    --cell-text-hi: #FFFFFF;
-
-    --tint-strict: #2E1A16;
-    --tint-light: #2A230B;
-    --t-light-text: #FACC15;
-    --t-moderate-text: #FB923C;
+    --tint-strict: color-mix(in srgb, var(--strict) 16%, var(--surface));
+    --tint-light: color-mix(in srgb, var(--light-sev) 16%, var(--surface));
     /* Accent-derived tints — recomputed by color-mix from the inherited --accent */
     --tint-accent: color-mix(in srgb, var(--accent) 16%, var(--surface));
     --tint-border-warm: color-mix(in srgb, var(--accent) 30%, var(--border));
 
-    --on-ink: #0B0B0C;
+    --on-ink: var(--bg);
 
-    --tip-bg: #F5F5F5;
-    --tip-fg: #0B0B0C;
+    --tip-bg: var(--text);
+    --tip-fg: var(--bg);
 
     --shadow-flag-border: rgba(0, 0, 0, 0.55);
     --shadow-flag-drop: rgba(0, 0, 0, 0.45);
     --shadow-flag-lg: rgba(0, 0, 0, 0.5);
     --shadow-heat: rgba(0, 0, 0, 0.65);
     --shadow-tl: rgba(0, 0, 0, 0.55);
-    --glow: rgba(16, 185, 129, 0.10);
+    --glow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
     --grid-line: rgba(255, 255, 255, 0.025);
     --grid-line-strong: rgba(255, 255, 255, 0.055);
   }
@@ -237,14 +249,12 @@
   }
 
   /* ---------- Masthead ---------- */
-  /* Background: drafting-paper hairline grid + soft horizon — no AI bloom.
-     Two layered backgrounds combine 24px+96px grids with a low-opacity vertical
-     fade at the top-right corner for atmospheric depth. */
+  /* Background: drafting-paper hairline grid — no AI bloom.
+     Two layered backgrounds combine 24px+96px grids. */
   .masthead {
     border-bottom: 1px solid var(--rule);
     padding: var(--sp-16) 0 var(--sp-12);
     background:
-      linear-gradient(180deg, rgba(15,23,42,0.025) 0%, transparent 220px),
       repeating-linear-gradient(0deg, transparent 0, transparent 95px, var(--grid-line-strong) 95px, var(--grid-line-strong) 96px),
       repeating-linear-gradient(90deg, transparent 0, transparent 95px, var(--grid-line-strong) 95px, var(--grid-line-strong) 96px),
       repeating-linear-gradient(0deg, transparent 0, transparent 23px, var(--grid-line) 23px, var(--grid-line) 24px),
@@ -285,16 +295,16 @@
     font-family: var(--sans);
     font-size: clamp(40px, 7.4vw, 84px);
     line-height: 1.0;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.02em;
     font-weight: 700;
     margin: 0 0 var(--sp-6);
     color: var(--ink);
-    max-width: 22ch;
+    max-width: 23ch;
   }
   /* Tilde dash separator before/after H1 — typographic punctuation that
      evokes editorial briefs, not generic blog posts. */
   h1.title .accent {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 700;
   }
   /* Hero stats strip — magazine "by the numbers" callout under the lede.
@@ -350,7 +360,7 @@
   }
   .hs-plus {
     font-size: 0.55em;
-    color: var(--accent);
+    color: var(--accent-text);
     margin-left: 4px;
     font-weight: 700;
   }
@@ -389,7 +399,7 @@
     color: var(--muted);
     text-transform: uppercase;
   }
-  .meta-row b { color: var(--ink); font-weight: 600; }
+  .meta-row b { color: var(--ink); font-weight: 700; }
 
   /* ---------- TOC ---------- */
   /* Mobile (default): horizontal sticky bar at top of the layout */
@@ -554,7 +564,7 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--muted);
-    font-weight: 500;
+    font-weight: 400;
     margin: 0 0 var(--sp-4);
   }
   .intro p { margin: 0 0 var(--sp-3); color: var(--ink-soft); }
@@ -596,7 +606,7 @@
     font-weight: 700;
     line-height: 0.85;
     letter-spacing: -0.04em;
-    color: var(--accent);
+    color: var(--accent-text);
     opacity: 0.10;
     pointer-events: none;
     z-index: 0;
@@ -631,6 +641,7 @@
     padding: 4px 8px;
     letter-spacing: 0.04em;
     border-radius: 1px;
+    box-shadow: var(--glow);
   }
   /* Hide the textual "Country 01 / 10" suffix; chip + count of-10 are clearer */
   .country-index { font-size: 0; }
@@ -644,7 +655,7 @@
   .country-name {
     font-size: clamp(34px, 4.6vw, 58px);
     font-weight: 700;
-    letter-spacing: -0.022em;
+    letter-spacing: -0.02em;
     margin: 8px 0 0;
     line-height: 1.0;
   }
@@ -711,7 +722,7 @@
     display: inline-block;
     color: var(--accent-text);
     margin-right: 8px;
-    font-weight: 600;
+    font-weight: 700;
   }
   .dim-body { color: var(--ink-soft); }
   .dim-body ul { margin: 0; padding-left: 16px; }
@@ -733,7 +744,7 @@
     vertical-align: middle;
     background: var(--surface);
   }
-  .tag.hot { color: var(--strict); border-color: var(--tint-border-warm); background: var(--tint-strict); }
+  .tag.hot { color: var(--ink); border-color: var(--strict); background: var(--tint-strict); }
   .tag.flux { color: var(--accent-text); border-color: var(--tint-border-warm); background: var(--accent-soft); }
 
   /* ---------- Architectural Implications Callout ----------
@@ -811,9 +822,9 @@
   #matrix { padding: var(--sp-16) 0; border-bottom: 1px solid var(--rule); }
   #matrix h2 {
     font-size: clamp(31px, 3.6vw, 41px);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     margin: 0 0 var(--sp-3);
-    font-weight: 600;
+    font-weight: 700;
   }
   #matrix > p.sub { color: var(--muted); margin: 0 0 var(--sp-8); max-width: 70ch; }
   .matrix-wrap {
@@ -841,11 +852,11 @@
     text-transform: uppercase;
     color: var(--muted);
     background: var(--surface-sunk);
-    font-weight: 500;
+    font-weight: 400;
     white-space: nowrap;
   }
   table.matrix td.country-cell {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--ink);
     white-space: nowrap;
   }
@@ -860,7 +871,7 @@
     text-transform: uppercase;
     color: var(--muted);
     background: var(--surface-sunk);
-    font-weight: 500;
+    font-weight: 400;
   }
   .sev {
     display: inline-flex;
@@ -876,10 +887,7 @@
   .sev.moderate .bar { background: var(--moderate); }
   .sev.light .bar    { background: var(--light-sev); }
   .sev.none .bar     { background: var(--none); }
-  .sev.strict        { color: var(--strict); }
-  .sev.moderate      { color: var(--t-moderate-text); }
-  .sev.light         { color: var(--t-light-text); }
-  .sev.none          { color: var(--none); }
+  .sev.none          { color: var(--muted); }
 
   /* ---------- Footer ---------- */
   /* Technical-spec footer treatment: drafting grid wash + corner marks
@@ -892,7 +900,6 @@
     position: relative;
     margin-top: var(--sp-12);
     background:
-      linear-gradient(180deg, transparent 0%, rgba(15,23,42,0.02) 100%),
       repeating-linear-gradient(0deg, transparent 0, transparent 23px, var(--grid-line) 23px, var(--grid-line) 24px),
       repeating-linear-gradient(90deg, transparent 0, transparent 23px, var(--grid-line) 23px, var(--grid-line) 24px),
       var(--bg);
@@ -949,6 +956,7 @@
     font-weight: 700;
   }
   footer a { color: var(--accent-text); border-bottom-color: var(--accent); }
+  footer a:hover { color: var(--accent-text-hover); }
 
   /* ---------- Utility ---------- */
   .hairline { height: 1px; background: var(--rule); margin: var(--sp-12) 0; }
@@ -993,9 +1001,9 @@
   }
   .vs h2 {
     font-size: clamp(31px, 3.6vw, 41px);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     margin: 0 0 var(--sp-3);
-    font-weight: 600;
+    font-weight: 700;
   }
   .vs .sub { color: var(--muted); margin: 0 0 var(--sp-8); max-width: 72ch; }
   .vs .eyebrow { margin-bottom: var(--sp-3); }
@@ -1005,6 +1013,7 @@
     border: 1px solid var(--rule);
     background: var(--surface);
   }
+  figure.vcard { margin: 0; }
   .vcard-head {
     display: flex;
     justify-content: space-between;
@@ -1077,7 +1086,7 @@
   }
   .hm .rowh {
     background: var(--surface-sunk);
-    font-weight: 600;
+    font-weight: 700;
     justify-content: space-between;
     gap: 8px;
   }
@@ -1133,7 +1142,7 @@
     padding: 8px 12px;
     font-family: var(--sans);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: 0;
     text-transform: none;
     width: max-content;
@@ -1295,7 +1304,7 @@
   .comp-dim-label .n {
     color: var(--accent-text);
     margin-right: 8px;
-    font-weight: 600;
+    font-weight: 700;
   }
   .comp-dim-bars {
     display: flex;
@@ -1313,7 +1322,7 @@
     font-size: 12px;
     letter-spacing: 0.14em;
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 700;
   }
   .comp-bar-track {
     height: 10px;
@@ -1323,9 +1332,10 @@
     overflow: hidden;
   }
   .comp-bar-fill {
+    display: block;
     height: 100%;
     width: 0;
-    transition: width 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: width 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .comp-bar-fill[data-sev="3"] { background: var(--strict); }
   .comp-bar-fill[data-sev="2"] { background: var(--moderate); }
@@ -1338,9 +1348,6 @@
     text-transform: uppercase;
     text-align: right;
   }
-  .comp-bar-sev[data-sev="3"] { color: var(--strict); }
-  .comp-bar-sev[data-sev="2"] { color: var(--t-moderate-text); }
-  .comp-bar-sev[data-sev="1"] { color: var(--t-light-text); }
   .comp-bar-sev[data-sev="0"] { color: var(--muted); }
   .comp-empty {
     padding: var(--sp-12) var(--sp-8);
@@ -1371,10 +1378,8 @@
   .flow-svg .f-node.t-light { fill: var(--tint-light); stroke: var(--light-sev); stroke-width: 1.5; }
   .flow-svg .f-text { font-family: var(--sans); font-size: 12px; fill: var(--ink); }
   .flow-svg .f-text.cap { font-size: 10px; font-family: var(--mono); letter-spacing: 0.14em; text-transform: uppercase; fill: var(--muted); }
-  .flow-svg .f-text.end-txt, .flow-svg .f-text.start-txt { fill: var(--on-ink); font-weight: 600; }
-  .flow-svg .f-text.t-strict { fill: var(--strict); font-weight: 600; }
-  .flow-svg .f-text.t-moderate { fill: var(--t-moderate-text); font-weight: 600; }
-  .flow-svg .f-text.t-light { fill: var(--t-light-text); font-weight: 600; }
+  .flow-svg .f-text.end-txt, .flow-svg .f-text.start-txt { fill: var(--on-ink); font-weight: 700; }
+  .flow-svg .f-text.t-strict, .flow-svg .f-text.t-moderate, .flow-svg .f-text.t-light { font-weight: 700; }
   .flow-svg .f-edge { stroke: var(--rule-strong); stroke-width: 1.5; fill: none; }
   .flow-svg .f-edge-label {
     font-family: var(--mono);
@@ -1382,12 +1387,11 @@
     letter-spacing: 0.14em;
     fill: var(--muted);
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 700;
   }
-  .flow-svg .f-edge-label.yes { fill: var(--strict); }
+  .flow-svg .f-edge-label.yes, .flow-svg .f-edge-label.strict, .flow-svg .f-edge-label.moderate { fill: var(--ink); }
   .flow-svg .f-edge-label.no  { fill: var(--muted); }
-  .flow-svg .f-edge-label.strict, .flow-svg tspan.ts-strict { fill: var(--strict); }
-  .flow-svg .f-edge-label.moderate, .flow-svg tspan.ts-moderate { fill: var(--t-moderate-text); }
+  .flow-svg tspan.ts-strict, .flow-svg tspan.ts-moderate { font-weight: 700; }
 
   .flow-legend {
     display: flex;
@@ -1453,6 +1457,7 @@
     background: var(--surface);
     max-width: 520px;
   }
+  .gloss-search:focus-within { border-color: var(--accent); box-shadow: var(--glow); }
   .gloss-search svg {
     width: 14px; height: 14px;
     stroke: var(--muted);
@@ -1492,8 +1497,8 @@
   }
   .gloss-group-title {
     font-size: clamp(22px, 2.4vw, 26px);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     margin: 0;
   }
   .gloss-group-count {
@@ -1553,7 +1558,7 @@
   .gloss-name {
     font-size: 16px;
     color: var(--ink-soft);
-    font-weight: 500;
+    font-weight: 400;
   }
   .gloss-def {
     font-size: 14px;
@@ -1641,9 +1646,9 @@
     font-size: 16px;
     color: var(--muted);
   }
-  .byline b { color: var(--ink); font-weight: 600; }
+  .byline b { color: var(--ink); font-weight: 700; }
   .byline a { color: var(--accent-text); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 150ms ease, color 150ms ease; }
-  .byline a:hover, .byline a:focus-visible { border-color: var(--accent); }
+  .byline a:hover, .byline a:focus-visible { color: var(--accent-text-hover); border-color: var(--accent); }
 
   .byline-social { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
   .byline-social a {
@@ -1729,12 +1734,12 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 700;
   }
   .takeaways ul { margin: 0; padding-left: 24px; color: var(--ink-soft); }
   .takeaways li { margin-bottom: var(--sp-3); line-height: 1.55; }
   .takeaways li:last-child { margin-bottom: 0; }
-  .takeaways b { color: var(--ink); font-weight: 600; }
+  .takeaways b { color: var(--ink); font-weight: 700; }
 
   /* ---------- CTA card (end of decision flow) ---------- */
   .cta {
@@ -1753,7 +1758,7 @@
   .cta-text h3 {
     margin: 0 0 var(--sp-2);
     font-size: 18px;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
   .cta-text p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.55; }
@@ -1771,15 +1776,23 @@
     font-size: 14px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 700;
     transition: background 150ms ease, color 150ms ease;
   }
   .cta-btn:hover, .cta-btn:focus-visible {
     background: var(--accent);
     border-color: var(--accent);
+    color: var(--on-ink);
     outline: none;
+    box-shadow: var(--glow);
   }
   .cta-btn svg { width: 14px; height: 14px; }
+
+  /* Neon, dark theme only: a soft halo behind the page heading. Screen
+     only, so it never reaches a printed page. */
+  @media screen {
+    [data-theme="dark"] h1 { text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 55%, transparent); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -1803,7 +1816,7 @@
     border-bottom: 2px solid var(--ink);
     margin-bottom: var(--sp-2);
   }
-  .src-head h3 { font-size: clamp(22px, 2.4vw, 26px); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+  .src-head h3 { font-size: clamp(22px, 2.4vw, 26px); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
   .src-num, .src-count { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
   .src-num { color: var(--accent-text); }
   .src-count { margin-left: auto; color: var(--muted); }
@@ -1873,7 +1886,7 @@
           <span>jamesbuckett</span>
         </a>
         <a href="https://twitter.com/jamesbuckett" target="_blank" rel="noopener noreferrer" aria-label="James Buckett on Twitter">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
           <span>@jamesbuckett</span>
         </a>
       </span>
@@ -1907,7 +1920,7 @@
       <li><a href="#glossary">↳ Glossary</a></li>
       <li><a href="#sources">↳ Sources</a></li>
     </ul>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle theme">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle theme">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="m17.66 6.34 1.41-1.41"/></svg>
       <span class="lbl" data-lbl-dark="Dark" data-lbl-light="Light">Dark</span>
@@ -1973,9 +1986,9 @@
       </ul>
     </aside>
 
-    <div class="vcard" style="margin-bottom: var(--sp-8);">
+    <figure class="vcard" data-diagram="chart" aria-labelledby="hm-title" style="margin-bottom: var(--sp-8);">
       <div class="vcard-head">
-        <span>Severity by Jurisdiction &middot; 10 × 4 + EU comparator</span>
+        <span id="hm-title">Severity by Jurisdiction &middot; 10 × 4 + EU comparator</span>
         <div class="hm-toggle" role="group" aria-label="Heatmap sort">
           <button type="button" data-sort="idx" class="on" aria-pressed="true">Default</button>
           <button type="button" data-sort="total" aria-pressed="false">Strictest first</button>
@@ -1992,11 +2005,11 @@
         <span><i data-sev="0"></i> None</span>
         <span class="hm-hint" style="margin-left:auto; color: var(--muted);">Hover for anchor instrument</span>
       </div>
-    </div>
+    </figure>
 
-    <div class="vcard">
+    <figure class="vcard" data-diagram="timeline" aria-labelledby="tl-title">
       <div class="vcard-head">
-        <span>Legislative Timeline — Milestones Shaping Today's Architecture</span>
+        <span id="tl-title">Legislative Timeline — Milestones Shaping Today's Architecture</span>
         <span class="comp-counter">2008 → 2026</span>
       </div>
       <div class="tl-wrap" tabindex="0" role="region" aria-label="Legislative timeline, scrollable">
@@ -2008,7 +2021,7 @@
         <span><i style="background: var(--light-sev);"></i> Light overall</span>
         <span style="margin-left:auto; color: var(--muted);">Dot colour = the market's combined score</span>
       </div>
-    </div>
+    </figure>
   </section>
 
   <!-- ============================================================= -->
@@ -3949,9 +3962,9 @@
       A compact decision tree for siting a new workload. Start at the top; follow the path that matches your data classification, jurisdiction and regulator posture. Terminal nodes give the architecture the rule set implies. They are not a legal conclusion.
     </p>
 
-    <div class="vcard">
+    <figure class="vcard" data-diagram="decision-tree" aria-labelledby="flow-title">
       <div class="vcard-head">
-        <span>Placement Decision Tree</span>
+        <span id="flow-title">Placement Decision Tree</span>
         <span class="comp-counter">Binding · APAC · 2026</span>
       </div>
       <div class="flow-wrap" tabindex="0" role="region" aria-label="Placement decision tree, scrollable">
@@ -4103,7 +4116,7 @@
         <span><i class="light"></i> Light terminal</span>
         <span style="margin-left:auto;">Arrows read top-down · dashed = overlay</span>
       </div>
-    </div>
+    </figure>
 
     <aside class="cta" aria-label="Contact the author">
       <div class="cta-text">
@@ -5912,7 +5925,7 @@
    * ================================================================ */
   (function themeToggle() {
     var root = document.documentElement;
-    var btn = document.getElementById('themeToggle');
+    var btn = document.getElementById('theme-toggle');
     if (!btn) return;
     var lblEl = btn.querySelector('.lbl');
 
@@ -5922,21 +5935,21 @@
         btn.setAttribute('aria-pressed', 'true');
         if (lblEl) lblEl.textContent = lblEl.getAttribute('data-lbl-light');
       } else {
-        root.removeAttribute('data-theme');
+        root.setAttribute('data-theme', 'light');
         btn.setAttribute('aria-pressed', 'false');
         if (lblEl) lblEl.textContent = lblEl.getAttribute('data-lbl-dark');
       }
     }
 
     var stored = null;
-    try { stored = localStorage.getItem('apac-theme'); } catch (e) {}
+    try { stored = localStorage.getItem('theme'); } catch (e) {}
     var initial = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     apply(initial);
 
     btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       apply(next);
-      try { localStorage.setItem('apac-theme', next); } catch (e) {}
+      try { localStorage.setItem('theme', next); } catch (e) {}
     });
   })();
 
